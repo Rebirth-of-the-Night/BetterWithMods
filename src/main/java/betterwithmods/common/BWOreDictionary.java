@@ -42,15 +42,15 @@ public class BWOreDictionary {
     public static List<Ore> oreNames;
     public static List<Ore> ingotNames;
 
-    public static List<IWood> woods = new ArrayList<>();
-    public static List<IWoodProvider> woodProviders = new ArrayList<>();
+    public static final List<IWood> woods = new ArrayList<>();
+    public static final List<IWoodProvider> woodProviders = new ArrayList<>();
 
 
     public static List<ItemStack> planks;
     public static List<ItemStack> logs;
-    public static List<IRecipe> logRecipes = new ArrayList<>();
+    public static final List<IRecipe> logRecipes = new ArrayList<>();
 
-    public static HashMultimap<String, String> toolEffectiveOre = HashMultimap.create();
+    public static final HashMultimap<String, String> toolEffectiveOre = HashMultimap.create();
 
 
     public static void registerOres() {
@@ -306,7 +306,7 @@ public class BWOreDictionary {
     }
 
     public static int listContains(Object obj, List<Object> list) {
-        if (list != null && list.size() > 0) {
+        if (list != null && !list.isEmpty()) {
             for (int i = 0; i < list.size(); i++) {
                 if (obj instanceof ItemStack && list.get(i) instanceof ItemStack) {
                     ItemStack stack = (ItemStack) obj;
@@ -377,8 +377,8 @@ public class BWOreDictionary {
     }
 
     public static class Ore extends OreIngredient {
-        private String prefix;
-        private String ore;
+        private final String prefix;
+        private final String ore;
 
         public Ore(String prefix, String ore) {
             super(ore);

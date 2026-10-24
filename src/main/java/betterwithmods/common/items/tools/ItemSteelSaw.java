@@ -28,7 +28,7 @@ public class ItemSteelSaw extends ItemBlock {
 
         if (state.getBlock() == BWMBlocks.STEEL_AXLE) {
             EnumFacing.Axis axis = state.getValue(DirUtils.AXIS);
-            worldIn.setBlockState(pos, BWMBlocks.STEEL_SAW.getDefaultState().withProperty(DirUtils.AXIS,axis).withProperty(IBlockActive.ACTIVE,false));
+            worldIn.setBlockState(pos, BWMBlocks.STEEL_SAW.getDefaultState().withProperty(DirUtils.AXIS, axis).withProperty(IBlockActive.ACTIVE, false));
             return EnumActionResult.SUCCESS;
         }
         return EnumActionResult.PASS;

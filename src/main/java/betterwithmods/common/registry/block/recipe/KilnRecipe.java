@@ -17,7 +17,7 @@ import java.util.Random;
  * Created by primetoxinz on 5/16/17.
  */
 public class KilnRecipe extends BlockRecipe implements IHeatRecipe {
-    private int heat;
+    private final int heat;
     private boolean ignoreHeat;
 
     public KilnRecipe(BlockIngredient input, List<ItemStack> outputs, int heat) {
@@ -50,12 +50,12 @@ public class KilnRecipe extends BlockRecipe implements IHeatRecipe {
 
     @Override
     public boolean matches(World world, BlockPos pos, IBlockState state) {
-        if(super.matches(world,pos,state)) {
-           if(!ignore()) {
-               int heat =  KilnStructureManager.getHeat(world,pos.down());
-               return heat == getHeat();
-           }
-           return true;
+        if (super.matches(world, pos, state)) {
+            if (!ignore()) {
+                int heat = KilnStructureManager.getHeat(world, pos.down());
+                return heat == getHeat();
+            }
+            return true;
         }
         return false;
     }

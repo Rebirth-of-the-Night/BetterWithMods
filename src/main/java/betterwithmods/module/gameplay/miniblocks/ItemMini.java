@@ -5,7 +5,6 @@ import betterwithmods.module.gameplay.miniblocks.tiles.TileMini;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemBlock;
@@ -17,6 +16,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 
 public class ItemMini extends ItemBlock {
@@ -55,8 +55,8 @@ public class ItemMini extends ItemBlock {
         if (state.getBlock() == item.block) {
             setTileEntityNBT(world, player, pos, stack);
             TileEntity tile = world.getTileEntity(pos);
-            if(tile instanceof TileMini)
-                setNBT((TileMini) tile,world, stack);
+            if (tile instanceof TileMini)
+                setNBT((TileMini) tile, world, stack);
             ((BlockMini) item.block).onBlockPlacedBy(world, pos, state, player, stack, side, hitX, hitY, hitZ);
             if (player instanceof EntityPlayerMP)
                 CriteriaTriggers.PLACED_BLOCK.trigger((EntityPlayerMP) player, pos, stack);
@@ -94,7 +94,7 @@ public class ItemMini extends ItemBlock {
     @Override
     public String getItemStackDisplayName(ItemStack stack) {
         NBTTagCompound tag = stack.getSubCompound("texture");
-        String type = I18n.format("bwm.unknown_mini.name").trim();
+        @SuppressWarnings("deprecation") String type = I18n.translateToLocal("bwm.unknown_mini.name").trim();
         if (tag != null) {
             IBlockState state = NBTUtil.readBlockState(tag);
             ItemStack block = new ItemStack(state.getBlock(), 1, state.getBlock().getMetaFromState(state));
@@ -103,7 +103,8 @@ public class ItemMini extends ItemBlock {
                 type = itemBlock.getItemStackDisplayName(block);
             }
         }
-        return I18n.format(this.getTranslationKey(stack) + ".name", type);
+        //noinspection deprecation
+        return I18n.translateToLocalFormatted(this.getTranslationKey(stack) + ".name", type);
     }
 
     @Override

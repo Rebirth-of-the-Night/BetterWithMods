@@ -186,7 +186,7 @@ public class House extends AbandonedVillagePiece {
 
     @Override
     public StructureVillagePieces.PieceWeight getVillagePieceWeight(Random random, int size) {
-        return new StructureVillagePieces.PieceWeight(House.class, 8, MathHelper.getInt(random, 0 + size, 3 + size * 2));
+        return new StructureVillagePieces.PieceWeight(House.class, 8, MathHelper.getInt(random, size, 3 + size * 2));
     }
 
     @Override

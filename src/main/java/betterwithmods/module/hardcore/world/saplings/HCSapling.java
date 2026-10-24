@@ -20,7 +20,7 @@ import java.util.List;
 
 public class HCSapling extends Feature {
 
-    public static List<SaplingConversion> SAPLING_CONVERSIONS = Lists.newArrayList();
+    public static final List<SaplingConversion> SAPLING_CONVERSIONS = Lists.newArrayList();
 
     public static IBlockState getSapling(BlockPlanks.EnumType type) {
         return Blocks.SAPLING.getDefaultState().withProperty(BlockSapling.TYPE, type);
@@ -48,7 +48,7 @@ public class HCSapling extends Feature {
             IBlockState state = event.getPlacedBlock();
             IBlockState replaced = event.getBlockSnapshot().getReplacedBlock();
             //getBlock().isReplaceable(event.getWorld(), event.getBlockSnapshot().getPos())
-            if(replaced.getMaterial().isReplaceable()) {
+            if (replaced.getMaterial().isReplaceable()) {
                 for (SaplingConversion conversion : SAPLING_CONVERSIONS) {
                     if (conversion.ingredient.apply(event.getWorld(), event.getPos(), state)) {
                         event.getWorld().setBlockState(event.getPos(), conversion.getReplacement().getDefaultState());
@@ -63,7 +63,7 @@ public class HCSapling extends Feature {
         return true;
     }
 
-    public class SaplingConversion {
+    public static class SaplingConversion {
         private final BlockIngredient ingredient;
         private final Block replacement;
 

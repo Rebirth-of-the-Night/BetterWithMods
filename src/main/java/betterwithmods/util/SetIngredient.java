@@ -74,7 +74,7 @@ public class SetIngredient extends Ingredient implements Set<Ingredient> {
 
     @Override
     public boolean containsAll(@Nonnull Collection<?> collection) {
-        return ingredients.containsAll(collection);
+        return ingredients.contains(collection);
     }
 
     @Override

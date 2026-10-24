@@ -57,11 +57,13 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         return state.withProperty(TYPE, EnumType.byMeta(meta));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -70,7 +72,7 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
     @Override
     public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
         for (EnumType type : EnumType.VALUES)
-                items.add(getStack(type));
+            items.add(getStack(type));
     }
 
     @SuppressWarnings("deprecation")
@@ -83,7 +85,7 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
             case NETHER_BRICK:
                 return Lists.newArrayList(ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.NETHER_SLUDGE));
             default:
-                return super.getDrops(world,pos,state,fortune);
+                return super.getDrops(world, pos, state, fortune);
         }
     }
 
@@ -92,6 +94,7 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         return state.getValue(TYPE).getMeta();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         EnumType type = state.getValue(TYPE);
@@ -111,11 +114,13 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face != EnumFacing.DOWN ? BlockFaceShape.UNDEFINED : BlockFaceShape.CENTER;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return false;
@@ -126,6 +131,7 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         return world.isSideSolid(pos.down(), EnumFacing.UP);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         if (!world.isSideSolid(pos.down(), EnumFacing.UP)) {
@@ -134,6 +140,7 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(TYPE, EnumType.byMeta(meta));
@@ -158,8 +165,8 @@ public class BlockUnfiredPottery extends BWMBlock implements IMultiVariants {
         NETHER_BRICK(5, "nether_brick");
         private static final EnumType[] VALUES = values();
 
-        private String name;
-        private int meta;
+        private final String name;
+        private final int meta;
 
         EnumType(int meta, String name) {
             this.meta = meta;

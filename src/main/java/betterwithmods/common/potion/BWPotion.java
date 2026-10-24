@@ -9,13 +9,15 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class BWPotion extends Potion {
     private ResourceLocation icon;
-    private boolean beneficial;
+    private final boolean beneficial;
+
     public BWPotion(String name, boolean b, int potionColor) {
         super(false, potionColor);
         this.beneficial = b;
         setRegistryName(name);
         this.setPotionName("potion." + name);
     }
+
     @SideOnly(Side.CLIENT)
     public boolean isBeneficial() {
         return this.beneficial;//decides top or bottom row
@@ -24,11 +26,13 @@ public class BWPotion extends Potion {
     public ResourceLocation getIcon() {
         return icon;
     }
+
     public void setIcon(ResourceLocation icon) {
         this.icon = icon;
     }
 
-    public void tick(EntityLivingBase entity) {}
+    public void tick(EntityLivingBase entity) {
+    }
 
     @Override
     public Potion setIconIndex(int p_76399_1_, int p_76399_2_) {

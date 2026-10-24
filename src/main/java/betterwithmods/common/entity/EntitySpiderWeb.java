@@ -28,7 +28,7 @@ public class EntitySpiderWeb extends EntityThrowable {
     @Override
     protected void onImpact(RayTraceResult result) {
         BlockPos pos = result.getBlockPos();
-        if(pos != null && (pos.getY() < 0 || pos.getY() >= 256))
+        if (pos != null && (pos.getY() < 0 || pos.getY() >= 256))
             return;
 
         IBlockState state;
@@ -39,7 +39,7 @@ public class EntitySpiderWeb extends EntityThrowable {
                     return;
                 }
                 BlockPos offset = pos.offset(result.sideHit);
-                if(world.getBlockState(offset).getMaterial().isReplaceable()) {
+                if (world.getBlockState(offset).getMaterial().isReplaceable()) {
                     world.setBlockState(offset, Blocks.WEB.getDefaultState());
                 }
                 setDead();
@@ -54,8 +54,6 @@ public class EntitySpiderWeb extends EntityThrowable {
                     world.setBlockState(pos, Blocks.WEB.getDefaultState());
                 }
                 setDead();
-                break;
-            default:
                 break;
         }
     }

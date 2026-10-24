@@ -22,7 +22,7 @@ import java.util.Random;
  */
 public class GuiHunger {
 
-    public static GuiHunger INSTANCE = new GuiHunger();
+    public static final GuiHunger INSTANCE = new GuiHunger();
     private final Random rand = new Random();
     private final Minecraft mc = Minecraft.getMinecraft();
     private int shakeCounter = 0;
@@ -38,7 +38,6 @@ public class GuiHunger {
         drawFoodOverlay(left, top);
     }
 
-    @SuppressWarnings("Duplicates")
     @SideOnly(Side.CLIENT)
     private void drawFoodOverlay(int left, int top) {
         EntityPlayer player = this.mc.player;

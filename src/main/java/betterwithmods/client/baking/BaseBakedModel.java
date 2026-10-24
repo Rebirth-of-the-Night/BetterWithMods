@@ -65,7 +65,7 @@ public abstract class BaseBakedModel implements IBakedModel {
 
     public void addThirdPersonTransformation(TRSRTransformation transformation) {
         addTransformation(ItemCameraTransforms.TransformType.THIRD_PERSON_RIGHT_HAND, transformation);
-        addTransformation(ItemCameraTransforms.TransformType.THIRD_PERSON_LEFT_HAND,  toLeftHand(transformation));
+        addTransformation(ItemCameraTransforms.TransformType.THIRD_PERSON_LEFT_HAND, toLeftHand(transformation));
     }
 
     // ForgeBlockStateV1 transforms

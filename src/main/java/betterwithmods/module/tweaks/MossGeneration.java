@@ -26,26 +26,26 @@ import java.util.stream.Collectors;
  * Created by primetoxinz on 4/20/17.
  */
 public class MossGeneration extends Feature {
-    private static HashMap<Block,IBlockState> CONVERTED_BLOCKS = new HashMap<>();
+    private static final HashMap<Block, IBlockState> CONVERTED_BLOCKS = new HashMap<>();
 
     public static int RADIUS;
     public static int RATE;
     public static boolean DISABLE_VINE_RECIPES;
 
     public static void addBlockConversion(Block block, IBlockState mossyState) { //TODO: Could be the new block meta ingredient possibly
-        CONVERTED_BLOCKS.put(block,mossyState);
+        CONVERTED_BLOCKS.put(block, mossyState);
     }
 
     @Override
     public void setupConfig() {
         RADIUS = loadPropInt("Moss radius from the mob spawner", "", 5);
         RATE = loadPropInt("Moss grow rate", "1 out of this rate will cause a moss to try to generate", 100);
-        DISABLE_VINE_RECIPES = loadPropBool("Disable Vine Recipes","Disables the mossy cobblestone and mossy brick recipes involving vines.",true);
+        DISABLE_VINE_RECIPES = loadPropBool("Disable Vine Recipes", "Disables the mossy cobblestone and mossy brick recipes involving vines.", true);
     }
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
-        if(DISABLE_VINE_RECIPES) {
+        if (DISABLE_VINE_RECIPES) {
             BWMRecipes.removeRecipe("minecraft:mossy_cobblestone");
             BWMRecipes.removeRecipe("minecraft:mossy_stonebrick");
         }
@@ -53,8 +53,8 @@ public class MossGeneration extends Feature {
 
     @Override
     public void init(FMLInitializationEvent event) {
-        addBlockConversion(Blocks.COBBLESTONE,Blocks.MOSSY_COBBLESTONE.getDefaultState());
-        addBlockConversion(Blocks.STONEBRICK,Blocks.STONEBRICK.getDefaultState().withProperty(BlockStoneBrick.VARIANT, BlockStoneBrick.EnumType.MOSSY));
+        addBlockConversion(Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE.getDefaultState());
+        addBlockConversion(Blocks.STONEBRICK, Blocks.STONEBRICK.getDefaultState().withProperty(BlockStoneBrick.VARIANT, BlockStoneBrick.EnumType.MOSSY));
     }
 
     @SubscribeEvent

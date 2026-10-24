@@ -33,7 +33,7 @@ import org.lwjgl.opengl.GL11;
  * Created by primetoxinz on 6/7/17.
  */
 public class ClientEventHandler {
-    public static Minecraft mc = Minecraft.getMinecraft();
+    public static final Minecraft mc = Minecraft.getMinecraft();
 
     public static void renderBlock(IBlockState state, BlockPos pos, World world) {
         Tessellator tessellator = Tessellator.getInstance();
@@ -109,15 +109,15 @@ public class ClientEventHandler {
     }
 
     public static void renderMiniBlock(World world, Block block, BlockPos pos, ItemStack stack, EntityPlayer player, EnumFacing side, RayTraceResult target, double partial) {
-        Vec3d vec = target.hitVec.add(-target.getBlockPos().getX(),-target.getBlockPos().getY(),-target.getBlockPos().getZ());
-        float x = (float) vec.x , y = (float) vec.y, z = (float) vec.z;
+        Vec3d vec = target.hitVec.add(-target.getBlockPos().getX(), -target.getBlockPos().getY(), -target.getBlockPos().getZ());
+        float x = (float) vec.x, y = (float) vec.y, z = (float) vec.z;
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.glLineWidth(4.0F);
         GlStateManager.disableTexture2D();
         GlStateManager.depthMask(false);
         pos = pos.offset(side);
-        if (world.mayPlace(block,pos,true,side,player) && world.getWorldBorder().contains(pos)) {
+        if (world.mayPlace(block, pos, true, side, player) && world.getWorldBorder().contains(pos)) {
             double dx = (player.lastTickPosX + (player.posX - player.lastTickPosX) * partial);
             double dy = (player.lastTickPosY + (player.posY - player.lastTickPosY) * partial);
             double dz = (player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * partial);
@@ -131,6 +131,7 @@ public class ClientEventHandler {
         GlStateManager.disableBlend();
     }
 
+    @SuppressWarnings("EmptyMethod")
     @SideOnly(Side.CLIENT)
     @SubscribeEvent
     public void putTooltip(ItemTooltipEvent e) {

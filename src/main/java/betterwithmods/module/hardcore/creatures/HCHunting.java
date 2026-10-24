@@ -1,53 +1,55 @@
 package betterwithmods.module.hardcore.creatures;
 
+import betterwithmods.common.BWOreDictionary;
 import betterwithmods.common.entity.ai.ShooterSpiderWeb;
 import betterwithmods.module.Feature;
 import betterwithmods.util.EntityUtils;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Created by primetoxinz on 4/22/17.
  */
 public class HCHunting extends Feature {
 
+    private static final Predicate<ItemStack> isMeat = stack -> BWOreDictionary.isOre(stack, "listAllmeat");
     public static boolean spidersShootWebs;
 
-    public static List<Class<? extends Entity>> zombiesAttack, spiderAttack;
+    public static List<Class> zombiesAttack, spiderAttack;
 
     @Override
     public void setupConfig() {
         spidersShootWebs = loadPropBool("Spiders Shoot Web", "Spiders shoot webs at targets", true);
-        String[] zombieStrings = loadPropStringList("Mobs Zombies Attack", "List of entity classes which zombies will attack", new String[]{"minecraft:cow", "minecraft:sheep", "minecraft:pig", "minecraft:llama"});
-        String[] spiderStrings = loadPropStringList("Mobs Spider Attack", "List of entity classes which spiders will attack", new String[]{"minecraft:chicken","minecraft:rabbit"});
+        String[] zombieStrings = loadPropStringList("Mobs Zombies Attack", "List of entity classes which zombies will attack", new String[]{"net.minecraft.entity.passive.EntityCow", "net.minecraft.entity.passive.EntitySheep", "net.minecraft.entity.passive.EntityPig", "net.minecraft.entity.passive.EntityLlama"});
+        String[] spiderStrings = loadPropStringList("Mobs Spider Attack", "List of entity classes which spiders will attack", new String[]{"net.minecraft.entity.passive.EntityChicken", "net.minecraft.entity.passive.EntityRabbit",});
         zombiesAttack = EntityUtils.loadEntitiesFromStrings(zombieStrings);
         spiderAttack = EntityUtils.loadEntitiesFromStrings(spiderStrings);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings("unchecked")
     @SubscribeEvent
     public void addEntityAI(EntityJoinWorldEvent evt) {
         if (evt.getEntity() instanceof EntityCreature) {
             EntityCreature entity = (EntityCreature) evt.getEntity();
             if (entity instanceof EntityZombie) {
-                for (Class<? extends Entity> clazz : zombiesAttack) {
-                    if (EntityLivingBase.class.isAssignableFrom(clazz)) ((EntityZombie) entity).targetTasks.addTask(3, new EntityAINearestAttackableTarget(entity, clazz, true));
+                for (Class clazz : zombiesAttack) {
+                    entity.targetTasks.addTask(3, new EntityAINearestAttackableTarget(entity, clazz, true));
                 }
             }
             if (entity instanceof EntitySpider) {
-                for (Class<? extends Entity> clazz : spiderAttack) {
-                    ((EntitySpider) entity).targetTasks.addTask(3, new EntityAINearestAttackableTarget(entity, clazz, false));
+                for (Class clazz : spiderAttack) {
+                    entity.targetTasks.addTask(3, new EntityAINearestAttackableTarget(entity, clazz, false));
                 }
                 if (spidersShootWebs) {
-                    ((EntitySpider) entity).tasks.addTask(3, new ShooterSpiderWeb((EntitySpider) entity, 200, 15.0F));
+                    entity.tasks.addTask(3, new ShooterSpiderWeb((EntitySpider) entity, 200, 15.0F));
                 }
             }
         }

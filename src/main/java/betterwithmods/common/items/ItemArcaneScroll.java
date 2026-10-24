@@ -37,10 +37,9 @@ public class ItemArcaneScroll extends Item {
 
     public static Enchantment getEnchantment(ItemStack scroll) {
         NBTTagCompound tag = scroll.getTagCompound();
-        if (tag.hasKey("enchant")) {
+        if (tag != null && tag.hasKey("enchant")) {
             int e = tag.getInteger("enchant");
             return Enchantment.getEnchantmentByID(e);
-
         }
         return null;
     }
@@ -62,6 +61,7 @@ public class ItemArcaneScroll extends Item {
     /**
      * Return an item rarity from EnumRarity
      */
+    @SuppressWarnings("deprecation")
     @Override
     public EnumRarity getRarity(ItemStack stack) {
         return EnumRarity.UNCOMMON;
@@ -74,6 +74,8 @@ public class ItemArcaneScroll extends Item {
         Enchantment enchantment = Enchantment.getEnchantmentByID(id);
         if (enchantment != null) {
             tooltip.add(enchantment.getTranslatedName(-1));
+        } else {
+            tooltip.add("Invalid Enchantment");
         }
     }
 

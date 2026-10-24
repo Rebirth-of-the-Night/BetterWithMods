@@ -40,14 +40,12 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
-import org.apache.commons.lang3.reflect.FieldUtils;
-
 import java.util.Random;
 
 /**
@@ -57,8 +55,7 @@ public class HCFishing extends Feature {
     public static boolean requireBait, restrictToOpenWater, overrideLoottable;
     public static int minimumWaterDepth;
 
-    public static ResourceLocation HCFISHING_LOOT = LootTableList
-            .register(new ResourceLocation(BWMod.MODID, "gameplay/fishing"));
+    public static final ResourceLocation HCFISHING_LOOT = LootTableList.register(new ResourceLocation(BWMod.MODID, "gameplay/fishing"));
 
     private static final ResourceLocation BAITED_FISHING_ROD = new ResourceLocation(BWMod.MODID, "baited_fishing_rod");
     public static Ingredient BAIT = Ingredient.EMPTY;
@@ -67,16 +64,10 @@ public class HCFishing extends Feature {
 
     @Override
     public void setupConfig() {
-        requireBait = loadPropBool("Require Bait",
-                "Change Fishing Rods to require being Baited with certain items to entice fish, they won't nibble without it!",
-                true);
-        overrideLoottable = loadPropBool("Override Loottable",
-                "Override the vanilla gameplay/fishing loottable with betterwithmods:gameplay/fishing", true);
-        restrictToOpenWater = loadPropBool("Restrict to Open Water",
-                "Fishing on underground locations won't work, hook must be placed on a water block with line of sight to the sky.",
-                true);
-        minimumWaterDepth = loadPropInt("Minimum Water Depth",
-                "If higher than 1, requires bodies of water to have a minimum depth for fishing to be successful.", 3);
+        requireBait = loadPropBool("Require Bait", "Change Fishing Rods to require being Baited with certain items to entice fish, they won't nibble without it!", true);
+        overrideLoottable = loadPropBool("Override Loottable", "Override the vanilla gameplay/fishing loottable with betterwithmods:gameplay/fishing", true);
+        restrictToOpenWater = loadPropBool("Restrict to Open Water", "Fishing on underground locations won't work, hook must be placed on a water block with line of sight to the sky.", true);
+        minimumWaterDepth = loadPropInt("Minimum Water Depth", "If higher than 1, requires bodies of water to have a minimum depth for fishing to be successful.", 3);
         configuration = new FishingTimes();
     }
 
@@ -89,27 +80,27 @@ public class HCFishing extends Feature {
 
     @Override
     public void postInit(FMLPostInitializationEvent event) {
-        BAIT = StackIngredient.fromStacks(loadItemStackArray("Bait", "Add items as valid fishing bait",
-                new ItemStack[] { new ItemStack(Items.SPIDER_EYE), new ItemStack(BWMItems.CREEPER_OYSTER),
-                        new ItemStack(Items.FISH, 1, 2), new ItemStack(Items.FISH, 1, 3),
-                        new ItemStack(BWMItems.BAT_WING, 1), new ItemStack(BWMItems.COOKED_BAT_WING, 1),
-                        new ItemStack(Items.ROTTEN_FLESH) }));
+        BAIT = StackIngredient.fromStacks(loadItemStackArray("Bait", "Add items as valid fishing bait", new ItemStack[]{
+                new ItemStack(Items.SPIDER_EYE),
+                new ItemStack(BWMItems.CREEPER_OYSTER),
+                new ItemStack(Items.FISH, 1, 2),
+                new ItemStack(Items.FISH, 1, 3),
+                new ItemStack(BWMItems.BAT_WING, 1),
+                new ItemStack(BWMItems.COOKED_BAT_WING, 1),
+                new ItemStack(Items.ROTTEN_FLESH)
+        }));
         addHardcoreRecipe(new BaitingRecipe());
     }
 
-    // Override loottables
+    //Override loottables
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onLootTableLoad(LootTableLoadEvent event) {
         if (overrideLoottable && event.getName().equals(LootTableList.GAMEPLAY_FISHING)) {
             LootTable table = event.getLootTableManager().getLootTableFromLocation(HCFISHING_LOOT);
-            // this is a shitty hack to stop the overriding loottable from being frozen
-            // immediately and stopping other modded events from being able to apply their
-            // additions to to the fishing loottable
-            try {
-                FieldUtils.writeField(LootTable.class.getField("isFrozen"), table, false, true);
-            } catch (IllegalAccessException | NoSuchFieldException | SecurityException e) {
-            }
+            //FIXME this is a shitty hack to stop the overriding loottable from being frozen immediately and stopping other modded events from being able to apply their additions to to the fishing loottable
+            //noinspection deprecation
+            ReflectionHelper.setPrivateValue(LootTable.class, table, false, "isFrozen");
             event.setTable(table);
         }
     }
@@ -346,9 +337,13 @@ public class HCFishing extends Feature {
     }
 
     public class FishingTimes {
-        public int minimumTime;
-        public double initialTime;
-        public double nightModifier, rainModifier, fullMoonModifier, dawnModifier, duskModifier;
+        public final int minimumTime;
+        public final double initialTime;
+        public final double nightModifier;
+        public final double rainModifier;
+        public final double fullMoonModifier;
+        public final double dawnModifier;
+        public final double duskModifier;
 
         public FishingTimes() {
             initialTime = loadPropDouble("Base Time", "Starting time for which fishing events are calculated in minutes", 1);

@@ -6,10 +6,10 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 
 public class PotionTemplate {
-    ResourceLocation resourceLocation;
-    int duration;
-    int amplifier;
-    boolean curable;
+    final ResourceLocation resourceLocation;
+    final int duration;
+    final int amplifier;
+    final boolean curable;
 
     public PotionTemplate(ResourceLocation resourceLocation, int duration, int amplifier, boolean curable) {
         this.resourceLocation = resourceLocation;
@@ -25,7 +25,7 @@ public class PotionTemplate {
     public PotionEffect createEffect() {
         Potion potion = getPotion();
         PotionEffect potionEffect = new PotionEffect(potion, duration, amplifier, false, false);
-        if(!curable)
+        if (!curable)
             potionEffect.setCurativeItems(Lists.newArrayList());
         return potionEffect;
     }

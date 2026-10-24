@@ -63,6 +63,7 @@ public class ShapedAnvilRecipe extends ShapedOreRecipe {
     /**
      * Based on {@link net.minecraft.item.crafting.ShapedRecipes#checkMatch(InventoryCrafting, int, int, boolean)}
      */
+    @SuppressWarnings("JavadocReference")
     protected boolean checkMatch(InventoryCrafting inv, int startX, int startY, boolean mirror) {
         for (int x = 0; x < MAX_CRAFT_GRID_WIDTH; x++) {
             for (int y = 0; y < MAX_CRAFT_GRID_HEIGHT; y++) {

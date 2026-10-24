@@ -93,9 +93,10 @@ public class BlockKiln extends BWMBlock {
         return Math.max(0, Math.max(0, 60 * (8 - Math.max(secondaryFire, 0))) / 8 + 20);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
-        if(world.isAirBlock(pos.up())) {
+        if (world.isAirBlock(pos.up())) {
             setCookCounter(world, pos, 0);
         }
     }
@@ -113,6 +114,7 @@ public class BlockKiln extends BWMBlock {
         world.setBlockState(pos, world.getBlockState(pos).withProperty(COOK, cookCounter));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(COOK, meta);

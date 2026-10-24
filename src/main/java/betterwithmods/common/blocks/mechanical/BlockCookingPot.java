@@ -60,11 +60,13 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
         return BlockRenderLayer.CUTOUT_MIPPED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -91,11 +93,18 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
         return new BlockStateContainer(this, TYPE, DirUtils.TILTING);
     }
 
+    @SuppressWarnings("deprecation")
+    @Override
+    public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
+        return super.getActualState(state, worldIn, pos);
+    }
+
     @Override
     public int getMetaFromState(IBlockState state) {
         return state.getValue(TYPE).getMeta();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(TYPE, EnumType.byMeta(meta));
@@ -105,14 +114,12 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         if (player.isSneaking())
             return false;
-        if (world.isRemote) {
-            return true;
-        } else {
+        if (!world.isRemote) {
             if (world.getTileEntity(pos) != null && world.getTileEntity(pos).hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null)) {
                 player.openGui(BWMod.instance, 0, world, pos.getX(), pos.getY(), pos.getZ());
             }
-            return true;
         }
+        return true;
     }
 
     @Nullable
@@ -149,6 +156,7 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
         };
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean hasComparatorInputOverride(IBlockState state) {
         return true;
@@ -171,6 +179,7 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
         return super.getComparatorInputOverride(blockState, worldIn, pos);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face == state.getValue(DirUtils.TILTING) ? BlockFaceShape.BOWL : BlockFaceShape.CENTER_BIG;
@@ -183,8 +192,8 @@ public class BlockCookingPot extends BWMBlock implements IMultiVariants {
 
         private static final EnumType[] VALUES = values();
 
-        private int meta;
-        private String name;
+        private final int meta;
+        private final String name;
 
         EnumType(int meta, String name) {
             this.meta = meta;

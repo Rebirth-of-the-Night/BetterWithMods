@@ -28,10 +28,9 @@ import java.util.List;
  */
 
 public class BakedModelKiln implements IBakedModel {
-    @SuppressWarnings("deprecation")
     @Override
     public List<BakedQuad> getQuads(@Nullable IBlockState state, @Nullable EnumFacing side, long rand) {
-        if(state.getBlock() != BWMBlocks.KILN)
+        if (state.getBlock() != BWMBlocks.KILN)
             return Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelShapes().getModelManager().getMissingModel().getQuads(state, side, rand);
 
         BlockRenderLayer layer = MinecraftForgeClient.getRenderLayer();
@@ -44,12 +43,13 @@ public class BakedModelKiln implements IBakedModel {
         }
 
         Minecraft mc = Minecraft.getMinecraft();
-        if(heldState == null && layer == BlockRenderLayer.SOLID) {
+        if (heldState == null && layer == BlockRenderLayer.SOLID) {
             // No camo
             ModelResourceLocation path = new ModelResourceLocation("minecraft:brick_block");
             return mc.getBlockRendererDispatcher().getBlockModelShapes().getModelManager().getModel(path).getQuads(state, side, rand);
-        } else if(heldState != null) {
-            if(heldState.getBlock().canRenderInLayer(heldState, layer)) {
+        } else if (heldState != null) {
+            if (heldState.getBlock().canRenderInLayer(heldState, layer)) {
+                @SuppressWarnings("deprecation")
                 IBlockState actual = heldState.getBlock().getActualState(heldState, new FakeBlockAccess(heldWorld), heldPos);
 
                 // Steal camo's model
@@ -84,6 +84,7 @@ public class BakedModelKiln implements IBakedModel {
         return Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite("minecraft:blocks/brick");
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public ItemCameraTransforms getItemCameraTransforms() {
         return ItemCameraTransforms.DEFAULT;
@@ -116,7 +117,7 @@ public class BakedModelKiln implements IBakedModel {
         @Override
         public IBlockState getBlockState(@Nonnull BlockPos pos) {
             IBlockState state = compose.getBlockState(pos);
-            if(state.getBlock() instanceof BlockKiln) {
+            if (state.getBlock() instanceof BlockKiln) {
                 state = ((TileKiln) compose.getTileEntity(pos)).camoState;
             }
             return state == null ? Blocks.AIR.getDefaultState() : state;

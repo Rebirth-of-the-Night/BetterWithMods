@@ -17,10 +17,10 @@ import net.minecraftforge.common.IPlantable;
 import java.util.Random;
 
 public class WorldGenBloodTree extends WorldGenAbstractTree {
-    private IBlockState log = BWMBlocks.BLOOD_LOG.getDefaultState();
-    private IBlockState leaves = BWMBlocks.BLOOD_LEAVES.getDefaultState().withProperty(BlockLeaves.DECAYABLE, true);
+    private final IBlockState log = BWMBlocks.BLOOD_LOG.getDefaultState();
+    private final IBlockState leaves = BWMBlocks.BLOOD_LEAVES.getDefaultState().withProperty(BlockLeaves.DECAYABLE, true);
 
-    private BlockIngredient BLOOD_LOG = new StateIngredient(BWMBlocks.BLOOD_LOG);
+    private final BlockIngredient BLOOD_LOG = new StateIngredient(BWMBlocks.BLOOD_LOG);
 
     public WorldGenBloodTree() {
         super(true);
@@ -141,6 +141,25 @@ public class WorldGenBloodTree extends WorldGenAbstractTree {
                 doFloodFill(world, pos.offset(f), maxRange - 1, replace);
             }
         }
+    }
+
+    @SuppressWarnings("EmptyMethod")
+    private void generateLeafExpansion(World world, BlockPos pos, EnumFacing.Axis axis) {
+
+//        for (int i = -1; i <= 1; i++) {
+//            for (int j = -1; j <= 1; j++) {
+//                BlockPos offset;
+//                if (axis == EnumFacing.Axis.X)
+//                    offset = pos.add(0, i, j);
+//                else if (axis == EnumFacing.Axis.Y)
+//                    offset = pos.add(i, 0, j);
+//                else
+//                    offset = pos.add(i, j, 0);
+//                if (canOverwrite(world.getBlockState(offset), world, offset)) {
+//                    world.setBlockState(offset, leaves);
+//                }
+//            }
+//        }
     }
 
     @Override

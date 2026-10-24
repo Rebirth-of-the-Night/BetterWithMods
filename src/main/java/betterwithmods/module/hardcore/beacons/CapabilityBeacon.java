@@ -17,15 +17,14 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 
 public class CapabilityBeacon implements ICapabilitySerializable<NBTTagCompound> {
 
     @CapabilityInject(CapabilityBeacon.class)
-    public static Capability<CapabilityBeacon> BEACON_CAPABILITY = null;
+    public static final Capability<CapabilityBeacon> BEACON_CAPABILITY = null;
 
-    private HashMap<Long, Integer> beacons = Maps.newHashMap();
+    private final HashMap<Long, Integer> beacons = Maps.newHashMap();
 
     public CapabilityBeacon() {
     }
@@ -78,8 +77,8 @@ public class CapabilityBeacon implements ICapabilitySerializable<NBTTagCompound>
     @Override
     public void deserializeNBT(NBTTagCompound nbt) {
         NBTTagList list = nbt.getTagList("list", 10);
-        for (Iterator<NBTBase> it = list.iterator(); it.hasNext(); ) {
-            NBTTagCompound tag = (NBTTagCompound) it.next();
+        for (NBTBase nbtBase : list) {
+            NBTTagCompound tag = (NBTTagCompound) nbtBase;
             Pair<Long, Integer> b = readBeaconEntry(tag);
             beacons.put(b.getKey(), b.getValue());
         }

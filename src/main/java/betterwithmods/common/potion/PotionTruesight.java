@@ -62,16 +62,14 @@ public class PotionTruesight extends BWPotion {
         if (world.getBiome(pos).getSpawnableList(EnumCreatureType.MONSTER).isEmpty())
             return false;
 
-        if(!WorldEntitySpawner.canCreatureTypeSpawnAtLocation(EntityLiving.SpawnPlacementType.ON_GROUND, world,pos))
+        if (!WorldEntitySpawner.canCreatureTypeSpawnAtLocation(EntityLiving.SpawnPlacementType.ON_GROUND, world, pos))
             return false;
 
-        if (!checkCollision(pos, world))
-            return false;
-        return true;
+        return checkCollision(pos, world);
     }
 
 
-    public static boolean ignoreLayer = false;
+    public static final boolean ignoreLayer = false;
 
     private final static AxisAlignedBB TEST_BB = new AxisAlignedBB(0.6D / 2D, 0, 0.6D / 2D, 1D - 0.6D / 2D, 1D, 1D - 0.6D / 2D);
 

@@ -33,15 +33,11 @@ import static betterwithmods.module.hardcore.creatures.chicken.EggLayer.EGG_LAYE
 public class HCChickens extends Feature {
 
     public static final ResourceLocation EGG_LAYER = new ResourceLocation(BWMod.MODID, "egglayer");
-    public static Ingredient SEEDS = new OreIngredient("seed");
+    public static final Ingredient SEEDS = new OreIngredient("seed");
 
     @Nullable
     public static EggLayer getLayer(@Nonnull Entity entity) {
         return entity.getCapability(EGG_LAYER_CAP, EnumFacing.DOWN);
-    }
-
-    @Override
-    public void setupConfig() {
     }
 
     @Override

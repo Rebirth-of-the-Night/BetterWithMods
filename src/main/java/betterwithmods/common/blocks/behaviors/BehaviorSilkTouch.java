@@ -1,14 +1,16 @@
 package betterwithmods.common.blocks.behaviors;
 
+import betterwithmods.BWMod;
 import betterwithmods.api.tile.dispenser.IBehaviorCollect;
 import betterwithmods.common.blocks.BlockBDispenser;
 import betterwithmods.util.InvUtils;
+import betterwithmods.util.ReflectionLib;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -18,13 +20,14 @@ import java.lang.reflect.Method;
  */
 public class BehaviorSilkTouch implements IBehaviorCollect {
 
-    private static Method m = ObfuscationReflectionHelper.findMethod(Block.class, "func_180643_i", ItemStack.class, IBlockState.class);
+    @SuppressWarnings("deprecation")
+    private static final Method method = ReflectionHelper.findMethod(Block.class, ReflectionLib.SILK_TOUCH_DROP.getKey(), ReflectionLib.SILK_TOUCH_DROP.getValue(), IBlockState.class);
 
     public static ItemStack getBlockSilkTouchDrop(IBlockState state) {
         try {
-            return (ItemStack) m.invoke(state.getBlock(), state);
+            return (ItemStack) method.invoke(state.getBlock(), state);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Error getting silk touch drop for {}", state);
         }
         return null;
     }
@@ -32,7 +35,7 @@ public class BehaviorSilkTouch implements IBehaviorCollect {
     @Override
     public NonNullList<ItemStack> collect(IBlockSource source) {
         NonNullList<ItemStack> list = NonNullList.create();
-        if(BlockBDispenser.permitState(source.getBlockState())) {
+        if (BlockBDispenser.permitState(source.getBlockState())) {
             list = InvUtils.asNonnullList(getBlockSilkTouchDrop(source.getBlockState()));
             breakBlock(source.getWorld(), source.getBlockState(), source.getBlockPos());
         }

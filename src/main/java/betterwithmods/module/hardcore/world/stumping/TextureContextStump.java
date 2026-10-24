@@ -5,7 +5,7 @@ import team.chisel.ctm.api.texture.ITextureContext;
 public class TextureContextStump implements ITextureContext {
 
 
-    private int stump;
+    private final int stump;
 
     public TextureContextStump(int stump) {
         this.stump = stump;

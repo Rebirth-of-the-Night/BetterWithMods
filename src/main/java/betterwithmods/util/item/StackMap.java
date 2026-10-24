@@ -21,7 +21,7 @@ import java.util.Set;
 public class StackMap<T> implements Map<Stack, T> {
 
     private final HashMap<Stack, T> map = new HashMap<>();
-    private T defaultValue;
+    private final T defaultValue;
 
     public StackMap(T defaultValue) {
         this.defaultValue = defaultValue;

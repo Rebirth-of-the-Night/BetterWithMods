@@ -40,7 +40,7 @@ import java.util.Random;
 
 public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpower, IAdvancedRotationPlacement, IRenderRotationPlacement {
     private final int maxPower;
-    private EnumTier type;
+    private final EnumTier type;
 
     public BlockGearbox(int maxPower, EnumTier type) {
         super(Material.WOOD);
@@ -83,6 +83,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         onChange(world, pos);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         onChange(world, pos);
@@ -133,6 +134,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
     }
 
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
         boolean[] dirs = new boolean[6];
@@ -150,6 +152,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         return active | facing << 1;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(ACTIVE, (meta & 1) == 1).withProperty(DirUtils.FACING, EnumFacing.byIndex(meta >> 1));
@@ -160,11 +163,13 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         return new BlockStateContainer(this, DirUtils.FACING, ACTIVE, DirUtils.UP, DirUtils.DOWN, DirUtils.NORTH, DirUtils.SOUTH, DirUtils.WEST, DirUtils.EAST);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean hasComparatorInputOverride(IBlockState state) {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getComparatorInputOverride(IBlockState state, World worldIn, BlockPos pos) {
         return isActive(state) ? 15 : 0;
@@ -214,6 +219,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(IBlockState state, World worldIn, BlockPos pos) {
         if (type == EnumTier.STEEL)
@@ -228,6 +234,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         return SoundType.WOOD;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         if (type == EnumTier.STEEL)
@@ -247,6 +254,7 @@ public class BlockGearbox extends BlockRotate implements IBlockActive, IOverpowe
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState withRotation(IBlockState state, Rotation rot) {
         EnumFacing facing = getFacingFromState(state);

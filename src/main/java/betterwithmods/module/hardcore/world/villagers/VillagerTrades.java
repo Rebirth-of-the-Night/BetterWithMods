@@ -25,7 +25,7 @@ public class VillagerTrades {
     );
 
     public static class ItemForLevel implements EntityVillager.ITradeList {
-        public ItemStack input;
+        public final ItemStack input;
 
         public ItemForLevel(ItemStack input) {
             this.input = input;

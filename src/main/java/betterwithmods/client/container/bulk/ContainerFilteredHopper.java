@@ -34,6 +34,7 @@ public class ContainerFilteredHopper extends ContainerProgress {
             addSlotToContainer(new SlotItemHandler(player.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null), i, 8 + i * 18, 169));
         }
     }
+
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack clickedStack = ItemStack.EMPTY;

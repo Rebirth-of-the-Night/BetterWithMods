@@ -9,11 +9,11 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class BulkCraftEvent extends Event {
-    private TileEntity tile;
-    private World world;
-    private ItemStackHandler inventory;
-    private BulkRecipe recipe;
-    private NonNullList<ItemStack> outputs;
+    private final TileEntity tile;
+    private final World world;
+    private final ItemStackHandler inventory;
+    private final BulkRecipe recipe;
+    private final NonNullList<ItemStack> outputs;
 
 
     public BulkCraftEvent(TileEntity tile, World world, ItemStackHandler inventory, BulkRecipe recipe, NonNullList<ItemStack> outputs) {

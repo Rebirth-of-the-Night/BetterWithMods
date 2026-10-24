@@ -22,6 +22,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ITickable;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -30,22 +31,21 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 
 /**
  * Created by primetoxinz on 7/17/17.
  */
-public class TileEntityBeacon extends net.minecraft.tileentity.TileEntityBeacon {
+public class TileEntityBeacon extends net.minecraft.tileentity.TileEntityBeacon implements ITickable {
 
     private static final int DEFAULT_TICK_RATE = 120;
 
     private int currentLevel;
     private boolean active;
     private IBlockState type = Blocks.AIR.getDefaultState();
-    private BeaconEffect effect;
+    private BeaconEffect effect, prevEffect;
     private int tick;
-    private List<BeamSegment> segments = Lists.newArrayList();
+    private final List<BeamSegment> segments = Lists.newArrayList();
 
     @SideOnly(Side.CLIENT)
     private long beamRenderCounter;
@@ -224,8 +224,8 @@ public class TileEntityBeacon extends net.minecraft.tileentity.TileEntityBeacon 
         if (compound.hasKey("spawns")) {
             NBTTagList list = compound.getTagList("spawns", 10);
             HashSet<SpawnBeaconEffect.BindingPoint> points = Sets.newHashSet();
-            for (Iterator<NBTBase> iter = list.iterator(); iter.hasNext(); ) {
-                NBTTagCompound tag = (NBTTagCompound) iter.next();
+            for (NBTBase nbtBase : list) {
+                NBTTagCompound tag = (NBTTagCompound) nbtBase;
                 points.add(new SpawnBeaconEffect.BindingPoint(tag));
             }
             SpawnBeaconEffect.SPAWN_LIST.put(this.getPos(), points);
@@ -233,11 +233,11 @@ public class TileEntityBeacon extends net.minecraft.tileentity.TileEntityBeacon 
         super.readFromNBT(compound);
     }
 
-    @SuppressWarnings("deprecation")
     public boolean processInteraction(World world, EntityPlayer player, ItemStack stack) {
         if (player.isCreative() && !stack.isEmpty()) {
             if (stack.getItem() instanceof ItemBlock) {
                 Block block = ((ItemBlock) stack.getItem()).getBlock();
+                //noinspection deprecation
                 IBlockState state = block.getStateFromMeta(stack.getMetadata());
                 if (HCBeacons.isValidBeaconBase(state)) {
                     int r;
@@ -286,11 +286,12 @@ public class TileEntityBeacon extends net.minecraft.tileentity.TileEntityBeacon 
     }
 
 
-    public class BeamSegment extends net.minecraft.tileentity.TileEntityBeacon.BeamSegment {
+    public static class BeamSegment extends net.minecraft.tileentity.TileEntityBeacon.BeamSegment {
         public BeamSegment(float[] colorsIn) {
             super(colorsIn);
         }
 
+        @SuppressWarnings("EmptyMethod")
         @Override
         protected void incrementHeight() {
             super.incrementHeight();

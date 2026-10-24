@@ -16,7 +16,7 @@ import java.util.Set;
 
 public class BlockRailDetectorBase extends BlockRailDetector {
 
-    private Predicate<Entity> filter;
+    private final Predicate<Entity> filter;
 
     public BlockRailDetectorBase(Predicate<Entity> cart) {
         this.filter = cart;
@@ -28,16 +28,16 @@ public class BlockRailDetectorBase extends BlockRailDetector {
         if (entity instanceof EntityMinecart) {
             EntityMinecart cart = (EntityMinecart) entity;
             Optional<Entity> riding = cart.getPassengers().stream().findFirst();
-            if(riding.isPresent()) {
+            if (riding.isPresent()) {
                 return rider.apply(riding.orElse(null));
             }
         }
         return false;
     }
 
-    @SuppressWarnings("all")
+    @SafeVarargs
     @Override
-    protected <T extends EntityMinecart> List<T> findMinecarts(World worldIn, BlockPos pos, Class<T> clazz, Predicate<Entity>... filters) {
+    protected final <T extends EntityMinecart> List<T> findMinecarts(World worldIn, BlockPos pos, Class<T> clazz, Predicate<Entity>... filters) {
         AxisAlignedBB axisalignedbb = this.getDectectionBox(pos);
         Set<Predicate<Entity>> p = Sets.newHashSet(filters);
         p.add(this.filter);
@@ -45,6 +45,6 @@ public class BlockRailDetectorBase extends BlockRailDetector {
     }
 
     private AxisAlignedBB getDectectionBox(BlockPos pos) {
-        return new AxisAlignedBB((double) ((float) pos.getX() + 0.2F), (double) pos.getY(), (double) ((float) pos.getZ() + 0.2F), (double) ((float) (pos.getX() + 1) - 0.2F), (double) ((float) (pos.getY() + 1) - 0.2F), (double) ((float) (pos.getZ() + 1) - 0.2F));
+        return new AxisAlignedBB((float) pos.getX() + 0.2F, pos.getY(), (float) pos.getZ() + 0.2F, (float) (pos.getX() + 1) - 0.2F, (float) (pos.getY() + 1) - 0.2F, (float) (pos.getZ() + 1) - 0.2F);
     }
 }

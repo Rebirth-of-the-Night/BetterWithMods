@@ -8,7 +8,7 @@ import net.minecraftforge.common.capabilities.CapabilityInject;
 
 public class SteamCapability {
     @CapabilityInject(ISteamPower.class)
-    public static Capability<ISteamPower> STEAM_CAPABILITY = null;
+    public static final Capability<ISteamPower> STEAM_CAPABILITY = null;
 
     public static class CapabilitySteamPower implements Capability.IStorage<ISteamPower> {
         @Override

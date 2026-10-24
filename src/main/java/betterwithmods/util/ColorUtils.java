@@ -17,6 +17,7 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -25,8 +26,8 @@ public class ColorUtils {
     public static final PropertyEnum<EnumDyeColor> COLOR = BlockColored.COLOR;
 
     private static final EnumDyeColor[] DYES = EnumDyeColor.values();
-    public static HashMap<BlockIngredient, DyeAmount> FLOWER_TO_DYES = Maps.newHashMap();
-    private static HashMap<String, EnumDyeColor> DYE_CACHE = Maps.newHashMap();
+    public static final HashMap<BlockIngredient, DyeAmount> FLOWER_TO_DYES = Maps.newHashMap();
+    private static final HashMap<String, EnumDyeColor> DYE_CACHE = Maps.newHashMap();
 
     static {
         addFlower(BlockFlower.EnumFlowerType.DANDELION, new DyeAmount(EnumDyeColor.YELLOW, 2));
@@ -120,8 +121,8 @@ public class ColorUtils {
 
 
     public static class DyeAmount {
-        private EnumDyeColor dye;
-        private int count;
+        private final EnumDyeColor dye;
+        private final int count;
 
         public DyeAmount(EnumDyeColor dye, int count) {
             this.dye = dye;
@@ -131,5 +132,10 @@ public class ColorUtils {
         public ItemStack getStack() {
             return getDye(dye, count);
         }
+    }
+
+    public static int getDyeColor(EnumDyeColor color) {
+        //noinspection deprecation
+        return ReflectionHelper.getPrivateValue(EnumDyeColor.class, color, ReflectionLib.ENUMDYEECOLOR_COLORVALUE);
     }
 }

@@ -66,14 +66,12 @@ public class BlockBDispenser extends BlockDispenser implements IMultiVariants {
 
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
-        if (world.isRemote)
-            return true;
-        else {
+        if (!world.isRemote) {
             if (world.getTileEntity(pos) != null) {
                 player.openGui(BWMod.instance, 0, world, pos.getX(), pos.getY(), pos.getZ());
             }
-            return true;
         }
+        return true;
     }
 
     private boolean isRedstonePowered(IBlockState state, World world, BlockPos pos) {
@@ -174,10 +172,12 @@ public class BlockBDispenser extends BlockDispenser implements IMultiVariants {
         return new TileEntityBlockDispenser();
     }
 
+    @SuppressWarnings("deprecation")
     public boolean hasComparatorInputOverride(IBlockState state) {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     public int getComparatorInputOverride(IBlockState blockState, World worldIn, BlockPos pos) {
         TileEntity tile = worldIn.getTileEntity(pos);
         if (tile != null && tile.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null)) {

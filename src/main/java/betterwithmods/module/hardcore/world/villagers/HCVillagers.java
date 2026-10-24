@@ -27,7 +27,8 @@ public class HCVillagers extends Feature {
 
     private static final ResourceLocation LEVELING = new ResourceLocation(BWMod.MODID, "villager_leveling");
 
-    private static boolean clearTrades = true;
+    private static final boolean clearTrades = true;
+    private static final boolean leveling = true;
     private static boolean disableZombieCuring = true;
 
     @Override

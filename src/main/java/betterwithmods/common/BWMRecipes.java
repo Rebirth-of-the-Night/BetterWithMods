@@ -1,6 +1,8 @@
 package betterwithmods.common;
 
+import betterwithmods.BWMod;
 import betterwithmods.util.InvUtils;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.google.gson.Gson;
@@ -122,10 +124,10 @@ public final class BWMRecipes {
         return Sets.newHashSet();
     }
 
-    @SuppressWarnings("deprecation")
     public static IBlockState getStateFromStack(ItemStack stack) {
         if (stack != null && stack.getItem() instanceof ItemBlock) {
             final ItemBlock itemBlock = ((ItemBlock) stack.getItem());
+            //noinspection deprecation
             return itemBlock.getBlock().getStateFromMeta(itemBlock.getMetadata(stack));
         }
         return null;
@@ -194,20 +196,20 @@ public final class BWMRecipes {
         // janky I know but it works
         String suffix = result.getItem().getHasSubtypes() ? "_" + result.getItemDamage() : "";
 
-        String name = result.getItem().getRegistryName().getPath() + suffix;
-        if (name.contains("material") || name.contains("aesthetic"))
-            name = result.getTranslationKey().replace("item.bwm:", "").replace("tile.bwm:", "");
+        StringBuilder name = new StringBuilder(result.getItem().getRegistryName().getPath() + suffix);
+        if (name.toString().contains("material") || name.toString().contains("aesthetic"))
+            name = new StringBuilder(result.getTranslationKey().replace("item.bwm:", "").replace("tile.bwm:", ""));
 
         File f = new File(RECIPE_DIR, name + ".json");
 
         while (f.exists()) {
-            name += "_alt";
+            name.append("_alt");
             f = new File(RECIPE_DIR, name + ".json");
         }
         try (FileWriter w = new FileWriter(f)) {
             GSON.toJson(json, w);
         } catch (IOException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Error writing recipe: {}", name.toString(), e);
         }
     }
 
@@ -236,15 +238,15 @@ public final class BWMRecipes {
         // janky I know but it works
         String suffix = result.getItem().getHasSubtypes() ? "_" + result.getItemDamage() : "";
 
-        String name = result.getItem().getRegistryName().getPath() + suffix;
-        if (name.contains("material"))
-            name = result.getTranslationKey().replace("item.bwm:", "");
+        StringBuilder name = new StringBuilder(result.getItem().getRegistryName().getPath() + suffix);
+        if (name.toString().contains("material"))
+            name = new StringBuilder(result.getTranslationKey().replace("item.bwm:", ""));
 
 
         File f = new File(RECIPE_DIR, name + ".json");
 
         while (f.exists()) {
-            name += "_alt";
+            name.append("_alt");
             f = new File(RECIPE_DIR, name + ".json");
         }
 
@@ -252,7 +254,7 @@ public final class BWMRecipes {
         try (FileWriter w = new FileWriter(f)) {
             GSON.toJson(json, w);
         } catch (IOException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Error writing recipe: {}", name.toString(), e);
         }
     }
 
@@ -290,4 +292,21 @@ public final class BWMRecipes {
 
         throw new IllegalArgumentException("Not a block, item, stack, or od name");
     }
+
+    private static void generateConstants() {
+        List<Map<String, Object>> json = new ArrayList<>();
+        for (String s : USED_OD_NAMES) {
+            Map<String, Object> entry = new HashMap<>();
+            entry.put("name", s.toUpperCase(Locale.ROOT));
+            entry.put("ingredient", ImmutableMap.of("type", "forge:ore_dict", "ore", s));
+            json.add(entry);
+        }
+
+        try (FileWriter w = new FileWriter(new File(RECIPE_DIR, "_constants.json"))) {
+            GSON.toJson(json, w);
+        } catch (IOException e) {
+            BWMod.logger.error("Error writing constants", e);
+        }
+    }
+
 }

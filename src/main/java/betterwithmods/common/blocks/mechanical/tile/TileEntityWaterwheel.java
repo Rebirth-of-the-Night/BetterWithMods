@@ -22,7 +22,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.util.HashMap;
 
 public class TileEntityWaterwheel extends TileAxleGenerator {
-    public static HashMap<Block, IWaterCurrent> WATER_BLOCKS = new HashMap<>();
+    public static final HashMap<Block, IWaterCurrent> WATER_BLOCKS = new HashMap<>();
 
     public TileEntityWaterwheel() {
         super();

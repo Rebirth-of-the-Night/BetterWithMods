@@ -32,14 +32,11 @@ public class Library extends AbandonedVillagePiece {
      * second Part of Structure generating, this for example places Spiderwebs, Mob Spawners, it closes
      * Mineshafts at the end, it adds Fences...
      */
-    public boolean addComponentParts(World worldIn, Random randomIn, StructureBoundingBox structureBoundingBoxIn)
-    {
-        if (this.averageGroundLvl < 0)
-        {
+    public boolean addComponentParts(World worldIn, Random randomIn, StructureBoundingBox structureBoundingBoxIn) {
+        if (this.averageGroundLvl < 0) {
             this.averageGroundLvl = this.getAverageGroundLevel(worldIn, structureBoundingBoxIn);
 
-            if (this.averageGroundLvl < 0)
-            {
+            if (this.averageGroundLvl < 0) {
                 return true;
             }
 
@@ -59,10 +56,8 @@ public class Library extends AbandonedVillagePiece {
         this.fillWithBlocks(worldIn, structureBoundingBoxIn, 0, 6, 1, 8, 6, 4, iblockstate, iblockstate, false);
         this.fillWithBlocks(worldIn, structureBoundingBoxIn, 0, 7, 2, 8, 7, 3, iblockstate, iblockstate, false);
 
-        for (int i = -1; i <= 2; ++i)
-        {
-            for (int j = 0; j <= 8; ++j)
-            {
+        for (int i = -1; i <= 2; ++i) {
+            for (int j = 0; j <= 8; ++j) {
                 this.setBlockState(worldIn, iblockstate1, j, 6 + i, i, structureBoundingBoxIn);
                 this.setBlockState(worldIn, iblockstate2, j, 6 + i, 5 - i, structureBoundingBoxIn);
             }
@@ -117,20 +112,16 @@ public class Library extends AbandonedVillagePiece {
         this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), 1, 2, 0, structureBoundingBoxIn);
 //        this.createVillageDoor(worldIn, structureBoundingBoxIn, randomIn, 1, 1, 0, EnumFacing.NORTH);
 
-        if (this.getBlockStateFromPos(worldIn, 1, 0, -1, structureBoundingBoxIn).getMaterial() == Material.AIR && this.getBlockStateFromPos(worldIn, 1, -1, -1, structureBoundingBoxIn).getMaterial() != Material.AIR)
-        {
+        if (this.getBlockStateFromPos(worldIn, 1, 0, -1, structureBoundingBoxIn).getMaterial() == Material.AIR && this.getBlockStateFromPos(worldIn, 1, -1, -1, structureBoundingBoxIn).getMaterial() != Material.AIR) {
             this.setBlockState(worldIn, iblockstate5, 1, 0, -1, structureBoundingBoxIn);
 
-            if (this.getBlockStateFromPos(worldIn, 1, -1, -1, structureBoundingBoxIn).getBlock() == Blocks.GRASS_PATH)
-            {
+            if (this.getBlockStateFromPos(worldIn, 1, -1, -1, structureBoundingBoxIn).getBlock() == Blocks.GRASS_PATH) {
                 this.setBlockState(worldIn, Blocks.GRASS.getDefaultState(), 1, -1, -1, structureBoundingBoxIn);
             }
         }
 
-        for (int l = 0; l < 6; ++l)
-        {
-            for (int k = 0; k < 9; ++k)
-            {
+        for (int l = 0; l < 6; ++l) {
+            for (int k = 0; k < 9; ++k) {
                 this.clearCurrentPositionBlocksUpwards(worldIn, k, 9, l, structureBoundingBoxIn);
                 this.replaceAirAndLiquidDownwards(worldIn, iblockstate, k, -1, l, structureBoundingBoxIn);
             }
@@ -140,13 +131,14 @@ public class Library extends AbandonedVillagePiece {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     protected int chooseProfession(int villagersSpawnedIn, int currentVillagerProfession) {
         return 1;
     }
 
     @Override
     public StructureVillagePieces.PieceWeight getVillagePieceWeight(Random random, int size) {
-        return new StructureVillagePieces.PieceWeight(Library.class, 20, MathHelper.getInt(random, 0 + size, 2 + size));
+        return new StructureVillagePieces.PieceWeight(Library.class, 20, MathHelper.getInt(random, size, 2 + size));
     }
 
     @Override

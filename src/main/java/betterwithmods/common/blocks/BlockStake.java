@@ -50,16 +50,19 @@ public class BlockStake extends BWMBlock {
         return state.getValue(DirUtils.FACING).getIndex();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(DirUtils.FACING, EnumFacing.byIndex(meta));
     }
 
 
+    @SuppressWarnings("deprecation")
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
@@ -80,8 +83,7 @@ public class BlockStake extends BWMBlock {
             if (stake.getBlock() instanceof BlockStake) {
                 build = i;
                 break;
-            }
-            else if (!world.isAirBlock(pos.offset(facing, i)) && !stake.getBlock().isReplaceable(world, pos.offset(facing, i)) && stake.getBlock() != BWMBlocks.STAKE_STRING)
+            } else if (!world.isAirBlock(pos.offset(facing, i)) && !stake.getBlock().isReplaceable(world, pos.offset(facing, i)) && stake.getBlock() != BWMBlocks.STAKE_STRING)
                 return false;
         }
         if (build > -1 && count >= (build - 1)) {
@@ -100,6 +102,7 @@ public class BlockStake extends BWMBlock {
     }
 
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         switch (state.getValue(DirUtils.FACING)) {
@@ -120,15 +123,16 @@ public class BlockStake extends BWMBlock {
         }
     }
 
-    public static PropertyBool[] Z_ROTATE = new PropertyBool[]{DirUtils.SOUTH, DirUtils.NORTH, DirUtils.DOWN, DirUtils.UP, DirUtils.EAST, DirUtils.WEST};
-    public static PropertyBool[] X_ROTATE = new PropertyBool[]{DirUtils.SOUTH, DirUtils.NORTH, DirUtils.WEST, DirUtils.EAST, DirUtils.DOWN, DirUtils.UP};
+    public static final PropertyBool[] Z_ROTATE = new PropertyBool[]{DirUtils.SOUTH, DirUtils.NORTH, DirUtils.DOWN, DirUtils.UP, DirUtils.EAST, DirUtils.WEST};
+    public static final PropertyBool[] X_ROTATE = new PropertyBool[]{DirUtils.SOUTH, DirUtils.NORTH, DirUtils.WEST, DirUtils.EAST, DirUtils.DOWN, DirUtils.UP};
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         IBlockState newState = state;
         EnumFacing facing = state.getValue(DirUtils.FACING);
         EnumFacing.Axis axis = facing.getAxis();
-        
+
         boolean inverted = facing.getAxisDirection() == EnumFacing.AxisDirection.POSITIVE; //so technically not inverted.
         PropertyBool[] transform = DirUtils.DIR_PROP;
         if (axis == Z)
@@ -138,7 +142,7 @@ public class BlockStake extends BWMBlock {
 
         for (int i = 0; i < EnumFacing.VALUES.length; i++) {
             EnumFacing front = EnumFacing.byIndex(i);
-            if(inverted && ((axis != Y && front.getAxis() != Y) || (axis == Y && front.getAxis() != X))) //Dude idk why but it needs this.
+            if (inverted && ((axis != Y && front.getAxis() != Y) || (axis == Y && front.getAxis() != X))) //Dude idk why but it needs this.
                 front = front.getOpposite();
             newState = newState.withProperty(transform[i], getDirection(worldIn, pos, front));
         }
@@ -155,11 +159,13 @@ public class BlockStake extends BWMBlock {
         return BlockRenderLayer.CUTOUT_MIPPED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess p_193383_1_, IBlockState p_193383_2_, BlockPos p_193383_3_, EnumFacing p_193383_4_) {
         return BlockFaceShape.UNDEFINED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return false;
@@ -167,7 +173,7 @@ public class BlockStake extends BWMBlock {
 
     @Override
     public boolean canPlaceBlockOnSide(World worldIn, BlockPos pos, EnumFacing side) {
-        return worldIn.isSideSolid(pos.offset(side.getOpposite()),side);
+        return worldIn.isSideSolid(pos.offset(side.getOpposite()), side);
     }
 
     @Override
@@ -190,8 +196,8 @@ public class BlockStake extends BWMBlock {
     @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
-        if(!isSupported(worldIn,pos,state)) {
-            InvUtils.ejectStackWithOffset(worldIn, pos, getItem(worldIn,pos,state));
+        if (!isSupported(worldIn, pos, state)) {
+            InvUtils.ejectStackWithOffset(worldIn, pos, getItem(worldIn, pos, state));
             worldIn.setBlockToAir(pos);
         }
     }

@@ -37,16 +37,19 @@ public class BlockSteelAnvil extends BlockContainer {
         this.setDefaultState(this.blockState.getBaseState().withProperty(DirUtils.HORIZONTAL, EnumFacing.NORTH));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumBlockRenderType getRenderType(IBlockState state) {
         return EnumBlockRenderType.MODEL;
@@ -60,6 +63,7 @@ public class BlockSteelAnvil extends BlockContainer {
         return state.withProperty(DirUtils.HORIZONTAL, facing.rotateY());
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         switch (state.getValue(DirUtils.HORIZONTAL)) {
@@ -79,6 +83,7 @@ public class BlockSteelAnvil extends BlockContainer {
         return state.getValue(DirUtils.HORIZONTAL).getHorizontalIndex();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(DirUtils.HORIZONTAL, EnumFacing.byHorizontalIndex(meta));
@@ -111,7 +116,7 @@ public class BlockSteelAnvil extends BlockContainer {
     @Override
     public void breakBlock(World worldIn, BlockPos pos, IBlockState state) {
         TileEntitySteelAnvil anvil = (TileEntitySteelAnvil) worldIn.getTileEntity(pos);
-        InvUtils.ejectInventoryContents(worldIn,pos,anvil.inventory);
+        InvUtils.ejectInventoryContents(worldIn, pos, anvil.inventory);
         super.breakBlock(worldIn, pos, state);
     }
 
@@ -120,6 +125,7 @@ public class BlockSteelAnvil extends BlockContainer {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face.getAxis() == EnumFacing.Axis.Y ? BlockFaceShape.CENTER_BIG : BlockFaceShape.UNDEFINED;

@@ -11,7 +11,7 @@ import java.util.HashSet;
 public class MessageFXDynamite extends BWMessage {
     public double x, y, z;
     public float size;
-    public Collection<BlockPos> affectedPositions;
+    public final Collection<BlockPos> affectedPositions;
 
     public MessageFXDynamite(Vec3d center, float size, Collection<BlockPos> include, Collection<BlockPos> exclude) {
         this.x = center.x;
@@ -28,7 +28,7 @@ public class MessageFXDynamite extends BWMessage {
     }
 
     public Vec3d getCenter() {
-        return new Vec3d(x,y,z);
+        return new Vec3d(x, y, z);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class MessageFXDynamite extends BWMessage {
         z = readData(buf, double.class);
         size = readData(buf, float.class);
         int size = readData(buf, int.class);
-        for(int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) {
             affectedPositions.add(readData(buf, BlockPos.class));
         }
     }

@@ -15,8 +15,10 @@ public class Pollution extends Feature {
 
     @Override
     public void preInit(FMLPreInitializationEvent evt) {
-        CapabilityManager.INSTANCE.register(IPollutant.class, new PollutionCapability.Impl(), PollutionCapability.Default::new);
-        CapabilityManager.INSTANCE.register(IWorldPollution.class, new WorldPollutionCapability.Impl(), WorldPollutionCapability.Default::new);
+        //noinspection deprecation
+        CapabilityManager.INSTANCE.register(IPollutant.class, new PollutionCapability.Impl(), PollutionCapability.Default.class);
+        //noinspection deprecation
+        CapabilityManager.INSTANCE.register(IWorldPollution.class, new WorldPollutionCapability.Impl(), WorldPollutionCapability.Default.class);
         MinecraftForge.EVENT_BUS.register(handler = new PollutionHandler());
     }
 

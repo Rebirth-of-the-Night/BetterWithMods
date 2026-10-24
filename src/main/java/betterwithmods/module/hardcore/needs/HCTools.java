@@ -4,6 +4,7 @@ import betterwithmods.common.BWMItems;
 import betterwithmods.common.BWMRecipes;
 import betterwithmods.module.ConfigHelper;
 import betterwithmods.module.Feature;
+import betterwithmods.util.ReflectionLib;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import net.minecraft.block.state.IBlockState;
@@ -20,6 +21,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.HashMap;
@@ -38,6 +40,7 @@ public class HCTools extends Feature {
     public static int noHungerThreshold;
     public static int noDamageThreshold;
 
+    @SuppressWarnings("FieldCanBeLocal")
     private static Set<Item> TOOLS;
 
     private static void removeLowTierToolRecipes() {
@@ -84,11 +87,14 @@ public class HCTools extends Feature {
 
     private Item.ToolMaterial getMaterial(Item tool) {
         if (tool instanceof ItemTool) {
-            return ((ItemTool) tool).toolMaterial;
+            //noinspection deprecation
+            return ReflectionHelper.getPrivateValue(ItemTool.class, (ItemTool) tool, ReflectionLib.ITEMTOOL_TOOLMATERIAL);
         } else if (tool instanceof ItemHoe) {
-            return ((ItemHoe) tool).toolMaterial;
+            //noinspection deprecation
+            return ReflectionHelper.getPrivateValue(ItemHoe.class, (ItemHoe) tool, ReflectionLib.ITEMHOE_TOOLMATERIAL);
         } else if (tool instanceof ItemSword) {
-            return ((ItemSword) tool).material;
+            //noinspection deprecation
+            return ReflectionHelper.getPrivateValue(ItemSword.class, (ItemSword) tool, ReflectionLib.ITEMSWORD_TOOLMATERIAL);
         }
         return null;
     }
@@ -110,11 +116,15 @@ public class HCTools extends Feature {
         Item.ToolMaterial material = getMaterial(tool);
         if (material != null) {
             ToolMaterialOverride override = OVERRIDES.get(material);
-            material.maxUses = override.getMaxUses();
-            material.efficiency = override.getEfficiency();
-            material.enchantability = override.getEnchantability();
+            //noinspection deprecation
+            ReflectionHelper.setPrivateValue(Item.ToolMaterial.class, material, override.getMaxUses(), ReflectionLib.TOOLMATERIAL_MAXUSES);
+            //noinspection deprecation
+            ReflectionHelper.setPrivateValue(Item.ToolMaterial.class, material, override.getEfficiency(), ReflectionLib.TOOLMATERIAL_EFFICIENCY);
+            //noinspection deprecation
+            ReflectionHelper.setPrivateValue(Item.ToolMaterial.class, material, override.getEnchantability(), ReflectionLib.TOOLMATERIAL_ENCHANTABILITIY);
             if (tool instanceof ItemTool) {
-                ((ItemTool) tool).efficiency = material.getEfficiency();
+                //noinspection deprecation
+                ReflectionHelper.setPrivateValue(ItemTool.class, (ItemTool) tool, material.getEfficiency(), ReflectionLib.ITEMTOOL_EFFICIENCY);
             }
 
             ItemStack stack = new ItemStack(tool);
@@ -196,10 +206,10 @@ public class HCTools extends Feature {
 
     public class ToolMaterialOverride {
         private final String name;
-        public Map<String, Integer> toolClassOverrides = Maps.newHashMap();
-        private int maxUses;
-        private float efficiencyOnProperMaterial;
-        private int enchantability;
+        public final Map<String, Integer> toolClassOverrides = Maps.newHashMap();
+        private final int maxUses;
+        private final float efficiencyOnProperMaterial;
+        private final int enchantability;
 
         public ToolMaterialOverride(Item.ToolMaterial material) {
             this(material.name().toLowerCase(), material.getMaxUses(), material.getEfficiency(), material.getEnchantability());

@@ -58,6 +58,7 @@ public class BlockSteelSaw extends BlockAxle {
         return active | axis << 1;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumBlockRenderType getRenderType(IBlockState state) {
         return EnumBlockRenderType.INVISIBLE;

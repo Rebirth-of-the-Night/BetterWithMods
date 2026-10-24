@@ -36,7 +36,7 @@ public final class CodeSegment extends BasicTextSegment {
         String chars = text();
         final int wrapIndent = computeWrapIndent(renderer);
         int numChars = maxChars(chars, maxWidth - indent, maxWidth - wrapIndent, renderer);
-        while (chars.length() > 0) {
+        while (!chars.isEmpty()) {
             final String part = chars.substring(0, numChars);
             GlStateManager.color(0.25f, 0.3f, 0.5f, 1);
             GlStateManager.pushMatrix();

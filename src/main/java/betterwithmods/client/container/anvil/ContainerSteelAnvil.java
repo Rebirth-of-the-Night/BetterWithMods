@@ -11,15 +11,18 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
 public class ContainerSteelAnvil extends Container {
+    @SuppressWarnings("FieldCanBeLocal")
     private final int INV_FIRST = 17;
+    @SuppressWarnings("FieldCanBeLocal")
     private final int INV_LAST = 44;
+    @SuppressWarnings("FieldCanBeLocal")
     private final int HOT_LAST = 53;
-    public InventoryCrafting craftMatrix;
-    public IInventory craftResult;
-    public InventoryPlayer inventoryPlayer;
+    public final InventoryCrafting craftMatrix;
+    public final IInventory craftResult;
+    public final InventoryPlayer inventoryPlayer;
 
-    public EntityPlayer player;
-    private TileEntitySteelAnvil te;
+    public final EntityPlayer player;
+    private final TileEntitySteelAnvil te;
 
     public ContainerSteelAnvil(InventoryPlayer inventory, TileEntitySteelAnvil te) {
         this.te = te;

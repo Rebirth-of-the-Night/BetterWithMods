@@ -46,6 +46,7 @@ public class BlockAesthetic extends BWMBlock implements IMultiVariants {
         return new ItemStack(BWMBlocks.AESTHETIC, amount, type.getMeta());
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(IBlockState state, World worldIn, BlockPos pos) {
         return state.getValue(TYPE).getHardness();
@@ -56,11 +57,13 @@ public class BlockAesthetic extends BWMBlock implements IMultiVariants {
         return state.getValue(TYPE).getSoundType();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         return state.getValue(TYPE).getMaterial();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public MapColor getMapColor(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         return state.getValue(TYPE).getMapColor();
@@ -89,7 +92,7 @@ public class BlockAesthetic extends BWMBlock implements IMultiVariants {
     @Override
     public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
         for (EnumType type : EnumType.VALUES) {
-            if(!type.name.equalsIgnoreCase("unused"))
+            if (!type.name.equalsIgnoreCase("unused"))
                 items.add(getStack(type));
         }
     }
@@ -104,6 +107,7 @@ public class BlockAesthetic extends BWMBlock implements IMultiVariants {
         return (world.getBlockState(pos).getValue(TYPE)) == HELLFIRE;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(TYPE, BlockAesthetic.EnumType.byMeta(meta));
@@ -134,7 +138,7 @@ public class BlockAesthetic extends BWMBlock implements IMultiVariants {
         SOAP(10, "soap", MapColor.PINK, Material.GROUND, SoundType.GROUND, 1F, 5F),
         DUNG(11, "dung", MapColor.BROWN, Material.GROUND, SoundType.GROUND, 1F, 2F),
         WICKER(12, "wicker", MapColor.BROWN, Material.WOOD, SoundType.WOOD, 1F, 5F),
-        NETHERCOAL(13, "nethercoal", MapColor.RED, Material.REDSTONE_LIGHT, SoundType.STONE, 5.0F,10.0F);
+        NETHERCOAL(13, "nethercoal", MapColor.RED, Material.REDSTONE_LIGHT, SoundType.STONE, 5.0F, 10.0F);
 
         private static final BlockAesthetic.EnumType[] VALUES = values();
 

@@ -46,7 +46,7 @@ public class BlockIce extends net.minecraft.block.BlockIce {
         player.addExhaustion(0.005F);
 
         if (this.canSilkHarvest(worldIn, pos, state, player) && EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, stack) > 0) {
-            java.util.List<ItemStack> items = new java.util.ArrayList<ItemStack>();
+            java.util.List<ItemStack> items = new java.util.ArrayList<>();
             items.add(this.getSilkTouchDrop(state));
 
             net.minecraftforge.event.ForgeEventFactory.fireBlockHarvesting(items, worldIn, pos, state, 0, 1.0f, true, player);
@@ -62,7 +62,7 @@ public class BlockIce extends net.minecraft.block.BlockIce {
             int i = EnchantmentHelper.getEnchantmentLevel(Enchantments.FORTUNE, stack);
             harvesters.set(player);
             this.dropBlockAsItem(worldIn, pos, state, i);
-            harvesters.set(null);
+            harvesters.remove();
             Material material = worldIn.getBlockState(pos.down()).getMaterial();
 
             if (material.blocksMovement() || material.isLiquid()) {
@@ -83,7 +83,7 @@ public class BlockIce extends net.minecraft.block.BlockIce {
     }
 
     private void setWater(World world, BlockPos pos, IBlockState state) {
-        if(state.getBlock() != this)
+        if (state.getBlock() != this)
             return;
         if (state.getValue(NATURAL)) {
             world.setBlockState(pos, Blocks.FLOWING_WATER.getDefaultState());
@@ -102,6 +102,7 @@ public class BlockIce extends net.minecraft.block.BlockIce {
         return state.getValue(NATURAL) ? 1 : 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(NATURAL, meta == 1);

@@ -21,7 +21,7 @@ public class TESRFilteredHopper extends TileEntitySpecialRenderer<TileEntityFilt
                 if (model == null) {
                     if (!te.getFilterStack().isEmpty()) {
                         ResourceLocation rl = RenderUtils.getResourceLocation(te.getFilterStack());
-                        if(rl != null) {
+                        if (rl != null) {
                             model = new ModelTransparent(rl);
                         }
                     }

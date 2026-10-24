@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SimpleBakedModel implements IBakedModel {
-    private final List<List<BakedQuad>> quads = new ArrayList<>();
+    private final List<BakedQuad>[] quads = new List[7];
     private final IBakedModel parent;
     private TextureAtlasSprite particle;
 
@@ -44,8 +44,8 @@ public class SimpleBakedModel implements IBakedModel {
 
     public SimpleBakedModel(IBakedModel parent) {
         this.parent = parent;
-        for (int i = 0; i < 7; i++) {
-            quads.add(new ArrayList<>());
+        for (int i = 0; i < quads.length; i++) {
+            quads[i] = new ArrayList<>();
         }
     }
 
@@ -54,28 +54,28 @@ public class SimpleBakedModel implements IBakedModel {
     }
 
     public void addQuad(EnumFacing side, BakedQuad quad) {
-        quads.get(side == null ? 6 : side.ordinal()).add(quad);
+        quads[side == null ? 6 : side.ordinal()].add(quad);
     }
 
     public void addModel(IBakedModel model) {
         for (int i = 0; i < 7; i++) {
-            quads.get(i).addAll(model.getQuads(null, i == 6 ? null : EnumFacing.byIndex(i), 0));
+            quads[i].addAll(model.getQuads(null, i == 6 ? null : EnumFacing.byIndex(i), 0));
         }
     }
 
     @Override
     public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
-        return quads.get(side == null ? 6 : side.ordinal());
+        return quads[side == null ? 6 : side.ordinal()];
     }
 
     @Override
     public boolean isAmbientOcclusion() {
-        return parent != null ? parent.isAmbientOcclusion() : true;
+        return parent == null || parent.isAmbientOcclusion();
     }
 
     @Override
     public boolean isGui3d() {
-        return parent != null ? parent.isGui3d() : true;
+        return parent == null || parent.isGui3d();
     }
 
     @Override

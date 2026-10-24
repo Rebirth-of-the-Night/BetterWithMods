@@ -70,6 +70,7 @@ public class BlockBucket extends BWMBlock implements IRopeConnector {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState();
@@ -93,8 +94,8 @@ public class BlockBucket extends BWMBlock implements IRopeConnector {
     @Override
     public void onLand(World world, BlockPos pos, IBlockState previousState) {
         TileEntityBucket bucket = (TileEntityBucket) world.getTileEntity(pos);
-        if(bucket != null) {
-            if(bucket.isWater(previousState))
+        if (bucket != null) {
+            if (bucket.isWater(previousState))
                 bucket.fill(new FluidStack(FluidRegistry.WATER, 1000), true);
             bucket.fillFromSurrounding();
         }
@@ -106,16 +107,19 @@ public class BlockBucket extends BWMBlock implements IRopeConnector {
         return BlockRenderLayer.CUTOUT_MIPPED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return BlockFaceShape.UNDEFINED;

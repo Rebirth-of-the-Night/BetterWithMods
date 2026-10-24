@@ -69,22 +69,9 @@ public final class BWMBlocks {
     public static final Block LIGHT_SOURCE = new BlockInvisibleLight().setRegistryName("invisible_light");
     public static final Block SAW = new BlockSaw().setRegistryName("saw");
     public static final Block AESTHETIC = new BlockAesthetic().setRegistryName("aesthetic");
+
     public static final Block WINDMILL = new BlockWindmill().setRegistryName("windmill");
     public static final Block WATERWHEEL = new BlockWaterwheel().setRegistryName("waterwheel");
-
-    @Deprecated
-    public static final Block WOOD_SIDING = new BlockSiding(Material.WOOD).setRegistryName("wood_siding");
-    @Deprecated
-    public static final Block WOOD_MOULDING = new BlockMoulding(Material.WOOD).setRegistryName("wood_moulding");
-    @Deprecated
-    public static final Block WOOD_CORNER = new BlockCorner(Material.WOOD).setRegistryName("wood_corner");
-    @Deprecated
-    public static final Block STONE_SIDING = new BlockSiding(Material.ROCK).setRegistryName("stone_siding");
-    @Deprecated
-    public static final Block STONE_MOULDING = new BlockMoulding(Material.ROCK).setRegistryName("stone_moulding");
-    @Deprecated
-    public static final Block STONE_CORNER = new BlockCorner(Material.ROCK).setRegistryName("stone_corner");
-    
     public static final Block WOOD_BENCH = new BlockWoodBench().setRegistryName("wood_bench");
     public static final Block WOOD_TABLE = new BlockWoodTable().setRegistryName("wood_table");
     public static final Block WOLF = new BlockWolf(new ResourceLocation("minecraft:wolf")).setRegistryName("companion_cube");
@@ -126,7 +113,6 @@ public final class BWMBlocks {
     public static final Block BOOSTER = new BlockGearBoostedRail().setRegistryName("booster");
 
 
-
     private static final List<Block> BLOCKS = new ArrayList<>();
 
     public static List<Block> getBlocks() {
@@ -164,9 +150,6 @@ public final class BWMBlocks {
         registerBlock(BOOSTER);
         registerBlock(WINDMILL, null);
         registerBlock(WATERWHEEL, null);
-        registerBlock(WOOD_SIDING, new ItemBlockMini(WOOD_SIDING));
-        registerBlock(WOOD_MOULDING, new ItemBlockMini(WOOD_MOULDING));
-        registerBlock(WOOD_CORNER, new ItemBlockMini(WOOD_CORNER));
         registerBlock(WOOD_BENCH, new ItemBlockMeta(WOOD_BENCH));
         registerBlock(WOOD_TABLE, new ItemBlockMeta(WOOD_TABLE));
         registerBlock(WOLF);
@@ -183,9 +166,6 @@ public final class BWMBlocks {
         registerBlock(VINE_TRAP);
         registerBlock(RAW_PASTRY, new ItemBlockMeta(RAW_PASTRY));
         registerBlock(STEEL_ANVIL);
-        registerBlock(STONE_SIDING, new ItemBlockMini(STONE_SIDING));
-        registerBlock(STONE_MOULDING, new ItemBlockMini(STONE_MOULDING));
-        registerBlock(STONE_CORNER, new ItemBlockMini(STONE_CORNER));
         registerBlock(DIRT_SLAB, new ItemSimpleSlab(DIRT_SLAB, Blocks.DIRT));
         registerBlock(COOKING_POTS, new ItemBlockMeta(COOKING_POTS) {
             @Override
@@ -222,7 +202,6 @@ public final class BWMBlocks {
 //		registerBlock(MERGER);
         registerBlock(SHAFT);
         registerBlock(BUCKET);
-
 
 
     }
@@ -271,7 +250,7 @@ public final class BWMBlocks {
      */
     public static Block registerBlock(Block block,
                                       @Nullable
-                                              Item item) {
+                                      Item item) {
         if (Objects.equals(block.getTranslationKey(), "tile.null")) {
             //betterwithmods:name => bwm:name
             block.setTranslationKey("bwm" + block.getRegistryName().toString().substring(BWMod.MODID.length()));

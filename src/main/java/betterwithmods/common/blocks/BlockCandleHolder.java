@@ -27,7 +27,7 @@ public class BlockCandleHolder extends BlockStickBase implements IMultiVariants 
 
     @Override
     public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
-        if(!canPlaceBlockAt(worldIn,pos)) {
+        if (!canPlaceBlockAt(worldIn, pos)) {
             this.dropBlockAsItem(worldIn, pos, state, 0);
             worldIn.setBlockToAir(pos);
         }
@@ -39,7 +39,7 @@ public class BlockCandleHolder extends BlockStickBase implements IMultiVariants 
         IBlockState above = world.getBlockState(pos.up());
         Block block = above.getBlock();
         ItemStack stack = new ItemStack(block, 1, block.getMetaFromState(above));
-        BlockFaceShape shape = above.getBlockFaceShape(world,pos.up(),EnumFacing.DOWN);
+        BlockFaceShape shape = above.getBlockFaceShape(world, pos.up(), EnumFacing.DOWN);
 
         if (block == this) {
             return state.withProperty(CONNECTION, Connection.CONNECTED);
@@ -51,8 +51,7 @@ public class BlockCandleHolder extends BlockStickBase implements IMultiVariants 
         return state;
     }
 
-    public boolean isUprightTorch(IBlockState state)
-    {
+    public boolean isUprightTorch(IBlockState state) {
         return state.getBlock() instanceof BlockTorch && state.getValue(BlockTorch.FACING) == EnumFacing.UP;
     }
 

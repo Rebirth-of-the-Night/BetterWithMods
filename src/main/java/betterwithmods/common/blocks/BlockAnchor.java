@@ -47,17 +47,20 @@ public class BlockAnchor extends BWMBlock implements IRopeConnector {
 
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         EnumFacing facing = state.getValue(FACING);
         return BOXES[facing.getIndex()];
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -104,6 +107,7 @@ public class BlockAnchor extends BWMBlock implements IRopeConnector {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         EnumFacing facing = getFacing(world.getBlockState(pos));
@@ -156,6 +160,7 @@ public class BlockAnchor extends BWMBlock implements IRopeConnector {
         return world.getBlockState(pos).getBlock() == BWMBlocks.SINGLE_MACHINES && world.getBlockState(pos).getValue(BlockMechMachines.TYPE) == EnumType.PULLEY;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
         EnumFacing facing = state.getValue(FACING);
@@ -163,6 +168,7 @@ public class BlockAnchor extends BWMBlock implements IRopeConnector {
         return state.withProperty(LINKED, isConnected);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(FACING, EnumFacing.byIndex(meta));
@@ -178,6 +184,7 @@ public class BlockAnchor extends BWMBlock implements IRopeConnector {
         return new BlockStateContainer(this, FACING, LINKED);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face == getFacing(state).getOpposite() ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED;

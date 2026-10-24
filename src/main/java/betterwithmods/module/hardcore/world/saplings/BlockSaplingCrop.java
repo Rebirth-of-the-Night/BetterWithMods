@@ -21,7 +21,7 @@ import java.util.Random;
 public class BlockSaplingCrop extends BlockBush implements IGrowable {
 
     public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 7);
-    private static final AxisAlignedBB CROP_AABB[] = {
+    private static final AxisAlignedBB[] CROP_AABB = {
             new AxisAlignedBB(0.2D, 0.0D, 0.20D, 0.8D, 0.5, 0.8D),
             new AxisAlignedBB(0.2D, 0.0D, 0.20D, 0.8D, 0.575, 0.8D),
             new AxisAlignedBB(0.2D, 0.0D, 0.20D, 0.8D, 0.65, 0.8D),
@@ -32,7 +32,7 @@ public class BlockSaplingCrop extends BlockBush implements IGrowable {
             Block.FULL_BLOCK_AABB //Unused as it gets converted to a real sapling here
     };
 
-    private IBlockState fullyGrown;
+    private final IBlockState fullyGrown;
 
     public BlockSaplingCrop(IBlockState fullyGrown) {
         this.fullyGrown = fullyGrown;
@@ -104,6 +104,7 @@ public class BlockSaplingCrop extends BlockBush implements IGrowable {
         }
     }
 
+    @SuppressWarnings("deprecation")
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return CROP_AABB[getAge(state)];
     }
@@ -138,6 +139,7 @@ public class BlockSaplingCrop extends BlockBush implements IGrowable {
     /**
      * Convert the given metadata into a BlockState for this Block
      */
+    @SuppressWarnings("deprecation")
     public IBlockState getStateFromMeta(int meta) {
         return this.withAge(meta);
     }

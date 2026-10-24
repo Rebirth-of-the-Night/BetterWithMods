@@ -33,10 +33,10 @@ public class VisibleStorms extends Feature {
 
     @Override
     public void setupConfig() {
-        DUST_STORMS = loadPropBool("Dust Storms","Storms are clearly visible in dry biomes.",true);
-        SAND_STORMS = loadPropBool("Sand Storms","Adds a fog change during storms in deserts.",true);
-        DUST_PARTICLES = loadPropInt("Dust Particle Count","How many dust particles should be created, too many may contribute to lag.",2);
-        AIR_PARTICLES = loadPropInt("Air Particle Count","How many air particles should be created, too many may contribute to lag.",3);
+        DUST_STORMS = loadPropBool("Dust Storms", "Storms are clearly visible in dry biomes.", true);
+        SAND_STORMS = loadPropBool("Sand Storms", "Adds a fog change during storms in deserts.", true);
+        DUST_PARTICLES = loadPropInt("Dust Particle Count", "How many dust particles should be created, too many may contribute to lag.", 2);
+        AIR_PARTICLES = loadPropInt("Air Particle Count", "How many air particles should be created, too many may contribute to lag.", 3);
     }
 
     @Override
@@ -74,7 +74,6 @@ public class VisibleStorms extends Feature {
                 posGround = world.getHeight(posGround).down(); //Constant access whaaaat???
 
                 IBlockState stateGround = world.getBlockState(posGround);
-                @SuppressWarnings("unused")
                 Particle particleGround = particleManager.spawnEffectParticle(EnumParticleTypes.BLOCK_DUST.getParticleID(), posGround.getX() + random.nextDouble(), posGround.getY() + 1.2, posGround.getZ() + random.nextDouble(), -0.5 - random.nextDouble() * 0.6, 0.0, 0.0, Block.getStateId(stateGround));
             }
 
@@ -82,7 +81,7 @@ public class VisibleStorms extends Feature {
                 BlockPos posAir = pos.add(random.nextInt(radius * 2 + 1) - radius, random.nextInt(radius * 2 + 1) - radius, random.nextInt(radius * 2 + 1) - radius);
                 if (world.canSeeSky(posAir) && shouldStorm(world, posAir)) {
                     Particle particleAir = particleManager.spawnEffectParticle(EnumParticleTypes.SMOKE_NORMAL.getParticleID(), posAir.getX() + random.nextDouble(), posAir.getY() + random.nextDouble(), posAir.getZ() + random.nextDouble(), -0.5 - random.nextDouble() * 0.6, 0.0, 0.0);
-                    if(particleAir != null)
+                    if (particleAir != null)
                         particleAir.setRBGColorF(1.0f, 1.0f, 1.0f);
                 }
             }
@@ -121,7 +120,7 @@ public class VisibleStorms extends Feature {
                 boolean aboveground = world.canSeeSky(probepos);
                 if (isDesert(world, probepos) && aboveground) {
                     desiredDistance += fogEvent.getFarPlaneDistance() / 3f;
-                    desiredDistanceScale += -1.0f;
+                    desiredDistanceScale -= 1.0f;
                     totalweight += 1;
                 } else if (aboveground) {
                     desiredDistance += fogEvent.getFarPlaneDistance();
@@ -151,9 +150,9 @@ public class VisibleStorms extends Feature {
         World world = entity.world;
         BlockPos pos = entity.getPosition();
         Color desiredcolor = new Color(
-                MathHelper.clamp(fogEvent.getRed(), 0.0f,1.0f),
-                MathHelper.clamp(fogEvent.getGreen(),0.0f,1.0f),
-                MathHelper.clamp(fogEvent.getBlue(),0.0f,1.0f)
+                MathHelper.clamp(fogEvent.getRed(), 0.0f, 1.0f),
+                MathHelper.clamp(fogEvent.getGreen(), 0.0f, 1.0f),
+                MathHelper.clamp(fogEvent.getBlue(), 0.0f, 1.0f)
         );
 
         if (world.isRaining()) {
@@ -166,7 +165,7 @@ public class VisibleStorms extends Feature {
                 boolean aboveground = world.canSeeSky(probepos);
                 if (isDesert(world, probepos)) {
                     Biome biome = world.getBiome(probepos);
-                    MapColor mapcolor = biome.topBlock.getMapColor(world,probepos);
+                    MapColor mapcolor = biome.topBlock.getMapColor(world, probepos);
                     Color color = new Color(mapcolor.colorValue);
                     red += 2 * (color.getRed() / 255.0f);
                     green += 2 * (color.getGreen() / 255.0f);
@@ -179,7 +178,7 @@ public class VisibleStorms extends Feature {
                     totalweight += 1;
                 }
             }
-            desiredcolor = new Color(MathHelper.clamp(red / totalweight,0.0f,1.0f), MathHelper.clamp(green / totalweight,0.0f,1.0f), MathHelper.clamp(blue / totalweight,0.0f,1.0f));
+            desiredcolor = new Color(MathHelper.clamp(red / totalweight, 0.0f, 1.0f), MathHelper.clamp(green / totalweight, 0.0f, 1.0f), MathHelper.clamp(blue / totalweight, 0.0f, 1.0f));
             fogEvent.setRed(currentRed / 255.0f);
             fogEvent.setGreen(currentGreen / 255.0f);
             fogEvent.setBlue(currentBlue / 255.0f);

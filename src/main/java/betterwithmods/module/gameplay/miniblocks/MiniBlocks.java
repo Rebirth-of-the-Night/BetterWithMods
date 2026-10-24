@@ -58,17 +58,16 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.util.*;
 
 public class MiniBlocks extends Feature {
-    public static HashMap<MiniType, HashMap<Material, BlockMini>> MINI_MATERIAL_BLOCKS = Maps.newHashMap();
-    public static HashMap<Material, BlockMini> SIDINGS = Maps.newHashMap();
-    public static HashMap<Material, BlockMini> MOULDINGS = Maps.newHashMap();
-    public static HashMap<Material, BlockMini> CORNERS = Maps.newHashMap();
-    public static Multimap<Material, IBlockState> MATERIALS = HashMultimap.create();
+    public static final HashMap<MiniType, HashMap<Material, BlockMini>> MINI_MATERIAL_BLOCKS = Maps.newHashMap();
+    public static final HashMap<Material, BlockMini> SIDINGS = Maps.newHashMap();
+    public static final HashMap<Material, BlockMini> MOULDINGS = Maps.newHashMap();
+    public static final HashMap<Material, BlockMini> CORNERS = Maps.newHashMap();
+    public static final Multimap<Material, IBlockState> MATERIALS = HashMultimap.create();
 
-    private static Map<Material, String> names = Maps.newHashMap();
+    private static final Map<Material, String> names = Maps.newHashMap();
     private static HashSet<String> whitelist = new HashSet<>();
 
 
-    private static boolean addConversionRecipes;
     private static boolean autoGeneration;
     private static boolean requiresAnvil;
 
@@ -89,7 +88,7 @@ public class MiniBlocks extends Feature {
 
     public static boolean isValidMini(IBlockState state, ItemStack stack) {
         ResourceLocation resloc = stack.getItem().getRegistryName();
-        if (!autoGeneration && resloc != null && !whitelist.contains(resloc.toString()) && !whitelist.contains(resloc.toString() + ":" + stack.getMetadata()))
+        if (!autoGeneration && resloc != null && !whitelist.contains(resloc.toString()) && !whitelist.contains(resloc + ":" + stack.getMetadata()))
             return BWOreDictionary.hasPrefix(stack, "plankWood"); //Specifically planks are a-okay
 
         Block blk = state.getBlock();
@@ -125,7 +124,7 @@ public class MiniBlocks extends Feature {
         } catch (final NoSuchMethodException | SecurityException e) {
             // nothing here...
         } catch (final NoClassDefFoundError e) {
-            BWMod.logger.info("Unable to determine blocks eligibility for making a miniblock, " + blkClass.getName() + " attempted to load " + e.getMessage());
+            BWMod.logger.info("Unable to determine blocks eligibility for making a miniblock, {} attempted to load {}", blkClass.getName(), e.getMessage());
             return blkClass;
         } catch (final Throwable t) {
             return blkClass;
@@ -197,7 +196,6 @@ public class MiniBlocks extends Feature {
     @Override
     public void setupConfig() {
         autoGeneration = loadPropBool("Auto Generate Miniblocks", "Automatically add miniblocks for many blocks, based on heuristics and probably planetary alignments. WARNING: Exposure to this config option can kill pack developers.", false);
-        addConversionRecipes = loadPropBool("Add Conversion Recipes", "Add recipes to convert the old, static, mini blocks to the new ones.", true);
         whitelist = loadPropStringHashSet("Whitelist", "Whitelist for blocks to generate miniblocks for (aside from the ones required by BWM)", new String[]{});
         whitelist.add("minecraft:stone:0");
         whitelist.add("minecraft:stonebrick");
@@ -226,9 +224,12 @@ public class MiniBlocks extends Feature {
         names.put(Material.ROCK, "rock");
         names.put(Material.IRON, "iron");
 
-        GameRegistry.registerTileEntity(TileSiding.class, new ResourceLocation("bwm.siding"));
-        GameRegistry.registerTileEntity(TileMoulding.class, new ResourceLocation("bwm.moulding"));
-        GameRegistry.registerTileEntity(TileCorner.class, new ResourceLocation("bwm.corner"));
+        //noinspection deprecation
+        GameRegistry.registerTileEntity(TileSiding.class, "bwm.siding");
+        //noinspection deprecation
+        GameRegistry.registerTileEntity(TileMoulding.class, "bwm.moulding");
+        //noinspection deprecation
+        GameRegistry.registerTileEntity(TileCorner.class, "bwm.corner");
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -270,7 +271,7 @@ public class MiniBlocks extends Feature {
         }
     }
 
-    @SuppressWarnings("deprecation")
+
     @Override
     public void postInit(FMLPostInitializationEvent event) {
 
@@ -297,20 +298,6 @@ public class MiniBlocks extends Feature {
 
         for (IBlockState state : states) {
             registerMiniSaw(state);
-        }
-
-        if (addConversionRecipes) {
-            for (BlockPlanks.EnumType type : BlockPlanks.EnumType.values()) {
-                addOldRecipeConversation(new ItemStack(BWMBlocks.WOOD_SIDING, 1, type.getMetadata()), SIDINGS.get(Material.WOOD), Blocks.PLANKS.getDefaultState().withProperty(BlockPlanks.VARIANT, type));
-                addOldRecipeConversation(new ItemStack(BWMBlocks.WOOD_MOULDING, 1, type.getMetadata()), MOULDINGS.get(Material.WOOD), Blocks.PLANKS.getDefaultState().withProperty(BlockPlanks.VARIANT, type));
-                addOldRecipeConversation(new ItemStack(BWMBlocks.WOOD_CORNER, 1, type.getMetadata()), CORNERS.get(Material.WOOD), Blocks.PLANKS.getDefaultState().withProperty(BlockPlanks.VARIANT, type));
-            }
-
-            for (betterwithmods.common.blocks.mini.BlockMini.EnumType type : betterwithmods.common.blocks.mini.BlockMini.EnumType.VALUES) {
-                addOldRecipeConversation(new ItemStack(BWMBlocks.STONE_SIDING, 1, type.getMetadata()), SIDINGS.get(Material.ROCK), type.getState());
-                addOldRecipeConversation(new ItemStack(BWMBlocks.STONE_MOULDING, 1, type.getMetadata()), MOULDINGS.get(Material.ROCK), type.getState());
-                addOldRecipeConversation(new ItemStack(BWMBlocks.STONE_CORNER, 1, type.getMetadata()), CORNERS.get(Material.ROCK), type.getState());
-            }
         }
     }
 

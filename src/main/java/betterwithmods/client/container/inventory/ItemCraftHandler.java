@@ -8,7 +8,7 @@ import net.minecraftforge.items.ItemStackHandler;
 public class ItemCraftHandler extends ItemStackHandler {
 
     public InventoryCrafting crafting;
-    private TileEntitySteelAnvil te;
+    private final TileEntitySteelAnvil te;
 
     public ItemCraftHandler(int size, TileEntitySteelAnvil te) {
         super(size);

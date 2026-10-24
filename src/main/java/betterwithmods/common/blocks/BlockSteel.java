@@ -37,7 +37,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class BlockSteel extends BWMBlock implements IMultiVariants{
+public class BlockSteel extends BWMBlock implements IMultiVariants {
 
     public static final PropertyInteger HEIGHT = PropertyInteger.create("height", 0, 15);
 
@@ -49,9 +49,10 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
         setDefaultState(getDefaultState().withProperty(HEIGHT, 0));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
-        return new AxisAlignedBB(0,0,0,1, (16-state.getValue(HEIGHT))/16d,1);
+        return new AxisAlignedBB(0, 0, 0, 1, (16 - state.getValue(HEIGHT)) / 16d, 1);
     }
 
     @Override
@@ -59,16 +60,19 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
         return state.getValue(HEIGHT);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullBlock(IBlockState state) {
         return state.getValue(HEIGHT) == 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return state.getValue(HEIGHT) == 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return state.getValue(HEIGHT) == 0;
@@ -76,7 +80,7 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
 
     @Override
     public int getLightOpacity(IBlockState state, IBlockAccess world, BlockPos pos) {
-        if(state.getValue(HEIGHT) == 0)
+        if (state.getValue(HEIGHT) == 0)
             return 255;
         return 0;
     }
@@ -91,6 +95,7 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
         return state.getValue(HEIGHT);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(HEIGHT, meta);
@@ -107,12 +112,12 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
                 worldIn.setBlockState(pos, state.withProperty(HEIGHT, height + 1));
             else
                 worldIn.setBlockToAir(pos);
-            if(!PlayerHelper.hasPart(playerIn, EntityEquipmentSlot.HEAD, ItemSoulforgeArmor.class)) {
-                worldIn.playSound(null,pos,BWSounds.METAL_HACKSAW, SoundCategory.BLOCKS,1.0f,0.80f);
-                worldIn.playSound(null,pos, SoundEvents.ENTITY_GHAST_SCREAM, SoundCategory.BLOCKS,0.5f,worldIn.rand.nextFloat() * 0.5f + worldIn.rand.nextFloat()*0.5f);
+            if (!PlayerHelper.hasPart(playerIn, EntityEquipmentSlot.HEAD, ItemSoulforgeArmor.class)) {
+                worldIn.playSound(null, pos, BWSounds.METAL_HACKSAW, SoundCategory.BLOCKS, 1.0f, 0.80f);
+                worldIn.playSound(null, pos, SoundEvents.ENTITY_GHAST_SCREAM, SoundCategory.BLOCKS, 0.5f, worldIn.rand.nextFloat() * 0.5f + worldIn.rand.nextFloat() * 0.5f);
             }
-            worldIn.spawnParticle(EnumParticleTypes.FLAME,pos.getX()-1,pos.getY()+1, pos.getZ()-1,0,0,0);
-            stack.damageItem(1,playerIn);
+            worldIn.spawnParticle(EnumParticleTypes.FLAME, pos.getX() - 1, pos.getY() + 1, pos.getZ() - 1, 0, 0, 0);
+            stack.damageItem(1, playerIn);
             InvUtils.ejectStackWithOffset(worldIn, pos, ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.PLATE_STEEL));
         }
         return super.onBlockActivated(worldIn, pos, state, playerIn, hand, facing, hitX, hitY, hitZ);
@@ -137,14 +142,14 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
 
     @Override
     public String[] getVariants() {
-        return new String[]{"height=0","height=1","height=2","height=3","height=4","height=5","height=6","height=7","height=8","height=9","height=10","height=11","height=12","height=13","height=14","height=15"};
+        return new String[]{"height=0", "height=1", "height=2", "height=3", "height=4", "height=5", "height=6", "height=7", "height=8", "height=9", "height=10", "height=11", "height=12", "height=13", "height=14", "height=15"};
     }
 
     @SideOnly(Side.CLIENT)
     @Override
     public void addInformation(ItemStack stack, @Nullable World player, List<String> tooltip, ITooltipFlag advanced) {
-        if(stack.getMetadata() > 0)
-            tooltip.add(String.format("Height:%s", 16-stack.getMetadata()));
+        if (stack.getMetadata() > 0)
+            tooltip.add(String.format("Height:%s", 16 - stack.getMetadata()));
     }
 
     public static IBlockState getBlock(int height) {
@@ -152,11 +157,13 @@ public class BlockSteel extends BWMBlock implements IMultiVariants{
     }
 
     //Cannot be pushed by a piston
+    @SuppressWarnings("deprecation")
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
         return EnumPushReaction.IGNORE;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face != EnumFacing.DOWN && state.getValue(HEIGHT) > 0 ? BlockFaceShape.UNDEFINED : BlockFaceShape.SOLID;

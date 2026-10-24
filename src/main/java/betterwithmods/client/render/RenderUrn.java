@@ -15,7 +15,7 @@ import net.minecraft.util.ResourceLocation;
  * Created by primetoxinz on 6/13/17.
  */
 public class RenderUrn extends Render<EntityUrn> {
-    private RenderItem render = Minecraft.getMinecraft().getRenderItem();
+    private final RenderItem render = Minecraft.getMinecraft().getRenderItem();
 
     public RenderUrn(RenderManager renderManager) {
         super(renderManager);
@@ -30,7 +30,7 @@ public class RenderUrn extends Render<EntityUrn> {
         GlStateManager.rotate((float) (this.renderManager.options.thirdPersonView == 2 ? -1 : 1) * this.renderManager.playerViewX, 1.0F, 0.0F, 0.0F);
         GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
 
-        GlStateManager.scale(4,4,4);
+        GlStateManager.scale(4, 4, 4);
         this.bindTexture(getEntityTexture(entity));
         render.renderItem(BlockUrn.getStack(BlockUrn.EnumType.FULL, 1), ItemCameraTransforms.TransformType.GROUND);
         GlStateManager.disableRescaleNormal();

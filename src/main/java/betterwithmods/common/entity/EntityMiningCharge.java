@@ -41,17 +41,13 @@ public class EntityMiningCharge extends Entity {
      */
     private int fuse;
     private EnumFacing facing;
-    private HashMap<Block, IBlockState> dropMap = new HashMap<Block, IBlockState>() {
-        private static final long serialVersionUID = -3447689178833578930L;
-
-        {
-            put(Blocks.COBBLESTONE, Blocks.GRAVEL.getDefaultState());
-            put(Blocks.GRAVEL, Blocks.SAND.getDefaultState());
-            put(Blocks.GRASS, Blocks.DIRT.getDefaultState());
-            put(Blocks.DIRT, Blocks.DIRT.getDefaultState());
-            put(Blocks.SAND, Blocks.SAND.getDefaultState());
-        }
-    };
+    private final HashMap<Block, IBlockState> dropMap = new HashMap<Block, IBlockState>() {{
+        put(Blocks.COBBLESTONE, Blocks.GRAVEL.getDefaultState());
+        put(Blocks.GRAVEL, Blocks.SAND.getDefaultState());
+        put(Blocks.GRASS, Blocks.DIRT.getDefaultState());
+        put(Blocks.DIRT, Blocks.DIRT.getDefaultState());
+        put(Blocks.SAND, Blocks.SAND.getDefaultState());
+    }};
 
     public EntityMiningCharge(World worldIn) {
         super(worldIn);

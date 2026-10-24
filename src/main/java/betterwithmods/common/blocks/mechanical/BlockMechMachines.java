@@ -54,12 +54,13 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         return new ItemStack(BWMBlocks.SINGLE_MACHINES, 1, type.getMeta());
     }
 
+
     @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         switch (state.getValue(TYPE)) {
             case HOPPER:
-                return new AxisAlignedBB(0, 4 / 16d, 0, 1,  0.99d, 1);
+                return new AxisAlignedBB(0, 4 / 16d, 0, 1, 0.99d, 1);
             default:
                 return super.getBoundingBox(state, source, pos);
         }
@@ -104,11 +105,12 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
-        if(state.getBlock() == this) {
+        if (state.getBlock() == this) {
             BlockMechMachines.EnumType type = state.getValue(TYPE);
-            return type == EnumType.MILL || type == EnumType.PULLEY || type == EnumType.TURNTABLE || (type ==EnumType.HOPPER && side == EnumFacing.UP);
+            return type == EnumType.MILL || type == EnumType.PULLEY || type == EnumType.TURNTABLE || (type == EnumType.HOPPER && side == EnumFacing.UP);
         }
         return false;
     }
@@ -121,7 +123,7 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
 
     @Override
     public boolean canConnectRedstone(IBlockState state, IBlockAccess world, BlockPos pos, @Nullable EnumFacing side) {
-        return state.getValue(TYPE) == EnumType.TURNTABLE &&  (side != null && side.getAxis().isHorizontal());
+        return state.getValue(TYPE) == EnumType.TURNTABLE && (side != null && side.getAxis().isHorizontal());
     }
 
     @Override
@@ -131,6 +133,7 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         world.scheduleBlockUpdate(pos, this, tickRateForMeta(type), 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumBlockRenderType getRenderType(IBlockState state) {
         return EnumBlockRenderType.MODEL;
@@ -148,23 +151,27 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         return BlockRenderLayer.CUTOUT_MIPPED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
-        if(GlobalConfig.blocksAreOpaque)
+        if (GlobalConfig.blocksAreOpaque)
             return state.getValue(TYPE).getSolidity();
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return state.getValue(TYPE).getSolidity();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullBlock(IBlockState state) {
         return state.getValue(TYPE).getSolidity();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean causesSuffocation(IBlockState state) {
         return state.getValue(TYPE).getSolidity();
@@ -172,11 +179,9 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
 
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
-        if (world.isRemote) {
-            return true;
-        } else {
+        if (!world.isRemote) {
 
-            boolean isInventory = Arrays.stream(EnumFacing.VALUES).anyMatch( f -> world.getTileEntity(pos).hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, f));
+            boolean isInventory = Arrays.stream(EnumFacing.VALUES).anyMatch(f -> world.getTileEntity(pos).hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, f));
 
             if (!player.isSneaking() && world.getTileEntity(pos) != null && isInventory) {
                 player.openGui(BWMod.instance, 0, world, pos.getX(), pos.getY(), pos.getZ());
@@ -185,14 +190,16 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
                     return ((TileEntityTurntable) world.getTileEntity(pos)).processRightClick(player);
                 }
             }
-            return true;
         }
+        return true;
     }
 
+    @SuppressWarnings("deprecation")
     public boolean hasComparatorInputOverride(IBlockState state) {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     public int getComparatorInputOverride(IBlockState blockState, World worldIn, BlockPos pos) {
         TileEntity tile = worldIn.getTileEntity(pos);
         if (tile != null && tile.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.UP)) {
@@ -214,15 +221,15 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
     @Override
     public void onEntityCollision(World worldIn, BlockPos pos, IBlockState state, Entity entityIn) {
         EnumType type = state.getValue(TYPE);
-        if(type == EnumType.HOPPER) {
-            if(!worldIn.isRemote) {
+        if (type == EnumType.HOPPER) {
+            if (!worldIn.isRemote) {
                 TileEntity tile = worldIn.getTileEntity(pos);
                 if (tile instanceof TileEntityFilteredHopper) {
                     TileEntityFilteredHopper hopper = (TileEntityFilteredHopper) tile;
                     hopper.insert(entityIn);
                 }
             }
-            if(entityIn instanceof EntityItem) {
+            if (entityIn instanceof EntityItem) {
                 entityIn.setPosition(entityIn.posX, entityIn.posY + 0.1, entityIn.posZ); //Fix to stop items being caught on this
             }
         }
@@ -258,8 +265,8 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
-        if(state.getValue(TYPE) == EnumType.MILL && isActive(state)) {
-            emitSmoke(world,pos,rand,5);
+        if (state.getValue(TYPE) == EnumType.MILL && isActive(state)) {
+            emitSmoke(world, pos, rand, 5);
         }
 
     }
@@ -281,6 +288,7 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         return new BlockStateContainer(this, ACTIVE, TYPE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(TYPE, EnumType.byMeta(meta)).withProperty(ACTIVE, meta > 3);
@@ -299,11 +307,11 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
     @Override
     public void overpower(World world, BlockPos pos) {
         IBlockState state = world.getBlockState(pos);
-        overpowerSound(world,pos);
-        breakBlock(world,pos, state);
-        switch(state.getValue(TYPE)) {
+        overpowerSound(world, pos);
+        breakBlock(world, pos, state);
+        switch (state.getValue(TYPE)) {
             case MILL:
-                InvUtils.ejectBrokenItems(world,pos.offset(EnumFacing.random(world.rand)),MILLSTONE);
+                InvUtils.ejectBrokenItems(world, pos.offset(EnumFacing.random(world.rand)), MILLSTONE);
                 world.setBlockToAir(pos);
                 break;
             case PULLEY:
@@ -321,11 +329,14 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
-        switch(state.getValue(TYPE)) {
-            case HOPPER: return face == EnumFacing.UP ? BlockFaceShape.BOWL : BlockFaceShape.UNDEFINED;
-            default: return BlockFaceShape.SOLID;
+        switch (state.getValue(TYPE)) {
+            case HOPPER:
+                return face == EnumFacing.UP ? BlockFaceShape.BOWL : BlockFaceShape.UNDEFINED;
+            default:
+                return BlockFaceShape.SOLID;
         }
     }
 
@@ -338,9 +349,9 @@ public class BlockMechMachines extends BWMBlock implements IBlockActive, IMultiV
 
         private static final BlockMechMachines.EnumType[] META_LOOKUP = values();
 
-        private int meta;
-        private String name;
-        private boolean solidity;
+        private final int meta;
+        private final String name;
+        private final boolean solidity;
 
         EnumType(int meta, String name) {
             this(meta, name, false);

@@ -71,7 +71,7 @@ public class HopperMinecarts extends Feature {
             IItemHandler cartInv = cart.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.DOWN);
             Optional<IItemHandler> inv = InvUtils.getItemHandler(world, cart.getPosition().down(), EnumFacing.UP, IGNORE_INVENTORIES_THAT_PULL);
 
-            if (!world.isRemote && entity.isEntityAlive() && cartInv != null && inv != null) {
+            if (!world.isRemote && entity.isEntityAlive() && cartInv != null && inv.isPresent()) {
                 Counter c = getCounter(cart);
                 if (c != null) {
                     int ejectCounter = c.getCounter();
@@ -80,11 +80,9 @@ public class HopperMinecarts extends Feature {
                         int slot = InvUtils.getFirstOccupiedStackInRange(cartInv, 0, 4);
                         if (slot != -1) {
                             ItemStack stack = cartInv.getStackInSlot(slot);
-                            if (inv.isPresent()) {
-                                if (InvUtils.canInsert(inv.get(), stack, STACK_SIZE)) {
-                                    ItemStack insert = InvUtils.insert(inv.get(), stack, STACK_SIZE, false);
-                                    InvUtils.consumeItemsInInventory(cartInv, stack, STACK_SIZE - insert.getCount(), false);
-                                }
+                            if (InvUtils.canInsert(inv.get(), stack, STACK_SIZE)) {
+                                ItemStack insert = InvUtils.insert(inv.get(), stack, STACK_SIZE, false);
+                                InvUtils.consumeItemsInInventory(cartInv, stack, STACK_SIZE - insert.getCount(), false);
                             }
                         }
                         c.reset();

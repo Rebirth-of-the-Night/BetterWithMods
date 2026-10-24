@@ -29,6 +29,7 @@ public class SawRecipes extends Feature {
 
     @Override
     public void setupConfig() {
+        //TODO make the default 4 in 1.13
         plankCount = loadPropInt("Saw Plank Output", "Plank count that is output when a log is chopped by a Saw.", 4);
         barkCount = loadPropInt("Saw Bark Output", "Bark count that is output when a log is chopped by a Saw.", 1);
         sawDustCount = loadPropInt("Saw sawdust Output", "Sawdust count that is output when a log is chopped by a Saw.", 2);

@@ -104,9 +104,6 @@ public class BlockGearBoostedRail extends BlockRailPowered {
                 }
 
                 shape = BlockRailBase.EnumRailDirection.NORTH_SOUTH;
-                break;
-            default:
-                break;
         }
 
         if (this.isSameRailWithPower(worldIn, new BlockPos(i, j, k), direction, distance, shape)) {

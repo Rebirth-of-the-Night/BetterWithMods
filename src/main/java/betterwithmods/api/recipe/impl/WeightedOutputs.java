@@ -14,11 +14,11 @@ import java.util.stream.Collectors;
 public class WeightedOutputs implements IRecipeOutputs {
     private static final Random RANDOM = new Random();
 
-    protected List<ChanceOutput> weightedItemStacks;
-    private List<ItemStack> itemStacksList;
+    protected final List<ChanceOutput> weightedItemStacks;
+    private final List<ItemStack> itemStacksList;
 
     public WeightedOutputs(ItemStack stack, double weight) {
-        this(new ChanceOutput(stack,weight));
+        this(new ChanceOutput(stack, weight));
     }
 
     public WeightedOutputs(ChanceOutput... weightedItemStacks) {

@@ -32,7 +32,7 @@ public class AnvilRecipes extends Feature {
 
     public static ShapedAnvilRecipe addSteelShapedRecipe(ResourceLocation recipeName, ItemStack output, Object... input) {
         if (recipeName == null || recipeName.toString().isEmpty()) {
-            BWMod.logger.warn("Anvil Recipe is missing recipeName" + output);
+            BWMod.logger.warn("Anvil Shaped Recipe is missing recipeName{}", output);
             recipeName = output.getItem().getRegistryName();
         }
         ShapedAnvilRecipe recipe = new ShapedAnvilRecipe(null, output, input);
@@ -46,7 +46,7 @@ public class AnvilRecipes extends Feature {
 
     public static ShapelessAnvilRecipe addSteelShapelessRecipe(ResourceLocation recipeName, ItemStack output, Object... input) {
         if (recipeName == null || recipeName.toString().isEmpty()) {
-            BWMod.logger.warn("Anvil Recipe is missing recipeName" + output);
+            BWMod.logger.warn("Anvil Shapeless Recipe is missing recipeName{}", output);
             recipeName = output.getItem().getRegistryName();
         }
         ShapelessAnvilRecipe recipe = new ShapelessAnvilRecipe(null, output, input);
@@ -57,7 +57,7 @@ public class AnvilRecipes extends Feature {
     private static IRecipe addAnvilRecipe(IRecipe recipe) {
         AnvilCraftingManager.ANVIL_CRAFTING.add(recipe);
         if (recipe.getRecipeOutput().isEmpty()) {
-            BWMod.logger.warn("Recipe is missing output " + recipe.getGroup());
+            BWMod.logger.warn("Recipe is missing output {}", recipe.getGroup());
         }
         return recipe;
     }
@@ -89,7 +89,7 @@ public class AnvilRecipes extends Feature {
         addSteelShapedRecipe("chopping_block", new ItemStack(BWMBlocks.AESTHETIC, 6, 0), "X  X", "XXXX", 'X', "stone");
         addSteelShapedRecipe("chain_mail", ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.CHAIN_MAIL, 2), "N N ", " N N", "N N ", " N N", 'N', "nuggetIron");
         addSteelShapedRecipe("steel_gear", ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.STEEL_GEAR), " NN ", "NIIN", "NIIN", " NN ", 'N', "nuggetSoulforgedSteel", 'I', "ingotSoulforgedSteel");
-        addSteelShapedRecipe("steel_spring",ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.STEEL_SPRING), "NNN", "NNN", "NNN", "NNN", 'N', "nuggetSoulforgedSteel");
+        addSteelShapedRecipe("steel_spring", ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.STEEL_SPRING), "NNN", "NNN", "NNN", "NNN", 'N', "nuggetSoulforgedSteel");
         addSteelShapedRecipe("iron_wall", new ItemStack(BWMBlocks.IRON_WALL, 8, 0), "XXXX", "XXXX", "XXXX", "XXXX", 'X', new ItemStack(Blocks.IRON_BARS));
         addSteelShapedRecipe("steel_gearbox", new ItemStack(BWMBlocks.STEEL_GEARBOX), "SGSS", "SGLG", "GLGS", "SSGS", 'S', "ingotSoulforgedSteel", 'G', "gearSoulforgedSteel", 'L', "latchRedstone");
         addSteelShapedRecipe("steel_hacksaw", new ItemStack(BWMItems.STEEL_HACKSAW), "NMM", "N M", "N M", "NMM", 'N', "nuggetSoulforgedSteel", 'M', new MiniBlockIngredient("moulding", new OreIngredient("plankWood")));

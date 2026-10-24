@@ -6,7 +6,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-public class HCCooking extends Feature{
+public class HCCooking extends Feature {
 
     @Override
     public String getFeatureDescription() {
@@ -23,7 +23,6 @@ public class HCCooking extends Feature{
         BWMRecipes.removeRecipe(new ItemStack(Items.BEETROOT_SOUP));
         BWMRecipes.removeRecipe(new ItemStack(Items.BREAD));
     }
-
 
 
 }

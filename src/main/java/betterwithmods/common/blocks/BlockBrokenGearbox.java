@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
 public class BlockBrokenGearbox extends BWMBlock {
     public static final PropertyInteger REPAIR = PropertyInteger.create("repair", 0, 1);
 
-    public EnumTier type;
-    public Ingredient repairIngredient;
+    public final EnumTier type;
+    public final Ingredient repairIngredient;
 
     public BlockBrokenGearbox(EnumTier type) {
         super(Material.WOOD);
@@ -70,6 +70,7 @@ public class BlockBrokenGearbox extends BWMBlock {
         return new BlockStateContainer(this, DirUtils.FACING, REPAIR);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(DirUtils.FACING, EnumFacing.VALUES[meta & 3]).withProperty(REPAIR, (meta >> 3));
@@ -89,6 +90,7 @@ public class BlockBrokenGearbox extends BWMBlock {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(IBlockState state, World worldIn, BlockPos pos) {
         if (type == EnumTier.STEEL)
@@ -103,6 +105,7 @@ public class BlockBrokenGearbox extends BWMBlock {
         return SoundType.WOOD;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         if (type == EnumTier.STEEL)

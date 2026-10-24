@@ -23,15 +23,15 @@ import org.apache.logging.log4j.Logger;
 @Mod(modid = BWMod.MODID, name = BWMod.NAME, version = BWMod.VERSION, dependencies = BWMod.DEPENDENCIES, guiFactory = "betterwithmods.client.gui.BWGuiFactory", acceptedMinecraftVersions = "[1.12, 1.13)")
 public class BWMod {
     public static final String MODID = "betterwithmods";
-    public static final String VERSION = "1.12-2.4.1";
+    public static final String VERSION = "%VERSION%";
     public static final String NAME = "Better With Mods";
     public static final String DEPENDENCIES = "before:survivalist;after:traverse;after:thaumcraft;after:natura;after:mantle;after:tconstruct;after:minechem;after:natura;after:terrafirmacraft;after:immersiveengineering;after:mekanism;after:thermalexpansion;after:ctm;after:geolosys;after:pvj;after:techreborn";
 
     public static Logger logger;
-    @SuppressWarnings({"CanBeFinal"})
+    @SuppressWarnings({"CanBeFinal", "unused"})
     @SidedProxy(serverSide = "betterwithmods.proxy.ServerProxy", clientSide = "betterwithmods.proxy.ClientProxy")
     public static IProxy proxy;
-    @SuppressWarnings({"CanBeFinal"})
+    @SuppressWarnings({"CanBeFinal", "unused"})
     @Mod.Instance(BWMod.MODID)
     public static BWMod instance;
 
@@ -44,8 +44,10 @@ public class BWMod {
         ForgeModContainer.fullBoundingBoxLadders = true;
     }
 
+    @SuppressWarnings("EmptyMethod")
     @Mod.EventHandler
-    public void onConstruct(FMLConstructionEvent event) { }
+    public void onConstruct(FMLConstructionEvent event) {
+    }
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent evt) {
@@ -83,10 +85,10 @@ public class BWMod {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent evt) {
         ModuleLoader.serverStarting(evt);
-        if(isDev()) {
+        if (isDev()) {
             BWMTests.runTests();
         }
-        if(GlobalConfig.debug) {
+        if (GlobalConfig.debug) {
             evt.registerServerCommand(new HealthCommand());
         }
     }
@@ -94,6 +96,7 @@ public class BWMod {
     @Mod.EventHandler
     public void serverStopping(FMLServerStoppingEvent evt) {
         FakePlayerHandler.setPlayer(null);
+        FakePlayerHandler.setCreativePlayer(null);
     }
 
     public static boolean isDev() {

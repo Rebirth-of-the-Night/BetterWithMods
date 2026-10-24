@@ -28,7 +28,7 @@ public class TileBellows extends TileBasic implements IMechanicalPower {
 
     public void onChange() {
 
-        if (getBlock().getTier(world,pos) == EnumTier.STEEL)
+        if (getBlock().getTier(world, pos) == EnumTier.STEEL)
             continuous = true;
         int power = calculateInput();
         if (continuous) {
@@ -75,7 +75,7 @@ public class TileBellows extends TileBasic implements IMechanicalPower {
 
     @Override
     public int getMaximumInput(EnumFacing facing) {
-        if (getBlock().getTier(world,pos) == EnumTier.STEEL)
+        if (getBlock().getTier(world, pos) == EnumTier.STEEL)
             return 3;
         return 1;
     }
@@ -101,7 +101,7 @@ public class TileBellows extends TileBasic implements IMechanicalPower {
     }
 
     public BlockBellows getBlock() {
-        if(this.getBlockType() instanceof BlockBellows)
+        if (this.getBlockType() instanceof BlockBellows)
             return (BlockBellows) getBlockType();
         throw new IllegalStateException("This TileEntity does not have the correct block, something is severely wrong. Report to the mod author immediately");
     }

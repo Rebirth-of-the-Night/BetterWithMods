@@ -41,17 +41,15 @@ public class ItemBroadheadArrow extends ItemArrow {
 
     @SubscribeEvent
     public static void onArrowLoose(ArrowLooseEvent event) {
-        if(!(event.getBow().getItem() instanceof ItemCompositeBow)) {
+        if (!(event.getBow().getItem() instanceof ItemCompositeBow)) {
             IItemHandler inventory = event.getEntityPlayer().getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.UP);
-            for(int slot = 0; slot < inventory.getSlots(); slot++) {
+            for (int slot = 0; slot < inventory.getSlots(); slot++) {
                 Item itemInSlot = inventory.getStackInSlot(slot).getItem();
-                if(itemInSlot instanceof ItemArrow) {
-                    if(itemInSlot instanceof ItemBroadheadArrow) {
+                if (itemInSlot instanceof ItemArrow) {
+                    if (itemInSlot instanceof ItemBroadheadArrow) {
                         event.setCharge(5);
-                        break;
-                    } else {
-                        break;
                     }
+                    break;
                 }
             }
         }

@@ -3,6 +3,7 @@ package betterwithmods.common;
 import betterwithmods.BWMod;
 import betterwithmods.common.registry.KilnStructureManager;
 import betterwithmods.module.hardcore.world.HCBonemeal;
+import betterwithmods.util.ReflectionLib;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -16,7 +17,6 @@ import org.apache.logging.log4j.Logger;
 import java.util.HashMap;
 import java.util.function.Consumer;
 
-@SuppressWarnings("deprecation")
 public class BWIMCHandler {
 
     private static final HashMap<String, Consumer<Object>> IMC_HANDLER = new HashMap<>();
@@ -28,16 +28,16 @@ public class BWIMCHandler {
     static {
         registerIMC("registerKilnBlock", object -> {
             ItemStack stack = (ItemStack) object;
-            if(stack.getItem() instanceof ItemBlock) {
+            if (stack.getItem() instanceof ItemBlock) {
                 Block block = ((ItemBlock) stack.getItem()).getBlock();
-                IBlockState state = block.getStateFromMeta(stack.getMetadata());
+                @SuppressWarnings("deprecation") IBlockState state = block.getStateFromMeta(stack.getMetadata());
                 KilnStructureManager.registerKilnBlock(state);
             }
         });
 
         registerIMC("registerFertilizer", object -> {
             ItemStack stack = (ItemStack) object;
-            HCBonemeal.registerFertilzier(stack);
+            HCBonemeal.registerFertilizer(stack);
         });
     }
 
@@ -48,7 +48,8 @@ public class BWIMCHandler {
                 String k = m.key;
                 log.debug("[BWIMCHandler] %s from %s", k, m.getSender());
                 if (IMC_HANDLER.containsKey(k)) {
-                    IMC_HANDLER.get(k).accept(ObfuscationReflectionHelper.getPrivateValue(IMCMessage.class, m, "value"));
+                    //noinspection deprecation
+                    IMC_HANDLER.get(k).accept(ObfuscationReflectionHelper.getPrivateValue(IMCMessage.class, m, ReflectionLib.IMC_MESSAGE_VALUE));
                 }
             } catch (Throwable t) {
                 bigWarning(log, Level.ERROR, "Bad IMC message (%s)\nfrom %s", m.key, m.getSender());

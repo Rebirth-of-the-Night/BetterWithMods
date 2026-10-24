@@ -14,8 +14,6 @@ import java.util.stream.Stream;
 
 public class PenaltyHandlerRegistry extends HashSet<PenaltyHandler<?, ?>> {
 
-    private static final long serialVersionUID = 2747709985667138767L;
-    
     private final Predicate<Boolean> p = Boolean::booleanValue;
 
     public boolean canHeal(EntityPlayer player) {
@@ -56,7 +54,7 @@ public class PenaltyHandlerRegistry extends HashSet<PenaltyHandler<?, ?>> {
     }
 
     public float getDamage(@Nonnull EntityPlayer player) {
-        return floatAttributes(player, BWMAttributes.DAMAGE).reduce((a, b) -> a + b).orElse(0f);
+        return floatAttributes(player, BWMAttributes.DAMAGE).reduce(Float::sum).orElse(0f);
     }
 
     public Iterable<PotionTemplate> getPotionEffects(@Nonnull EntityPlayer player) {

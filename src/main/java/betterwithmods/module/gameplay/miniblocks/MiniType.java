@@ -13,10 +13,10 @@ public enum MiniType {
     MOULDING(BlockMoulding.class, "moulding"),
     CORNER(BlockCorner.class, "corner"),
     UNKNOWN(null, "");
-    public static MiniType[] VALUES = values();
+    public static final MiniType[] VALUES = values();
 
-    private Class<? extends BlockMini> block;
-    private String name;
+    private final Class<? extends BlockMini> block;
+    private final String name;
 
     MiniType(Class<? extends BlockMini> block, String name) {
         this.block = block;

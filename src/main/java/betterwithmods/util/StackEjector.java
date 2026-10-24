@@ -11,7 +11,8 @@ import javax.annotation.Nonnull;
 public class StackEjector {
 
     private ItemStack stack;
-    private VectorBuilder positionBuilder, motionBuilder;
+    private final VectorBuilder positionBuilder;
+    private final VectorBuilder motionBuilder;
     private int pickupDelay;
 
 

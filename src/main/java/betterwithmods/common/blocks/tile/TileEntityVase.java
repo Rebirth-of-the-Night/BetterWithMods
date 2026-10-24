@@ -17,7 +17,7 @@ public class TileEntityVase extends TileBasicInventory {
         if (vaseitem.isItemEqual(ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.BLASTING_OIL))) {
             float intensity = 1.5f;
             getWorld().createExplosion(null, pos.getX(), pos.getY(), pos.getZ(), intensity, true);
-        } else  {
+        } else {
             super.onBreak();
         }
     }

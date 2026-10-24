@@ -10,11 +10,12 @@ public class BaseTest {
     private void before() {
         Class<? extends BaseTest> clazz = this.getClass();
         Method[] methods = clazz.getMethods();
-        for(Method method: methods) {
-            if(method.isAnnotationPresent(Before.class)) {
+        for (Method method : methods) {
+            if (method.isAnnotationPresent(Before.class)) {
                 try {
                     method.invoke(this);
                 } catch (IllegalAccessException | InvocationTargetException e) {
+                    //noinspection CallToPrintStackTrace
                     e.printStackTrace();
                 }
             }

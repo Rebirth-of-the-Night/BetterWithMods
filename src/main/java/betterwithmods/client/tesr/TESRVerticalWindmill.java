@@ -18,9 +18,9 @@ public class TESRVerticalWindmill extends TileEntitySpecialRenderer<TileEntityWi
     private final ModelVerticalFrame modelFrame = new ModelVerticalFrame();
 
 
-    public static final ResourceLocation WINDMILL_SHAFTS = new ResourceLocation(BWMod.MODID,"textures/blocks/vertical_windmill_shaft.png");
-    public static final ResourceLocation WINDMILL = new ResourceLocation(BWMod.MODID,"textures/blocks/vertical_windmill.png");
-    public static final ResourceLocation WINDMILL_SAIL = new ResourceLocation(BWMod.MODID,"textures/blocks/vertical_windmill_sail.png");
+    public static final ResourceLocation WINDMILL_SHAFTS = new ResourceLocation(BWMod.MODID, "textures/blocks/vertical_windmill_shaft.png");
+    public static final ResourceLocation WINDMILL = new ResourceLocation(BWMod.MODID, "textures/blocks/vertical_windmill.png");
+    public static final ResourceLocation WINDMILL_SAIL = new ResourceLocation(BWMod.MODID, "textures/blocks/vertical_windmill_sail.png");
 
     @Override
     public void render(TileEntityWindmillVertical te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
@@ -30,7 +30,7 @@ public class TESRVerticalWindmill extends TileEntitySpecialRenderer<TileEntityWi
         rotation = -rotation;
 
         BlockPos pos = te.getBlockPos();
-        RenderUtils.renderDebugBoundingBox(x,y,z,te.getRenderBoundingBox().offset(-pos.getX(),-pos.getY(),-pos.getZ()));
+        RenderUtils.renderDebugBoundingBox(x, y, z, te.getRenderBoundingBox().offset(-pos.getX(), -pos.getY(), -pos.getZ()));
 
         GlStateManager.pushMatrix();
         GlStateManager.translate(x + 0.5D, y + 0.5D, z + 0.5D);
@@ -44,7 +44,6 @@ public class TESRVerticalWindmill extends TileEntitySpecialRenderer<TileEntityWi
         this.bindTexture(WINDMILL_SAIL);
         this.modelSails.render(0.0625F, te);
         GlStateManager.popMatrix();
-
 
 
     }

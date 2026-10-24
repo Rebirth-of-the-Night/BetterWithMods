@@ -44,6 +44,7 @@ public class BlockShaft extends BlockStickBase {
         return grounds.contains(material);
     }
 
+    @SuppressWarnings("deprecation")
     @Nullable
     @Override
     public AxisAlignedBB getCollisionBoundingBox(IBlockState blockState, IBlockAccess worldIn, BlockPos pos) {

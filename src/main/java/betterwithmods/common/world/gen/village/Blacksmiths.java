@@ -123,6 +123,7 @@ public class Blacksmiths extends AbandonedVillagePiece {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     protected int chooseProfession(int villagersSpawnedIn, int currentVillagerProfession) {
         return 3;
     }

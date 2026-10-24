@@ -4,6 +4,7 @@ import betterwithmods.common.BWMRecipes;
 import betterwithmods.common.BWRegistry;
 import betterwithmods.module.Feature;
 import com.google.common.collect.Lists;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -18,6 +19,7 @@ import java.util.List;
  */
 public class KilnCharcoal extends Feature {
 
+    private static final ItemStack CHARCOAL = new ItemStack(Items.COAL, 1, 1);
     private boolean disableFurnaceCharcoal;
 
     @Override
@@ -42,7 +44,7 @@ public class KilnCharcoal extends Feature {
                     continue;
                 if (disableFurnaceCharcoal)
                     BWMRecipes.removeFurnaceRecipe(stack);
-                BWRegistry.KILN.addStokedRecipe(stack,charcoalOutput);
+                BWRegistry.KILN.addStokedRecipe(stack, charcoalOutput);
             }
         }
     }

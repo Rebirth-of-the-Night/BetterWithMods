@@ -27,7 +27,7 @@ import net.minecraftforge.oredict.OreIngredient;
  */
 public class EasyBreeding extends Feature {
 
-    public static EntityIngredientRelationRegistry REGISTRY = new EntityIngredientRelationRegistry();
+    public static final EntityIngredientRelationRegistry REGISTRY = new EntityIngredientRelationRegistry();
 
     @Override
     public String getFeatureDescription() {

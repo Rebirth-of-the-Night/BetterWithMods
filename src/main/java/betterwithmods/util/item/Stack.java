@@ -15,9 +15,9 @@ import net.minecraftforge.oredict.OreDictionary;
  * @version 2/25/17
  */
 public class Stack {
-    private Item item;
-    private int meta;
-    private Type type;
+    private final Item item;
+    private final int meta;
+    private final Type type;
 
 
     public Stack(ItemStack stack) {
@@ -59,6 +59,7 @@ public class Stack {
     public ItemStack getItemStack() {
         return new ItemStack(getItem(), 1, getMeta());
     }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Stack))

@@ -1,13 +1,11 @@
 package betterwithmods.module.compat.jei.wrapper;
 
+import betterwithmods.api.recipe.IOutput;
 import betterwithmods.common.registry.block.recipe.BlockRecipe;
-import betterwithmods.module.compat.jei.IngredientTypes;
 import mezz.jei.api.IJeiHelpers;
 import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.api.recipe.IRecipeWrapper;
-
-import java.util.Collections;
+import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nonnull;
 
@@ -19,7 +17,7 @@ import javax.annotation.Nonnull;
  */
 public class BlockRecipeWrapper<T extends BlockRecipe> implements IRecipeWrapper {
     public final T recipe;
-    private int boxes;
+    private final int boxes;
     protected final IJeiHelpers helpers;
 
     public BlockRecipeWrapper(IJeiHelpers helpers, T recipe, int boxes) {
@@ -30,8 +28,8 @@ public class BlockRecipeWrapper<T extends BlockRecipe> implements IRecipeWrapper
 
     @Override
     public void getIngredients(@Nonnull IIngredients ingredients) {
-        ingredients.setInputLists(VanillaTypes.ITEM, Collections.singletonList(helpers.getStackHelper().toItemStackList(recipe.getInput())));
-        ingredients.setOutputLists(IngredientTypes.OUTPUT_GENERIC, recipe.getRecipeOutput().getExpandedOutputs(boxes));
+        ingredients.setInput(ItemStack.class, helpers.getStackHelper().toItemStackList(recipe.getInput()));
+        ingredients.setOutputLists(IOutput.class, recipe.getRecipeOutput().getExpandedOutputs(boxes));
     }
 
     public T getRecipe() {

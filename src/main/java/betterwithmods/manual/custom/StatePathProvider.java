@@ -82,10 +82,11 @@ public class StatePathProvider implements PathProvider {
         return null;
     }
 
-    private class PathOverride {
-        private BlockIngredient ingredient;
+    private static class PathOverride {
+        private final BlockIngredient ingredient;
 
-        private String name, path;
+        private final String name;
+        private final String path;
 
         public PathOverride(BlockIngredient ingredient, String name) {
             this(ingredient, "blocks", name);

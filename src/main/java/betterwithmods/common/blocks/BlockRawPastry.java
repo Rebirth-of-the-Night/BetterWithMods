@@ -49,6 +49,7 @@ public class BlockRawPastry extends Block implements IMultiLocations {
     }
 
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
         return EnumPushReaction.NORMAL;
@@ -59,11 +60,13 @@ public class BlockRawPastry extends Block implements IMultiLocations {
         return state.getValue(VARIANT).getMetadata();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
@@ -79,6 +82,7 @@ public class BlockRawPastry extends Block implements IMultiLocations {
         return super.canPlaceBlockAt(worldIn, pos) && this.canBlockStay(worldIn, pos);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
         if (!this.canBlockStay(worldIn, pos)) {
@@ -87,6 +91,7 @@ public class BlockRawPastry extends Block implements IMultiLocations {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return state.getValue(VARIANT).getAABB();
@@ -97,6 +102,7 @@ public class BlockRawPastry extends Block implements IMultiLocations {
         return state.getValue(VARIANT).getMetadata();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(VARIANT, EnumType.byMetadata(meta));
@@ -112,9 +118,10 @@ public class BlockRawPastry extends Block implements IMultiLocations {
         for (EnumType variant : EnumType.values()) {
             variants.add(variant.getName());
         }
-        return variants.toArray(new String[variants.size()]);
+        return variants.toArray(new String[0]);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face != EnumFacing.DOWN ? BlockFaceShape.UNDEFINED : BlockFaceShape.CENTER;

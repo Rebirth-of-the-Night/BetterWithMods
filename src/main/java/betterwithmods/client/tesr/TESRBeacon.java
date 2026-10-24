@@ -21,7 +21,7 @@ public class TESRBeacon extends TileEntitySpecialRenderer<TileEntityBeacon> {
 
     @Override
     public void render(TileEntityBeacon te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
-        renderBeacon(te,x,y,z,partialTicks);
+        renderBeacon(te, x, y, z, partialTicks);
     }
 
 
@@ -32,8 +32,7 @@ public class TESRBeacon extends TileEntitySpecialRenderer<TileEntityBeacon> {
             List<TileEntityBeacon.BeamSegment> segments = te.getSegments();
             GlStateManager.disableFog();
             int i = 0;
-            for (int j = 0; j < segments.size(); ++j) {
-                TileEntityBeacon.BeamSegment segment = segments.get(j);
+            for (TileEntityBeacon.BeamSegment segment : segments) {
                 renderBeamSegment(x, y, z, partialTicks, te.getBeamScale(), te.getWorld().getTotalWorldTime(), i, segment.getHeight(), segment.getColors());
                 i += segment.getHeight();
             }
@@ -76,22 +75,22 @@ public class TESRBeacon extends TileEntitySpecialRenderer<TileEntityBeacon> {
         double d14 = -1.0D + d2;
         double d15 = (double) height * textureScale * (0.5D / beamRadius) + d14;
         bufferbuilder.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-        bufferbuilder.pos(x + d4, y + (double) i, z + d5).tex(d13, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d4, y + (double) yOffset, z + d5).tex(d13, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d6, y + (double) yOffset, z + d7).tex(d12, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d6, y + (double) i, z + d7).tex(d12, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d10, y + (double) i, z + d11).tex(d13, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d10, y + (double) yOffset, z + d11).tex(d13, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d8, y + (double) yOffset, z + d9).tex(d12, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d8, y + (double) i, z + d9).tex(d12, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d6, y + (double) i, z + d7).tex(d13, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d6, y + (double) yOffset, z + d7).tex(d13, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d10, y + (double) yOffset, z + d11).tex(d12, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d10, y + (double) i, z + d11).tex(d12, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d8, y + (double) i, z + d9).tex(d13, d15).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d8, y + (double) yOffset, z + d9).tex(d13, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d4, y + (double) yOffset, z + d5).tex(d12, d14).color(f, f1, f2, 1.0F).endVertex();
-        bufferbuilder.pos(x + d4, y + (double) i, z + d5).tex(d12, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d4, y + (double) i, z + d5).tex(1.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d4, y + (double) yOffset, z + d5).tex(1.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d6, y + (double) yOffset, z + d7).tex(0.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d6, y + (double) i, z + d7).tex(0.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d10, y + (double) i, z + d11).tex(1.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d10, y + (double) yOffset, z + d11).tex(1.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d8, y + (double) yOffset, z + d9).tex(0.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d8, y + (double) i, z + d9).tex(0.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d6, y + (double) i, z + d7).tex(1.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d6, y + (double) yOffset, z + d7).tex(1.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d10, y + (double) yOffset, z + d11).tex(0.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d10, y + (double) i, z + d11).tex(0.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d8, y + (double) i, z + d9).tex(1.0D, d15).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d8, y + (double) yOffset, z + d9).tex(1.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d4, y + (double) yOffset, z + d5).tex(0.0D, d14).color(f, f1, f2, 1.0F).endVertex();
+        bufferbuilder.pos(x + d4, y + (double) i, z + d5).tex(0.0D, d15).color(f, f1, f2, 1.0F).endVertex();
         tessellator.draw();
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
@@ -109,22 +108,22 @@ public class TESRBeacon extends TileEntitySpecialRenderer<TileEntityBeacon> {
         d13 = -1.0D + d2;
         d14 = (double) height * textureScale + d13;
         bufferbuilder.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-        bufferbuilder.pos(x + d3, y + (double) i, z + d4).tex(d12, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d3, y + (double) yOffset, z + d4).tex(d12, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d5, y + (double) yOffset, z + d6).tex(d11, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d5, y + (double) i, z + d6).tex(d11, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d9, y + (double) i, z + d10).tex(d12, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d9, y + (double) yOffset, z + d10).tex(d12, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d7, y + (double) yOffset, z + d8).tex(d11, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d7, y + (double) i, z + d8).tex(d11, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d5, y + (double) i, z + d6).tex(d12, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d5, y + (double) yOffset, z + d6).tex(d12, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d9, y + (double) yOffset, z + d10).tex(d11, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d9, y + (double) i, z + d10).tex(d11, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d7, y + (double) i, z + d8).tex(d12, d14).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d7, y + (double) yOffset, z + d8).tex(d12, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d3, y + (double) yOffset, z + d4).tex(d11, d13).color(f, f1, f2, 0.125F).endVertex();
-        bufferbuilder.pos(x + d3, y + (double) i, z + d4).tex(d11, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d3, y + (double) i, z + d4).tex(1.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d3, y + (double) yOffset, z + d4).tex(1.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d5, y + (double) yOffset, z + d6).tex(0.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d5, y + (double) i, z + d6).tex(0.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d9, y + (double) i, z + d10).tex(1.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d9, y + (double) yOffset, z + d10).tex(1.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d7, y + (double) yOffset, z + d8).tex(0.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d7, y + (double) i, z + d8).tex(0.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d5, y + (double) i, z + d6).tex(1.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d5, y + (double) yOffset, z + d6).tex(1.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d9, y + (double) yOffset, z + d10).tex(0.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d9, y + (double) i, z + d10).tex(0.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d7, y + (double) i, z + d8).tex(1.0D, d14).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d7, y + (double) yOffset, z + d8).tex(1.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d3, y + (double) yOffset, z + d4).tex(0.0D, d13).color(f, f1, f2, 0.125F).endVertex();
+        bufferbuilder.pos(x + d3, y + (double) i, z + d4).tex(0.0D, d14).color(f, f1, f2, 0.125F).endVertex();
         tessellator.draw();
         GlStateManager.enableLighting();
         GlStateManager.enableTexture2D();

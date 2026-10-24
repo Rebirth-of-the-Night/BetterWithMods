@@ -19,7 +19,7 @@ import java.util.Map;
  */
 public class GuiInfernalEnchanter extends GuiBase {
     private static final ResourceLocation TEXTURE = new ResourceLocation(BWMod.MODID, "textures/gui/infernal_enchanter.png");
-    private static HashMap<Integer, String> numerals = Maps.newHashMap();
+    private static final HashMap<Integer, String> numerals = Maps.newHashMap();
 
     static {
         numerals.put(22, "I");
@@ -30,9 +30,9 @@ public class GuiInfernalEnchanter extends GuiBase {
     }
 
     private FontRenderer fontGalactic;
-    private TileEntityInfernalEnchanter tile;
-    private ContainerInfernalEnchanter container;
-    private EntityPlayer player;
+    private final TileEntityInfernalEnchanter tile;
+    private final ContainerInfernalEnchanter container;
+    private final EntityPlayer player;
 
     public GuiInfernalEnchanter(EntityPlayer player, TileEntityInfernalEnchanter tile) {
         super(new ContainerInfernalEnchanter(player, tile), TEXTURE);
@@ -55,7 +55,7 @@ public class GuiInfernalEnchanter extends GuiBase {
             drawTexturedModalRect(centerX + 17, centerY + 37, 176, 0, 16, 16);
         if (!inventorySlots.getSlot(1).getHasStack())
             drawTexturedModalRect(centerX + 17, centerY + 75, 192, 0, 16, 16);
-        EnchantmentNameParts.getInstance().reseedRandomGenerator((long) this.container.xpSeed);
+        EnchantmentNameParts.getInstance().reseedRandomGenerator(this.container.xpSeed);
 
         int x, y;
         for (int levelIndex = 0; levelIndex < container.enchantLevels.length; levelIndex++) {

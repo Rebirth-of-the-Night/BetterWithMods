@@ -71,11 +71,13 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         world.setBlockState(pos, state.cycleProperty(DirUtils.HORIZONTAL).withProperty(ACTIVE, false));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return state.getBlock() == this && !state.getValue(ACTIVE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return state.getBlock() == this && !state.getValue(ACTIVE);
@@ -120,6 +122,7 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         world.scheduleBlockUpdate(pos, this, 10, 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         if (state.getValue(ACTIVE))
@@ -139,6 +142,7 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         liftCollidingEntities(world, pos);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         withTile(world, pos).ifPresent(TileBellows::onChange);
@@ -170,7 +174,8 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         }
     }
 
-    private final float scale = 4 / 16f;
+    @SuppressWarnings("FieldCanBeLocal")
+    private final float SCALE = 4 / 16f;
 
     public void blowItem(BlockPos pos, EnumFacing facing, EntityItem item) {
         double x = 0, z = 0;
@@ -184,11 +189,9 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
             case Z:
                 z += facing.getAxisDirection().getOffset();
                 break;
-            default:
-                break;
         }
 
-        item.addVelocity(x * scale, 0, z * scale);
+        item.addVelocity(x * SCALE, 0, z * SCALE);
     }
 
     public void playStateChangeSound(World world, BlockPos pos) {
@@ -242,7 +245,7 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
 
         float extendedY = y + 1;
 
-        if (list != null && list.size() > 0) {
+        if (list != null && !list.isEmpty()) {
             for (Entity entity : list) {
                 if (!entity.isDead && (entity.canBePushed() || entity instanceof EntityItem)) {
                     double tempY = entity.getEntityBoundingBox().minY;
@@ -273,6 +276,7 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         return active | tier << 1 | facing << 2;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(ACTIVE, (meta & 1) == 1).withProperty(EnumTier.TIER, EnumTier.VALUES[(meta >> 1 & 1)]).withProperty(DirUtils.HORIZONTAL, EnumFacing.byHorizontalIndex(meta >> 2));
@@ -305,6 +309,7 @@ public class BlockBellows extends BlockRotate implements IBlockActive, IOverpowe
         return new String[]{"active=true,facing=north,tier=wood", "active=true,facing=north,tier=steel"};
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face != EnumFacing.DOWN && state.getValue(ACTIVE) ? BlockFaceShape.UNDEFINED : BlockFaceShape.SOLID;

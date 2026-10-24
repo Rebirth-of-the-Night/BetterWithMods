@@ -30,11 +30,10 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import javax.annotation.Nullable;
 
 public abstract class BWMBlock extends Block {
-    @SuppressWarnings("deprecation")
     public BWMBlock(Material material) {
         super(material);
         setCreativeTab(BWCreativeTabs.BWTAB);
-        if (material == Material.WOOD || material == betterwithmods.common.blocks.mini.BlockMini.MINI) {
+        if (material == Material.WOOD) {
             ToolsManager.setAxesAsEffectiveAgainst(this);
             this.setSoundType(SoundType.WOOD);
             this.setHarvestLevel("axe", 0);

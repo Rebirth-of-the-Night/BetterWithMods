@@ -2,6 +2,7 @@ package betterwithmods.common.registry.crafting;
 
 import betterwithmods.api.util.IColorProvider;
 import betterwithmods.api.util.impl.BlockColorProvider;
+import betterwithmods.util.ColorUtils;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.google.gson.JsonArray;
@@ -42,6 +43,7 @@ public class RecipeShapedColor extends ShapedOreRecipe {
     public RecipeShapedColor(ResourceLocation group, @Nonnull ItemStack result, Object... recipe) {
         super(group, result, recipe);
     }
+
     public RecipeShapedColor(ResourceLocation group, @Nonnull ItemStack result, CraftingHelper.ShapedPrimer primer) {
         super(group, result, primer);
     }
@@ -76,6 +78,7 @@ public class RecipeShapedColor extends ShapedOreRecipe {
         return output.copy();
     }
 
+
     public int getColor(ItemStack stack) {
         Item item = stack.getItem();
         if (item instanceof IColorProvider) {
@@ -83,9 +86,11 @@ public class RecipeShapedColor extends ShapedOreRecipe {
         } else if (item instanceof ItemBlock) {
             return BlockColorProvider.INSTANCE.getColor(stack);
         }
-        return DyeUtils.colorFromStack(stack).map(c -> c.colorValue).orElse(0);
+        return DyeUtils.colorFromStack(stack).map(ColorUtils::getDyeColor).orElse(0);
     }
 
+
+    @SuppressWarnings("unused")
     public static class Factory implements IRecipeFactory {
         @Override
         public IRecipe parse(JsonContext context, JsonObject json) {

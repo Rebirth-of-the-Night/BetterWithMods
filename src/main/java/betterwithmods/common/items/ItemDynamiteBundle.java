@@ -19,10 +19,10 @@ public class ItemDynamiteBundle extends ItemDynamite {
         float intensity = 2.0f;
         Explosion explosion = new Explosion(entity.world, entity, entity.posX, entity.posY, entity.posZ, intensity, false, true);
         ExplosionHelper helper = new ExplosionHelper(explosion);
-        helper.calculateBlocks(4.0f,true);
+        helper.calculateBlocks(4.0f, true);
         helper.calculateEntities(intensity);
         for (Entity hitEntity : helper.getAffectedEntities()) {
-            hitEntity.attackEntityFrom(DamageSource.causeExplosionDamage(explosion),15);
+            hitEntity.attackEntityFrom(DamageSource.causeExplosionDamage(explosion), 15);
         }
         helper.createExplosion();
         entity.redneckFishing(entity.getPosition(), helper.getAffectedBlocks(), 0.03f);

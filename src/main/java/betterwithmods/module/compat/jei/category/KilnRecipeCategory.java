@@ -4,7 +4,6 @@ package betterwithmods.module.compat.jei.category;
 import betterwithmods.BWMod;
 import betterwithmods.api.recipe.IOutput;
 import betterwithmods.common.registry.heat.BWMHeatRegistry;
-import betterwithmods.module.compat.jei.IngredientTypes;
 import betterwithmods.module.compat.jei.wrapper.KilnRecipeWrapper;
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.gui.*;
@@ -23,9 +22,8 @@ public class KilnRecipeCategory extends BWMRecipeCategory<KilnRecipeWrapper> {
     public static final String UID = "bwm.kiln";
     private static final ResourceLocation guiTexture = new ResourceLocation(BWMod.MODID, "textures/gui/jei/kiln.png");
 
-    @Nonnull
     private IDrawableAnimated flame;
-    private IGuiHelper helper;
+    private final IGuiHelper helper;
 
     public KilnRecipeCategory(IGuiHelper helper, String uid) {
         super(helper.createDrawable(guiTexture, 0, 0, width, height), uid, String.format("inv.%s.name", uid.substring(4)));
@@ -43,10 +41,10 @@ public class KilnRecipeCategory extends BWMRecipeCategory<KilnRecipeWrapper> {
         this.flame = helper.createAnimatedDrawable(flameDrawable, 200, IDrawableAnimated.StartDirection.BOTTOM, false);
 
         IGuiItemStackGroup stacks = layout.getItemStacks();
-        IGuiIngredientGroup<IOutput> outputs = layout.getIngredientsGroup(IngredientTypes.OUTPUT_GENERIC);
+        IGuiIngredientGroup<IOutput> outputs = layout.getIngredientsGroup(IOutput.class);
 
         stacks.init(0, true, 20, 31);
-        createSlotsHorizontal(outputs,false, 3, 1, 87,32);
+        createSlotsHorizontal(outputs, false, 3, 1, 87, 32);
         stacks.set(ingredients);
         outputs.set(ingredients);
 

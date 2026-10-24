@@ -12,14 +12,14 @@ public class BabyJumping extends Feature {
     @SubscribeEvent
     public void onJump(LivingEvent.LivingJumpEvent event) {
         EntityLivingBase entity = event.getEntityLiving();
-        if(entity instanceof EntityLiving) {
+        if (entity instanceof EntityLiving) {
             if (!entity.isChild())
                 return;
 
             double motionY = 0.42;
 
             if (entity.isPotionActive(MobEffects.JUMP_BOOST)) {
-                motionY += (double) ((float) (entity.getActivePotionEffect(MobEffects.JUMP_BOOST).getAmplifier() + 1) * 0.1F);
+                motionY += (float) (entity.getActivePotionEffect(MobEffects.JUMP_BOOST).getAmplifier() + 1) * 0.1F;
             }
             entity.motionY -= motionY;
         }

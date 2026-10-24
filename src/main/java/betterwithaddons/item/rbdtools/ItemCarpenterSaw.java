@@ -1,5 +1,7 @@
 package betterwithaddons.item.rbdtools;
 
+import betterwithmods.module.gameplay.miniblocks.MiniBlocks;
+import betterwithmods.module.gameplay.miniblocks.blocks.BlockMini;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -44,7 +46,7 @@ public class ItemCarpenterSaw extends ItemAxeConvenient {
 
     @SuppressWarnings("deprecation")
     public static boolean isCarpentry(ItemStack tool, IBlockState state) {
-        return (state.getMaterial() == Material.WOOD || state.getMaterial() == betterwithmods.common.blocks.mini.BlockMini.MINI) && !ItemKukri.isTree(tool, state);
+        return (state.getMaterial() == Material.WOOD || MiniBlocks.isValidMini(state)) && !ItemKukri.isTree(tool, state);
     }
 
 }

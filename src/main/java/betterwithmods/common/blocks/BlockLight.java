@@ -34,11 +34,13 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
         return new String[]{"active=true"};
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -60,6 +62,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
         onChanged(world, pos, state);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         onChanged(world, pos, state);
@@ -68,7 +71,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
         if (!world.isRemote) {
-            world.setBlockState(pos, state.withProperty(ACTIVE, isPowered(world,pos)));
+            world.setBlockState(pos, state.withProperty(ACTIVE, isPowered(world, pos)));
         }
     }
 
@@ -77,6 +80,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
         return state.getValue(ACTIVE) ? 1 : 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(ACTIVE, meta == 1);
@@ -87,6 +91,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
         return new BlockStateContainer(this, ACTIVE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     @SideOnly(Side.CLIENT)
     public boolean shouldSideBeRendered(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
@@ -97,7 +102,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
     private boolean isPowered(World world, BlockPos pos) {
         return world.isBlockPowered(pos);
     }
-    
+
     @Override
     public boolean shouldCheckWeakPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return true;
@@ -106,7 +111,7 @@ public class BlockLight extends BWMBlock implements IMultiVariants {
     private void onChanged(World world, BlockPos pos, IBlockState state) {
         if (!world.isRemote) {
             boolean active = state.getValue(ACTIVE);
-            boolean powered = isPowered(world,pos);
+            boolean powered = isPowered(world, pos);
             if (active != powered) {
                 world.scheduleUpdate(pos, this, 4);
             }

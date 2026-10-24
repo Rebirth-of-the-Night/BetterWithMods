@@ -36,6 +36,7 @@ import static net.minecraft.world.WorldType.FLAT;
 /**
  * Created by primetoxinz on 4/20/17.
  */
+@SuppressWarnings("unused")
 public class HCSpawn extends Feature {
 
     public static final Random RANDOM = new Random();
@@ -44,8 +45,8 @@ public class HCSpawn extends Feature {
     public static int HARDCORE_SPAWN_RADIUS;
     public static int HARDCORE_SPAWN_COOLDOWN_RADIUS;
     public static int HARDCORE_SPAWN_COOLDOWN; //20 min
-    public static int HARDCORE_SPAWN_MAX_ATTEMPTS = 20;
-    public static ResourceLocation PLAYER_SPAWN_POSITION = new ResourceLocation(BWMod.MODID, "spawn_position");
+    public static final int HARDCORE_SPAWN_MAX_ATTEMPTS = 20;
+    public static final ResourceLocation PLAYER_SPAWN_POSITION = new ResourceLocation(BWMod.MODID, "spawn_position");
 
     public static void setSpawn(EntityPlayer player, BlockPos pos) {
         SpawnSaving.getCapability(player).ifPresent(cap -> cap.setPos(pos));

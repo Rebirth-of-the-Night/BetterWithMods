@@ -22,7 +22,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public class GuiStatus {
 
     @SideOnly(Side.CLIENT)
-    public static GuiStatus INSTANCE = new GuiStatus();
+    public static final GuiStatus INSTANCE = new GuiStatus();
     public static boolean isGloomLoaded, isHungerLoaded, isInjuryLoaded;
     public static int offsetX, offsetY;
     private final Minecraft mc = Minecraft.getMinecraft();
@@ -40,18 +40,16 @@ public class GuiStatus {
 
     @SideOnly(Side.CLIENT)
     private boolean drawPenaltyText(int left, int top) {
-        if (this.mc.player.isDead) {
-            return false;
-        } else {
+        if (!this.mc.player.isDead) {
             int y = top;
             FontRenderer fontRenderer = this.mc.fontRenderer;
-            for (PenaltyHandler<?,?> handler : BWRegistry.PENALTY_HANDLERS) {
-                if(!handler.isDisplayed())
+            for (PenaltyHandler handler : BWRegistry.PENALTY_HANDLERS) {
+                if (!handler.isDisplayed())
                     continue;
-                Penalty<?> p = handler.getPenalty(mc.player);
+                Penalty p = handler.getPenalty(mc.player);
                 if (p != null) {
                     String status = I18n.format(p.getName());
-                    if(status.isEmpty())
+                    if (status.isEmpty())
                         continue;
                     int width = fontRenderer.getStringWidth(status);
                     fontRenderer.drawStringWithShadow(status, left - width, y,
@@ -60,8 +58,8 @@ public class GuiStatus {
                 }
             }
             GuiIngameForge.right_height += y;
-            return false;
         }
+        return false;
     }
 
 }

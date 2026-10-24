@@ -27,7 +27,6 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -36,7 +35,7 @@ import java.util.List;
 public class MobSpawning extends Feature {
     public static final SpawnWhitelist NETHER = new SpawnWhitelist();
     public static final SpawnWhitelist SLIME = new SpawnWhitelist();
-    
+
     private boolean slime;
     private boolean nether;
     private boolean witches;
@@ -56,9 +55,7 @@ public class MobSpawning extends Feature {
             SLIME.addIngredient(new BlockMaterialIngredient(Material.GRASS, Material.ROCK, Material.GROUND));
         }
 
-        Iterator<Biome> iterator = Biome.REGISTRY.iterator();
-        while (iterator.hasNext()) {
-            Biome biome = iterator.next();
+        for (Biome biome : Biome.REGISTRY) {
             if (jungleSpiders && BiomeDictionary.hasType(biome, BiomeDictionary.Type.JUNGLE))
                 EntityRegistry.addSpawn(EntityJungleSpider.class, 100, 1, 3, EnumCreatureType.MONSTER, biome);
             if (witches && !BiomeDictionary.hasType(biome, BiomeDictionary.Type.SWAMP))

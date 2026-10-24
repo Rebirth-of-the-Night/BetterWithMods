@@ -37,7 +37,7 @@ public class ConfigHelper {
     public static boolean allNeedRestart = false;
 
 
-    public static HashMap<String, Boolean> CONDITIONS = Maps.newHashMap();
+    public static final HashMap<String, Boolean> CONDITIONS = Maps.newHashMap();
 
     public static void setDescription(String category, String comment) {
         ModuleLoader.config.setCategoryComment(category, comment);
@@ -128,7 +128,6 @@ public class ConfigHelper {
         return null;
     }
 
-    @SuppressWarnings("deprecation")
     public static Collection<IBlockState> statesFromString(String name) {
         String[] split = name.split(":");
 
@@ -142,14 +141,16 @@ public class ConfigHelper {
             }
             Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(split[0], split[1]));
             if (block != null) {
-                if(meta == OreDictionary.WILDCARD_VALUE) {
+                if (meta == OreDictionary.WILDCARD_VALUE) {
                     return block.getBlockState().getValidStates();
                 } else {
+                    //noinspection deprecation
                     return Collections.singleton(block.getStateFromMeta(meta));
                 }
             }
         }
         return Collections.emptySet();
+
     }
 
     public static ItemStack stackFromString(String name) {

@@ -8,6 +8,7 @@ import betterwithmods.module.ConfigHelper;
 import betterwithmods.module.Feature;
 import betterwithmods.module.GlobalConfig;
 import betterwithmods.util.FluidUtils;
+import betterwithmods.util.ReflectionLib;
 import betterwithmods.util.player.PlayerHelper;
 import com.google.common.collect.Lists;
 import com.google.common.primitives.Ints;
@@ -15,7 +16,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBucket;
@@ -50,7 +50,7 @@ public class HCBuckets extends Feature {
     private static List<ResourceLocation> fluidcontainerBacklist;
     private static List<Integer> dimensionBlacklist;
     private static boolean fixIce;
-    private static Block ICE = new BlockIce().setRegistryName("minecraft:ice");
+    private static final Block ICE = new BlockIce().setRegistryName("minecraft:ice");
     public static boolean modifyDispenserBehavior, stopDispenserFillBehavior;
 
     @Override
@@ -99,7 +99,7 @@ public class HCBuckets extends Feature {
     public void preInit(FMLPreInitializationEvent event) {
         if (fixIce) {
             BWMBlocks.registerBlock(ICE);
-            Blocks.ICE = ICE;
+            ReflectionLib.reflectSubalias(ICE, "field_150432_aD", "ICE");
         }
     }
 

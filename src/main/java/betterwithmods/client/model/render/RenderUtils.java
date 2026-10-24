@@ -38,7 +38,7 @@ public class RenderUtils {
     public static final Function<ResourceLocation, TextureAtlasSprite> textureGetter = ModelLoader.defaultTextureGetter();
     protected static final Minecraft minecraft = Minecraft.getMinecraft();
     public static float FLUID_OFFSET = 0.005f;
-    private static HashMap<String, ModelWithResource> filterLocations = new HashMap<>();
+    private static final HashMap<String, ModelWithResource> filterLocations = new HashMap<>();
     private static RenderItem renderItem;
 
     @SideOnly(Side.CLIENT)
@@ -237,7 +237,7 @@ public class RenderUtils {
         if (sprite == null)
             return null;
         String iconLoc = sprite.getIconName();
-        String split[] = ResourceLocation.splitObjectName(iconLoc);
+        String[] split = ResourceLocation.splitObjectName(iconLoc);
         return new ResourceLocation(split[0], "textures/" + split[1] + ".png");
     }
 
@@ -265,7 +265,7 @@ public class RenderUtils {
             IResource resource = Minecraft.getMinecraft().getResourceManager().getResource(pngLocation);
             return TextureUtil.readBufferedImage(resource.getInputStream());
         } catch (IOException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Failed to load texture image {}", location);
             return null;
         }
     }

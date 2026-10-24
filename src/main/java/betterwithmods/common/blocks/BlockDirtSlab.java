@@ -48,6 +48,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         this.setHarvestLevel("shovel", 0);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean getUseNeighborBrightness(IBlockState state) {
         return true;
@@ -94,6 +95,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
                 || state.isFullBlock();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos other) {
         if (!isOverSupport(worldIn, pos)) {
@@ -102,6 +104,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
         List<ItemStack> drops = new ArrayList<>();
@@ -109,11 +112,13 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         return drops;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public MapColor getMapColor(IBlockState state, IBlockAccess world, BlockPos pos) {
         return (state.getValue(VARIANT)).getColor();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         if (state.getValue(VARIANT) == DirtSlabType.PATH)
@@ -140,11 +145,13 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         list.add(new ItemStack(this, 1, DirtSlabType.MYCELIUM.getMetadata()));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public ItemStack getItem(World worldIn, BlockPos pos, IBlockState state) {
         return new ItemStack(this, 1, state.getValue(VARIANT).getMetadata());
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(VARIANT, DirtSlabType.byMetadata(meta));
@@ -160,6 +167,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         return new BlockStateContainer(this, VARIANT, SNOWY);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         return state.getValue(VARIANT).getMaterial();
@@ -194,6 +202,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
 
     }
 
+    @SuppressWarnings("deprecation")
     public float getBlockHardness(IBlockState blockState, World worldIn, BlockPos pos) {
         switch (blockState.getValue(VARIANT)) {
             case DIRT:
@@ -241,7 +250,7 @@ public class BlockDirtSlab extends BlockSimpleSlab implements IMultiVariants {
         }
 
         if (rand.nextInt(10) == 0) {
-            worldIn.spawnParticle(EnumParticleTypes.TOWN_AURA, (double) ((float) pos.getX() + rand.nextFloat()), (double) ((float) pos.getY() + 1.1F), (double) ((float) pos.getZ() + rand.nextFloat()), 0.0D, 0.0D, 0.0D);
+            worldIn.spawnParticle(EnumParticleTypes.TOWN_AURA, (float) pos.getX() + rand.nextFloat(), (float) pos.getY() + 1.1F, (float) pos.getZ() + rand.nextFloat(), 0.0D, 0.0D, 0.0D);
         }
     }
 

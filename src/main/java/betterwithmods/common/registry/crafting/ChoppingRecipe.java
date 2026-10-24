@@ -23,7 +23,7 @@ import java.util.Set;
  * Created by blueyu2 on 12/12/16.
  */
 public class ChoppingRecipe extends ToolDamageRecipe {
-    private IWood wood;
+    private final IWood wood;
 
     public ChoppingRecipe(IWood wood) {
         super(new ResourceLocation(BWMod.MODID, "chopping"), wood.getPlank(HCLumber.axePlankAmount), StackIngredient.fromStacks(wood.getLog(1)), ChoppingRecipe::isAxe);

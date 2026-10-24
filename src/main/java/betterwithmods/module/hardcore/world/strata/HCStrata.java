@@ -30,9 +30,9 @@ public class HCStrata extends Feature {
     public static boolean CTM;
     public static float[] STRATA_SPEEDS;
     public static float INCORRECT_STRATA_SCALE;
-    public static HashMap<IBlockState, BlockType> STATES = Maps.newHashMap();
-    public static HashMap<Integer, StrataConfig> STRATA_CONFIGS = Maps.newHashMap();
-    public static StrataConfig DEFAULT = new StrataConfig(-1, -1);
+    public static final HashMap<IBlockState, BlockType> STATES = Maps.newHashMap();
+    public static final HashMap<Integer, StrataConfig> STRATA_CONFIGS = Maps.newHashMap();
+    public static final StrataConfig DEFAULT = new StrataConfig(-1, -1);
     public static NoiseGeneratorPerlin STRATA_NOISE1, STRATA_NOISE2;
     private static Random random;
     private boolean debugging;
@@ -149,7 +149,7 @@ public class HCStrata extends Feature {
                     event.getDrops().clear();
                 }
             }
-            if(debugging)
+            if (debugging)
                 BWMod.logger.info("HarvestDropsEvent pos: {}, state: {}, held: {}, strata: {}", event.getPos(), event.getState(), stack, strata);
         }
 
@@ -177,8 +177,17 @@ public class HCStrata extends Feature {
     }
 
     private enum BlockType {
-        STONE,
-        ORE;
+        STONE(0),
+        ORE(1);
+        private final int level;
+
+        BlockType(int level) {
+            this.level = level;
+        }
+
+        public int getLevel() {
+            return level;
+        }
     }
 
     public enum Stratification {
@@ -188,8 +197,8 @@ public class HCStrata extends Feature {
     }
 
     private static class StrataConfig {
-        private int medium;
-        private int hard;
+        private final int medium;
+        private final int hard;
 
 
         public StrataConfig(int medium, int hard) {

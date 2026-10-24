@@ -73,6 +73,7 @@ public class BlockPump extends BlockRotate implements IBlockActive, IMultiVarian
         return state.withProperty(DirUtils.HORIZONTAL, facing);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean isActive = false;
@@ -101,6 +102,7 @@ public class BlockPump extends BlockRotate implements IBlockActive, IMultiVarian
         world.scheduleBlockUpdate(pos, this, tickRate(world), 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
         withTile(worldIn, pos).ifPresent(TilePump::onChanged);

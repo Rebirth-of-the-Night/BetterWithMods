@@ -35,17 +35,16 @@ public class EquipmentDrop extends Feature {
         if (e.getEntity() instanceof EntityLiving) {
             EntityLiving entity = (EntityLiving) e.getEntity();
             if (entity instanceof EntityZombie) {
-                for (EntityEquipmentSlot entityequipmentslot : EntityEquipmentSlot.values())
-                {
+                for (EntityEquipmentSlot entityequipmentslot : EntityEquipmentSlot.values()) {
                     boolean alreadyAdded = false;
 
                     ItemStack itemstack = entity.getItemStackFromSlot(entityequipmentslot);
                     for (EntityItem item : e.getDrops()) {
-                        if(item.getItem() == itemstack)
+                        if (item.getItem() == itemstack)
                             alreadyAdded = true;
                     }
 
-                    if(!alreadyAdded) {
+                    if (!alreadyAdded) {
                         Random rand = entity.getRNG();
                         if (!itemstack.isEmpty() && !EnchantmentHelper.hasVanishingCurse(itemstack)) {
                             if (itemstack.isItemStackDamageable()) {

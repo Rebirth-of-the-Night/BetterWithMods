@@ -195,23 +195,24 @@ public class BlockPlanter extends BWMBlock implements IMultiVariants, IGrowable 
                             }
                         }
                         break;
-                    default:
-                        break;
                 }
             }
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     @SideOnly(Side.CLIENT)
     public boolean shouldSideBeRendered(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
@@ -247,6 +248,7 @@ public class BlockPlanter extends BWMBlock implements IMultiVariants, IGrowable 
         return new BlockStateContainer(this, TYPE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(TYPE, EnumType.byMeta(meta));
@@ -257,6 +259,7 @@ public class BlockPlanter extends BWMBlock implements IMultiVariants, IGrowable 
         return state.getValue(TYPE).getMeta();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         if (face != EnumFacing.UP)
@@ -331,11 +334,11 @@ public class BlockPlanter extends BWMBlock implements IMultiVariants, IGrowable 
 
         private static final EnumType[] VALUES = values();
 
-        private String name;
-        private IBlockState state;
-        private int meta;
-        private EnumPlantType[] type;
-        private Ingredient ingredient;
+        private final String name;
+        private final IBlockState state;
+        private final int meta;
+        private final EnumPlantType[] type;
+        private final Ingredient ingredient;
 
         EnumType(String name, Ingredient ingredient, IBlockState state, int meta, EnumPlantType[] type) {
             this.name = name;

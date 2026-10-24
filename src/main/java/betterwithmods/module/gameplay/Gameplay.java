@@ -41,7 +41,7 @@ public class Gameplay extends Module {
     public static boolean kidFriendly, disableBlastingOilEvents;
     public static float cauldronNormalSpeedFactor, cauldronStokedSpeedFactor, cauldronMultipleFiresFactor;
 
-    public static String[] blockDispenserWhitelistConfig,blockDispenserBlacklistConfig;
+    public static String[] blockDispenserWhitelistConfig, blockDispenserBlacklistConfig;
 
     public static boolean dropHempSeeds;
     public static List<String> blacklistDamageSources;
@@ -85,7 +85,7 @@ public class Gameplay extends Module {
         waterwheelFluidConfig = ConfigHelper.loadPropStringList("Waterwheel fluids", name, "Additional Fluids which will allow the Waterwheel to turn and screw pump to pump, format fluid_name. (Vanilla water will always work)", new String[]{
                 "swamp_water"
         });
-        pumpFillsContainers = loadPropBool("Pump Fills Tanks","Whether pumps can fill tanks above the output with water.", true);
+        pumpFillsContainers = loadPropBool("Pump Fills Tanks", "Whether pumps can fill tanks above the output with water.", true);
 
         blacklistDamageSources = Lists.newArrayList(ConfigHelper.loadPropStringList("Blasting oil damage source blacklist", name, "Disallow these damage sources from disturbing blasting oil", new String[]{
                 "drown",
@@ -96,8 +96,8 @@ public class Gameplay extends Module {
                 "outOfWorld"
         }));
 
-        blockDispenserWhitelistConfig =  ConfigHelper.loadPropStringList("Block Dispenser Whitelist", name, "Whitelist for Block Dispenser actions. Empty is ignored", new String[0]);
-        blockDispenserBlacklistConfig =  ConfigHelper.loadPropStringList("Block Dispenser Blacklist", name, "Blacklist for Block Dispenser actions. Empty is ignored", new String[0]);
+        blockDispenserWhitelistConfig = ConfigHelper.loadPropStringList("Block Dispenser Whitelist", name, "Whitelist for Block Dispenser actions. Empty is ignored", new String[0]);
+        blockDispenserBlacklistConfig = ConfigHelper.loadPropStringList("Block Dispenser Blacklist", name, "Blacklist for Block Dispenser actions. Empty is ignored", new String[0]);
         super.setupConfig();
     }
 
@@ -110,7 +110,6 @@ public class Gameplay extends Module {
             MinecraftForge.addGrassSeed(new ItemStack(BWMBlocks.HEMP, 1), 5);
         }
     }
-
 
 
     @Override

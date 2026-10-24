@@ -12,7 +12,7 @@ import java.util.List;
 
 public class AnvilCraftingManager {
 
-    public static List<IRecipe> ANVIL_CRAFTING = new ArrayList<>();
+    public static final List<IRecipe> ANVIL_CRAFTING = new ArrayList<>();
 
     private static IRecipe recipe;
 
@@ -48,7 +48,7 @@ public class AnvilCraftingManager {
         if (recipe != null && recipe.matches(inventory, craftMatrix)) {
             return recipe.getRemainingItems(inventory);
         }
-        
+
         for (IRecipe irecipe : ANVIL_CRAFTING) {
             if (irecipe.matches(inventory, craftMatrix)) {
                 recipe = irecipe;
@@ -63,7 +63,7 @@ public class AnvilCraftingManager {
             }
         }
 
-        NonNullList<ItemStack> nonnulllist = NonNullList.<ItemStack>withSize(inventory.getSizeInventory(), ItemStack.EMPTY);
+        NonNullList<ItemStack> nonnulllist = NonNullList.withSize(inventory.getSizeInventory(), ItemStack.EMPTY);
 
         for (int i = 0; i < nonnulllist.size(); ++i) {
             nonnulllist.set(i, inventory.getStackInSlot(i));

@@ -192,7 +192,7 @@ public class BWComponentScatteredFeaturePieces {
 
                         if (structureBoundingBoxIn.isVecInside(new BlockPos(x, y, z))) {
                             EntityWitch entitywitch = new EntityWitch(worldIn);
-                            entitywitch.setLocationAndAngles((double) x + 0.5D, (double) y, (double) z + 0.5D, 0.0F, 0.0F);
+                            entitywitch.setLocationAndAngles((double) x + 0.5D, y, (double) z + 0.5D, 0.0F, 0.0F);
                             entitywitch.onInitialSpawn(worldIn.getDifficultyForLocation(new BlockPos(x, y, z)), null);
                             entitywitch.enablePersistence();
                             worldIn.spawnEntity(entitywitch);
@@ -261,7 +261,7 @@ public class BWComponentScatteredFeaturePieces {
                 removeChest(worldIn, 9, -3, 10, randomIn);
             } else {
                 this.setBlockState(worldIn, BWMBlocks.HAND_CRANK.getDefaultState(), 5, 3, 10, structureBoundingBoxIn);
-                this.setBlockState(worldIn, BWMBlocks.COOKING_POTS.getDefaultState().withProperty(BlockCookingPot.TYPE,BlockCookingPot.EnumType.DRAGONVESSEL), 6, 3, 10, structureBoundingBoxIn);
+                this.setBlockState(worldIn, BWMBlocks.COOKING_POTS.getDefaultState().withProperty(BlockCookingPot.TYPE, BlockCookingPot.EnumType.DRAGONVESSEL), 6, 3, 10, structureBoundingBoxIn);
             }
 
             return result;

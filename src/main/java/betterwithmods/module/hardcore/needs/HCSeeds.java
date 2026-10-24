@@ -34,10 +34,10 @@ public class HCSeeds extends Feature {
     private static final Random RANDOM = new Random();
     public static Set<ItemStack> SEED_BLACKLIST;
     public static Set<ItemStack> EXCEPTIONS;
-    public static Set<IBlockState> BLOCKS_TO_STOP = Sets.newHashSet();
+    public static final Set<IBlockState> BLOCKS_TO_STOP = Sets.newHashSet();
     private static boolean stopZombieCropLoot;
 
-    private static Predicate<IBlockState> STOP_SEEDS = state -> {
+    private static final Predicate<IBlockState> STOP_SEEDS = state -> {
         Block block = state.getBlock();
         return BLOCKS_TO_STOP.contains(state) || block instanceof BlockTallGrass || (block instanceof BlockDoublePlant && (state.getValue(BlockDoublePlant.VARIANT) == BlockDoublePlant.EnumPlantType.GRASS || state.getValue(BlockDoublePlant.VARIANT) == BlockDoublePlant.EnumPlantType.FERN));
     };

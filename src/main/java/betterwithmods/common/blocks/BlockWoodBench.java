@@ -28,9 +28,10 @@ public class BlockWoodBench extends BlockFurniture implements IMultiVariants {
         for (BlockPlanks.EnumType blockplanks$enumtype : BlockPlanks.EnumType.values()) {
             variants.add("supported=false,variant=" + blockplanks$enumtype.getName());
         }
-        return variants.toArray(new String[variants.size()]);
+        return variants.toArray(new String[0]);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         if (state.getBlock() instanceof BlockWoodBench) {
@@ -42,6 +43,7 @@ public class BlockWoodBench extends BlockFurniture implements IMultiVariants {
         return HALF_BLOCK_AABB;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void addCollisionBoxToList(IBlockState state, World world, BlockPos pos, AxisAlignedBB entityBox, List<AxisAlignedBB> collidingBoxes, @Nullable Entity entity, boolean pass) {
         addCollisionBoxToList(pos, entityBox, collidingBoxes, BENCH_AABB);
@@ -63,6 +65,7 @@ public class BlockWoodBench extends BlockFurniture implements IMultiVariants {
         return state.getValue(BlockPlanks.VARIANT).getMetadata();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(BlockPlanks.VARIANT, BlockPlanks.EnumType.byMetadata(meta));
@@ -73,6 +76,7 @@ public class BlockWoodBench extends BlockFurniture implements IMultiVariants {
         return new BlockStateContainer(this, SUPPORTED, BlockPlanks.VARIANT);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face == EnumFacing.DOWN ? BlockFaceShape.CENTER : BlockFaceShape.UNDEFINED;

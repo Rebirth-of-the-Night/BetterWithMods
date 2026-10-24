@@ -187,10 +187,7 @@ public class InvUtils {
             copy.setCount(count);
         }
         ItemStack inserted = insert(inv, copy, true);
-        if (inserted.equals(copy)) {
-            return false;
-        }
-        return true;
+        return !inserted.equals(copy);
     }
 
 
@@ -435,7 +432,7 @@ public class InvUtils {
     }
 
     public static boolean consumeOresInInventory(IItemHandlerModifiable inv, List<?> list, int stackSize) {
-        if (list.size() > 0) {
+        if (!list.isEmpty()) {
             for (Object aList : list) {
                 ItemStack tempStack = (ItemStack) aList;
                 Item item = tempStack.getItem();
@@ -553,8 +550,8 @@ public class InvUtils {
     }
 
 
-    public static StackEjector EJECT_OFFSET = new StackEjector(new VectorBuilder().rand(0.5f).offset(0.25f), new VectorBuilder().setGaussian(0.05f)),
-            EJECT_EXACT = new StackEjector(new VectorBuilder(), new VectorBuilder());
+    public static final StackEjector EJECT_OFFSET = new StackEjector(new VectorBuilder().rand(0.5f).offset(0.25f), new VectorBuilder().setGaussian(0.05f));
+    public static final StackEjector EJECT_EXACT = new StackEjector(new VectorBuilder(), new VectorBuilder());
 
     public static void ejectStackWithOffset(World world, BlockPos pos, ItemStack stack) {
         if (stack.isEmpty())
@@ -636,9 +633,7 @@ public class InvUtils {
     public static boolean matches(ItemStack one, ItemStack two) {
         if (one.isItemEqual(two))
             return true;
-        if (one.getItem() == two.getItem() && (one.getMetadata() == OreDictionary.WILDCARD_VALUE || two.getMetadata() == OreDictionary.WILDCARD_VALUE))
-            return true;
-        return false;
+        return one.getItem() == two.getItem() && (one.getMetadata() == OreDictionary.WILDCARD_VALUE || two.getMetadata() == OreDictionary.WILDCARD_VALUE);
     }
 
     public static boolean matchesSize(ItemStack one, ItemStack two) {

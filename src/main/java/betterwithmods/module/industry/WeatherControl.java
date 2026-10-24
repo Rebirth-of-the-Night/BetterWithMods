@@ -11,13 +11,8 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 public class WeatherControl extends Feature {
 
     @Override
-    public String getFeatureDescription() {
-        return super.getFeatureDescription();
-    }
-
-    @Override
     public void preInit(FMLPreInitializationEvent event) {
-        if(ModuleLoader.isFeatureEnabled(HCBeacons.class)) {
+        if (ModuleLoader.isFeatureEnabled(HCBeacons.class)) {
             //HCBeacons.BEACON_EFFECTS.put(Blocks.SEA_LANTERN.getDefaultState(), new WeatherBeaconEffect());
         }
     }

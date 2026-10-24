@@ -12,7 +12,7 @@ buildscript {
 apply plugin: "maven"
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = "1.12-2.4.1"
+version = "${minecraft_version}-${version}"
 group = "betterwithmods"
 archivesBaseName = "BetterWithEverything"
 
@@ -46,22 +46,22 @@ repositories {
 
 dependencies {
     deobfProvided "mezz.jei:jei_1.12.2:4.16.1.302"
-    deobfCompile "applecore:AppleCore:1.12.2-3.4.0"
-    deobfCompile "team.chisel.ctm:CTM:MC1.12+"
-    deobfCompile "com.azanor.baubles:Baubles:1.12-1.5.2"
-    deobfCompile "CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.690"
-    deobfCompile ("CraftTweaker2:CraftTweaker2-MC1120-Mod-JEI:1.12-4.1.20.690") {
+    compileOnly "applecore:AppleCore:1.12.2-3.4.0"
+    implementation "team.chisel.ctm:CTM:MC1.12+"
+    implementation "com.azanor.baubles:Baubles:1.12-1.5.2"
+    implementation "CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.690"
+    implementation ("CraftTweaker2:CraftTweaker2-MC1120-Mod-JEI:1.12-4.1.20.690") {
         transitive = false
     }
 
     if (!project.hasProperty("singleproject")) {
-        deobfCompile "betterwithmods.core:BetterWithLib:1.12-1.5"
+        implementation "betterwithmods.core:BetterWithLib:1.12-1.5"
     } else {
         compile project(':BetterWithLib')
     }
 
-    compile "MCMultiPart2:MCMultiPart:2.5.3"
     runtime "MCMultiPart2:MCMultiPart:2.5.3"
+    compile "MCMultiPart2:MCMultiPart:2.5.3"
 
     compile 'org.easytesting:fest-assert:1.4'
     compile 'org.easytesting:fest-util:1.1.6'

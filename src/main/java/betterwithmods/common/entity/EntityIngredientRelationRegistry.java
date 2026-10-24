@@ -10,7 +10,7 @@ import java.util.function.Predicate;
 
 public class EntityIngredientRelationRegistry {
 
-    public static List<EntityIngredientRelation> REGISTRY = Lists.newArrayList();
+    public static final List<EntityIngredientRelation> REGISTRY = Lists.newArrayList();
 
     public EntityIngredientRelation addBreedingEntry(EntityIngredientRelation entry) {
         REGISTRY.add(entry);
@@ -28,9 +28,9 @@ public class EntityIngredientRelationRegistry {
     }
 
     public Ingredient findIngredient(Entity entity) {
-        for(EntityIngredientRelation e: REGISTRY) {
+        for (EntityIngredientRelation e : REGISTRY) {
             Ingredient i = e.getIngredient(entity);
-            if(i != null)
+            if (i != null)
                 return i;
         }
         return null;

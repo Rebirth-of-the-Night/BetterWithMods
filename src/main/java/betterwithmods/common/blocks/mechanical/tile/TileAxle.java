@@ -35,7 +35,7 @@ public class TileAxle extends TileBasic implements IAxle, ITickable {
 
     private boolean dirty;
 
-    public static List<IAxleTick> tickHandlers = Lists.newArrayList();
+    public static final List<IAxleTick> tickHandlers = Lists.newArrayList();
 
     public TileAxle() {
 
@@ -252,9 +252,9 @@ public class TileAxle extends TileBasic implements IAxle, ITickable {
 
     @Override
     public void update() {
-        if(!tickHandlers.isEmpty())
+        if (!tickHandlers.isEmpty())
             tickHandlers.forEach(t -> t.tick(world, pos, this));
-        if(dirty)
+        if (dirty)
             markDirty();
     }
 }

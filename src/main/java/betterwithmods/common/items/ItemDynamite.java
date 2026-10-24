@@ -38,7 +38,7 @@ public class ItemDynamite extends Item {
     public static boolean bloodThrow;
     public static boolean dispenseLit;
 
-    public static ThreadLocal<Float> fuseOverride = new ThreadLocal<>();
+    public static final ThreadLocal<Float> fuseOverride = new ThreadLocal<>();
 
     public ItemDynamite() {
         super();
@@ -60,7 +60,7 @@ public class ItemDynamite extends Item {
     }
 
     public static void resetFuseOverride() {
-        fuseOverride.set(null);
+        fuseOverride.remove();
     }
 
     public int getFuseTime() {
@@ -88,11 +88,11 @@ public class ItemDynamite extends Item {
             }
             boolean lit = !activator.isEmpty();
 
-            if(bloodThrow && lit) {
+            if (bloodThrow && lit) {
                 world.playSound(null, player.getPosition(), SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.AMBIENT, 1.0F, 1.0F);
                 player.setActiveHand(hand);
             } else {
-                if(lit)
+                if (lit)
                     world.playSound(null, player.getPosition(), SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.AMBIENT, 1.0F, 1.0F);
                 throwDynamite(world, player, held, lit ? getFuseTime() : 0);
                 held.shrink(1);
@@ -104,14 +104,14 @@ public class ItemDynamite extends Item {
 
     @Override
     public void onPlayerStoppedUsing(ItemStack held, World world, EntityLivingBase entity, int timeLeft) {
-        if(!world.isRemote)
-            throwDynamite(world, entity, held, Math.max(timeLeft,1));
+        if (!world.isRemote)
+            throwDynamite(world, entity, held, Math.max(timeLeft, 1));
         held.shrink(1);
     }
 
     @Override
     public ItemStack onItemUseFinish(ItemStack held, World world, EntityLivingBase entity) {
-        if(!world.isRemote)
+        if (!world.isRemote)
             throwDynamite(world, entity, held, 1);
         held.shrink(1);
         return held;
@@ -120,8 +120,8 @@ public class ItemDynamite extends Item {
     private void throwDynamite(World world, EntityLivingBase entity, ItemStack held, int fuse) {
         EntityDynamite dynamite = new EntityDynamite(world, entity, fuse);
         dynamite.setDynamiteStack(held);
-        if(newtonianThrow)
-            dynamite.addVelocity(entity.motionX,entity.motionY,entity.motionZ);
+        if (newtonianThrow)
+            dynamite.addVelocity(entity.motionX, entity.motionY, entity.motionZ);
         world.spawnEntity(dynamite);
         world.playSound(null, new BlockPos(dynamite.posX, dynamite.posY, dynamite.posZ), SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.AMBIENT, 0.5F, 0.4F / (Item.itemRand.nextFloat() * 0.4F + 0.8F));
     }
@@ -130,16 +130,16 @@ public class ItemDynamite extends Item {
         float intensity = 1.5f;
         Explosion explosion = new Explosion(entity.world, entity, entity.posX, entity.posY, entity.posZ, intensity, false, true);
         ExplosionHelper helper = new ExplosionHelper(explosion);
-        helper.calculateBlocks(3.0f,true);
+        helper.calculateBlocks(3.0f, true);
         helper.createExplosion();
         entity.redneckFishing(entity.getPosition(), helper.getAffectedBlocks(), 0.05f);
         BWNetwork.sendToAllAround(new MessageFXDynamite(explosion.getPosition(), explosion.size, helper.getAffectedBlocks(), explosion.getAffectedBlockPositions()), entity.world, entity.getPosition());
     }
 
     private ItemStack getActivator(EntityPlayer player, EnumHand hand) {
-        if(needsOffhand) {
+        if (needsOffhand) {
             ItemStack otherHand = player.getHeldItem(InvUtils.otherHand(hand));
-            if(FLINT_AND_STEEL.apply(otherHand))
+            if (FLINT_AND_STEEL.apply(otherHand))
                 return otherHand;
         } else {
             return InvUtils.findItemInInventory(FLINT_AND_STEEL, InvUtils.getPlayerInventory(player, null));
@@ -150,8 +150,8 @@ public class ItemDynamite extends Item {
     @SideOnly(Side.CLIENT)
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-        tooltip.add(I18n.format("lore.bwm:"+getRegistryName().getPath()));
-        if(bloodThrow)
+        tooltip.add(I18n.format("lore.bwm:" + getRegistryName().getPath()));
+        if (bloodThrow)
             tooltip.add(I18n.format("lore.bwm:dynamite_blood"));
     }
 

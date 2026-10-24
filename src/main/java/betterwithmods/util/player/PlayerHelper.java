@@ -106,7 +106,7 @@ public final class PlayerHelper {
      * @param entity           The entity whose speed will be changed.
      * @param name             Unique name for easier debugging
      * @param modifier         The speed will be multiplied by this number
-     * @param penaltySpeedUuid
+     * @param penaltySpeedUuid Unique identifier for the modifier
      */
     public static void changeSpeed(EntityLivingBase entity,
                                    String name, double modifier, UUID penaltySpeedUuid) {
@@ -137,10 +137,10 @@ public final class PlayerHelper {
     /**
      * This pos-sensitive version should be used when it's available, as it uses {@link IBlockState#getActualState(IBlockAccess, BlockPos)}.
      *
-     * @param player
-     * @param pos
-     * @param state
-     * @return
+     * @param player The player.
+     * @param pos    The position of the block.
+     * @param state  The state of the block.
+     * @return Whether the player can harvest the block.
      */
     public static boolean isCurrentToolEffectiveOnBlock(EntityPlayer player, BlockPos pos, IBlockState state) {
         ItemStack stack = BrokenToolRegistry.findItem(player, state);
@@ -154,7 +154,7 @@ public final class PlayerHelper {
      *
      * @param stack               The tool.
      * @param state               The block.
-     * @param effective_materials
+     * @param effective_materials The materials the tool is effective on.
      * @return Whether the tool can harvest well the block.
      */
     public static boolean isCurrentToolEffectiveOnBlock(ItemStack stack, IBlockState state, Set<Material> effective_materials) {

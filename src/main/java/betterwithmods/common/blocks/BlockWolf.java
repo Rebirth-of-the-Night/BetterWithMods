@@ -22,7 +22,7 @@ import java.util.Random;
 
 public class BlockWolf extends BWMBlock {
 
-    private ResourceLocation entityName;
+    private final ResourceLocation entityName;
 
     public BlockWolf(ResourceLocation entityName) {
         super(Material.CLOTH);
@@ -61,7 +61,7 @@ public class BlockWolf extends BWMBlock {
 
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
-        if (player.getHeldItemMainhand() .isEmpty()  && player.getHeldItemOffhand() .isEmpty() ) {
+        if (player.getHeldItemMainhand().isEmpty() && player.getHeldItemOffhand().isEmpty()) {
             if (world.isRemote)
                 world.spawnParticle(EnumParticleTypes.HEART, pos.getX() + world.rand.nextFloat(), pos.getY() + 1.0F, pos.getZ() + world.rand.nextFloat(), 0.0F, 0.1F, 0.0F);
             return true;
@@ -91,6 +91,7 @@ public class BlockWolf extends BWMBlock {
         return state.getValue(DirUtils.FACING).ordinal();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(DirUtils.FACING, EnumFacing.byIndex(meta));

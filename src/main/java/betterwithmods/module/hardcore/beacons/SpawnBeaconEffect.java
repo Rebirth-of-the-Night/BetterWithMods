@@ -132,8 +132,8 @@ public class SpawnBeaconEffect extends BeaconEffect {
         LEVEL3(-1),
         LEVEL4(-2);
 
-        public static SpawnType[] VALUES = values();
-        int range;
+        public static final SpawnType[] VALUES = values();
+        final int range;
 
         SpawnType(int range) {
             this.range = range;

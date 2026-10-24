@@ -25,29 +25,27 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class ModelKey<T extends IRenderComparable<T>> {
-    T object;
-    BlockRenderLayer layer;
-    Class<T> objectClass;
+    final T object;
+    final BlockRenderLayer layer;
+    final Class objectClass;
 
-    @SuppressWarnings("unchecked")
     public ModelKey(@Nonnull T object, @Nullable BlockRenderLayer layer) {
         this.object = object;
         this.layer = layer;
-        this.objectClass = (Class<T>) object.getClass();
+        this.objectClass = object.getClass();
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public boolean equals(Object other) {
-        if (other == null || !(other instanceof ModelKey) ){
+        if (other == null || !(other instanceof ModelKey)) {
             return false;
         }
 
-        if (layer != ((ModelKey<?>) other).layer) {
+        if (layer != ((ModelKey) other).layer) {
             return false;
         }
 
-        IRenderComparable<?> o = ((ModelKey<?>) other).object;
+        IRenderComparable o = ((ModelKey) other).object;
 
         if (!objectClass.isInstance(o)) {
             return false;

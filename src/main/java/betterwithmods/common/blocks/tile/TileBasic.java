@@ -18,7 +18,6 @@ import javax.annotation.Nullable;
 public class TileBasic extends TileEntity {
 
 
-
     @Override
     public void handleUpdateTag(NBTTagCompound tag) {
         super.handleUpdateTag(tag);
@@ -36,7 +35,7 @@ public class TileBasic extends TileEntity {
     @SideOnly(Side.CLIENT)
     @Override
     public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity packet) {
-        super.onDataPacket(net,packet);
+        super.onDataPacket(net, packet);
         this.readFromNBT(packet.getNbtCompound());
     }
 

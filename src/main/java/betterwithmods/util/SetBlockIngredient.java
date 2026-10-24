@@ -82,7 +82,7 @@ public class SetBlockIngredient extends BlockIngredient implements Set<BlockIngr
 
     @Override
     public boolean containsAll(@Nonnull Collection<?> collection) {
-        return ingredients.containsAll(collection);
+        return ingredients.contains(collection);
     }
 
     @Override

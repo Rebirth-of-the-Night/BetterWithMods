@@ -95,7 +95,7 @@ public class Module {
                         }
 
                     if (!failiures.isEmpty())
-                        BWMod.logger.info("[BWM] '" + feature.configName + "' is forcefully disabled as it's incompatible with the following loaded mods: " + failiures);
+                        BWMod.logger.info("[BWM] '{}' is forcefully disabled as it's incompatible with the following loaded mods: {}", feature.configName, failiures);
                 }
             }
 
@@ -106,7 +106,7 @@ public class Module {
 
             if (feature.enabled && !enabledFeatures.contains(feature))
                 enabledFeatures.add(feature);
-            else if (!feature.enabled && enabledFeatures.contains(feature))
+            else if (!feature.enabled)
                 enabledFeatures.remove(feature);
 
             if (!feature.enabled)
@@ -139,7 +139,7 @@ public class Module {
 
     public void preInit(FMLPreInitializationEvent event) {
         forEachEnabled(feature -> {
-            BWMod.logger.info("[BWM] Feature PreInit : " + feature.configName);
+            BWMod.logger.info("[BWM] Feature PreInit : {}", feature.configName);
             feature.preInit(event);
         });
         forEachDisabled(feature -> feature.disabledPreInit(event));

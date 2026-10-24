@@ -18,13 +18,14 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
+import net.minecraftforge.common.IPlantable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 
-public class BlockHemp extends BlockCrops implements IMultiLocations {
+public class BlockHemp extends BlockCrops implements IPlantable, IMultiLocations {
     public static final PropertyBool TOP = PropertyBool.create("top");
     private static final AxisAlignedBB[] CROPS_AABB = new AxisAlignedBB[]{
             new AxisAlignedBB(3 / 16d, 0.0D, 3 / 16d, 13 / 16d, 0.125D, 13 / 16d),
@@ -44,6 +45,7 @@ public class BlockHemp extends BlockCrops implements IMultiLocations {
         this.setDefaultState(getDefaultState().withProperty(TOP, false));
     }
 
+    @SuppressWarnings("deprecation")
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return CROPS_AABB[state.getValue(this.getAgeProperty())];
     }
@@ -176,6 +178,7 @@ public class BlockHemp extends BlockCrops implements IMultiLocations {
         return super.getStateFromMeta(meta).withProperty(TOP, false);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
         List<ItemStack> ret = new ArrayList<>();

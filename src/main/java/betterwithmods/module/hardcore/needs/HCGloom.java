@@ -53,7 +53,7 @@ public class HCGloom extends Feature {
     public static GloomPenalties PENALTIES;
     private static Set<Integer> dimensionWhitelist;
     private static Ingredient gloomOverrideItems;
-    private static ResourceLocation PLAYER_GLOOM = new ResourceLocation(BWMod.MODID, "gloom");
+    private static final ResourceLocation PLAYER_GLOOM = new ResourceLocation(BWMod.MODID, "gloom");
 
     public static int getGloomTime(EntityPlayer player) {
         Gloom gloom = getGloom(player);
@@ -123,7 +123,7 @@ public class HCGloom extends Feature {
     }
 
     private BlockPos getHeadPosition(EntityPlayer player) {
-        Vec3d pos = new Vec3d(player.posX,player.posY + player.getEyeHeight(),player.posZ);
+        Vec3d pos = new Vec3d(player.posX, player.posY + player.getEyeHeight(), player.posZ);
         return new BlockPos(pos);
     }
 
@@ -176,13 +176,13 @@ public class HCGloom extends Feature {
 
             if (world.rand.nextDouble() <= spooked) {
                 SoundEvent sound = SoundEvent.REGISTRY.getObject(new ResourceLocation(penalty.getString(BWMAttributes.SOUND).getValue()));
-                if(sound != null)
+                if (sound != null)
                     player.playSound(sound, 0.7F, 0.8F + world.rand.nextFloat() * 0.2F);
 
                 if (most != null && (spooked >= (most.getFloat(BWMAttributes.SPOOKED).getValue()))) {
                     if (world.rand.nextInt(5) == 0) {
                         SoundEvent soundSpook = SoundEvent.REGISTRY.getObject(new ResourceLocation(penalty.getString(BWMAttributes.SOUND_SPOOKED).getValue()));
-                        if(soundSpook != null)
+                        if (soundSpook != null)
                             player.playSound(soundSpook, 0.7F, 0.8F + world.rand.nextFloat() * 0.2F);
                     }
                     player.addPotionEffect(new PotionEffect(MobEffects.BLINDNESS, 100, 1, false, false));

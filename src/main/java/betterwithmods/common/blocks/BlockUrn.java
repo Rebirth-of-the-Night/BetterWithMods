@@ -82,16 +82,19 @@ public class BlockUrn extends BWMBlock implements ISoulSensitive, IMultiVariants
                 "underhopper=false,urntype=full", "underhopper=false,urntype=void"};
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         state = state.getActualState(world, pos);
@@ -129,9 +132,7 @@ public class BlockUrn extends BWMBlock implements ISoulSensitive, IMultiVariants
                 return world.setBlockToAir(pos);
             } else
                 return world.setBlockState(pos, getDefaultState().withProperty(TYPE, EnumType.byMeta(meta)));
-        } else if (meta == 9)
-            return true;
-        return false;
+        } else return meta == 9;
     }
 
     @Override
@@ -156,6 +157,7 @@ public class BlockUrn extends BWMBlock implements ISoulSensitive, IMultiVariants
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
         BlockPos up = pos.up();
@@ -181,11 +183,13 @@ public class BlockUrn extends BWMBlock implements ISoulSensitive, IMultiVariants
         return new BlockStateContainer(this, TYPE, UNDERHOPPER);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(TYPE, EnumType.byMeta(meta));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face == EnumFacing.DOWN ? BlockFaceShape.CENTER : BlockFaceShape.UNDEFINED;
@@ -201,9 +205,9 @@ public class BlockUrn extends BWMBlock implements ISoulSensitive, IMultiVariants
                 6, false), SEVEN("87", 7, false), FULL("full", 8, true), VOID("void", 9, true);
 
         private static final EnumType[] VALUES = values();
-        private String name;
-        private int meta;
-        private boolean used;
+        private final String name;
+        private final int meta;
+        private final boolean used;
 
         EnumType(String name, int meta, boolean used) {
             this.name = name;

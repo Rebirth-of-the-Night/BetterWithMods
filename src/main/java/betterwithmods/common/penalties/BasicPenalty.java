@@ -4,7 +4,7 @@ import betterwithmods.common.penalties.attribute.BWMAttributes;
 import betterwithmods.module.ConfigHelper;
 import org.apache.commons.lang3.Range;
 
-public class BasicPenalty<T extends Number & Comparable<T>> extends Penalty<T> {
+public class BasicPenalty<T extends Number & Comparable> extends Penalty<T> {
 
 
     public BasicPenalty(boolean jump, boolean swim, boolean heal, boolean sprint, boolean attack, boolean pain, float speed, float severity, String name, String lang, String category, Range<T> range) {

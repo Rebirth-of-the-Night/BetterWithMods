@@ -11,6 +11,7 @@ import betterwithmods.common.registry.block.recipe.BlockDropIngredient;
 import betterwithmods.common.registry.block.recipe.BlockIngredient;
 import betterwithmods.common.registry.block.recipe.IngredientSpecial;
 import betterwithmods.module.Feature;
+import betterwithmods.util.ReflectionLib;
 import betterwithmods.util.player.PlayerHelper;
 import com.google.common.collect.Lists;
 import net.minecraft.block.Block;
@@ -18,7 +19,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemBlock;
@@ -47,9 +47,9 @@ public class HCBeacons extends Feature {
 
 
     public static final List<BeaconEffect> BEACON_EFFECTS = Lists.newArrayList();
-    public static ResourceLocation WORLD1 = new ResourceLocation(BWMod.MODID, "world_enderchest");
-    public static ResourceLocation WORLD2 = new ResourceLocation(BWMod.MODID, "world2_enderchest");
-    public static ResourceLocation GLOBAL = new ResourceLocation(BWMod.MODID, "global_enderchest");
+    public static final ResourceLocation WORLD1 = new ResourceLocation(BWMod.MODID, "world_enderchest");
+    public static final ResourceLocation WORLD2 = new ResourceLocation(BWMod.MODID, "world2_enderchest");
+    public static final ResourceLocation GLOBAL = new ResourceLocation(BWMod.MODID, "global_enderchest");
     private static boolean enderchestBeacon;
     private static boolean enableBeaconCustomization;
 
@@ -73,16 +73,16 @@ public class HCBeacons extends Feature {
         enderchestBeacon = loadPropBool("Enderchest Beacon", "Rework how Enderchests work. Enderchests on their own work like normal chests. When placed on a beacon made of Ender Block the chest functions depending on level, more info in the Book of Single.", true);
     }
 
-    private Block BEACON = new BlockBeacon().setRegistryName("minecraft:beacon");
-    private Block ENDER_CHEST = new BlockEnderchest().setRegistryName("minecraft:ender_chest");
+    private final Block BEACON = new BlockBeacon().setRegistryName("minecraft:beacon");
+    private final Block ENDER_CHEST = new BlockEnderchest().setRegistryName("minecraft:ender_chest");
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         BWMBlocks.registerBlock(BEACON);
-        Blocks.BEACON = (net.minecraft.block.BlockBeacon) BEACON;
+        ReflectionLib.reflectSubalias(BEACON, "BEACON", "field_150461_bJ");
         if (enderchestBeacon) {
             BWMBlocks.registerBlock(ENDER_CHEST);
-            Blocks.ENDER_CHEST = ENDER_CHEST;
+            ReflectionLib.reflectSubalias(ENDER_CHEST, "ENDER_CHEST", "field_150477_bB");
             CapabilityManager.INSTANCE.register(EnderchestCap.class, new EnderchestCap.Storage(), EnderchestCap::new);
         }
         CapabilityManager.INSTANCE.register(CapabilityBeacon.class, new CapabilityBeacon.Storage(), CapabilityBeacon::new);
@@ -114,7 +114,7 @@ public class HCBeacons extends Feature {
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("glowstone", new BlockIngredient("glowstone"), EntityPlayer.class)
                 .addPotionEffect(MobEffects.NIGHT_VISION, 400, PotionBeaconEffect.Amplification.LEVEL_REDUCED)
-                .setBaseBeamColor(Color.ORANGE));
+                .setBaseBeamColor(Color.YELLOW));
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("gold", new BlockIngredient("blockGold"), EntityPlayer.class)
                 .addPotionEffect(MobEffects.HASTE, 120, PotionBeaconEffect.Amplification.LEVEL_REDUCED)
@@ -122,13 +122,13 @@ public class HCBeacons extends Feature {
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("slime", new BlockIngredient("blockSlime"), EntityPlayer.class)
                 .addPotionEffect(MobEffects.JUMP_BOOST, 120, PotionBeaconEffect.Amplification.LEVEL)
-                .setBaseBeamColor(new Color(155, 255, 100))); // Light green
+                .setBaseBeamColor(Color.GREEN));
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("dung", new BlockIngredient("blockDung"), EntityPlayer.class)
                 .setCanApply((entityPlayer) -> !PlayerHelper.hasFullSet(((EntityPlayer) entityPlayer), ItemSoulforgeArmor.class))
                 .addPotionEffect(MobEffects.POISON, 120, PotionBeaconEffect.Amplification.LEVEL)
                 .addPotionEffect(MobEffects.NAUSEA, 120, PotionBeaconEffect.Amplification.LEVEL)
-                .setBaseBeamColor(new Color(150, 100, 25))); // Brown
+                .setBaseBeamColor(Color.BLACK)); //TODO - Color
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("coal", new BlockIngredient("blockCoal"), EntityPlayer.class)
                 .setCanApply((entityPlayer) -> !PlayerHelper.hasPart(entityPlayer, EntityEquipmentSlot.HEAD, ItemSoulforgeArmor.class))
@@ -139,7 +139,7 @@ public class HCBeacons extends Feature {
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("prismarine", new BlockIngredient("blockPrismarine"), EntityPlayer.class)
                 .addPotionEffect(MobEffects.WATER_BREATHING, 120, PotionBeaconEffect.Amplification.LEVEL)
-                .setBaseBeamColor(new Color(0, 255, 100))); // Teal
+                .setBaseBeamColor(Color.BLUE));
 
         BEACON_EFFECTS.add(new PotionBeaconEffect("padding", new BlockIngredient("blockPadding"), EntityPlayer.class)
                 .addPotionEffect(BWRegistry.POTION_SLOWFALL, 120, PotionBeaconEffect.Amplification.LEVEL)

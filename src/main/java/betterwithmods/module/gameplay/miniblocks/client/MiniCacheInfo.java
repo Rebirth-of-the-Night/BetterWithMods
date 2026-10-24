@@ -62,7 +62,7 @@ public class MiniCacheInfo implements IRenderComparable<MiniCacheInfo> {
     }
 
     public IBlockState getState() {
-        if(state == null)
+        if (state == null)
             return Blocks.AIR.getDefaultState();
         return state;
     }

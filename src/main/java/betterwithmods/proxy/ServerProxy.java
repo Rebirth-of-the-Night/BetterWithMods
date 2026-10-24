@@ -1,3 +1,5 @@
 package betterwithmods.proxy;
 
-public class ServerProxy implements IProxy { }
+@SuppressWarnings("unused")
+public class ServerProxy implements IProxy {
+}

@@ -17,6 +17,7 @@ public class BWAdvancements {
     public static final SimpleTrigger EXPLOSIVE_RECIPE = CriteriaTriggers.register(new SimpleTrigger(new ResourceLocation(BWMod.MODID, "explosive_recipe")));
 
 
+    @SuppressWarnings("EmptyMethod")
     public static void registerAdvancements() {
     }
 

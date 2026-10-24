@@ -4,8 +4,6 @@ import betterwithmods.common.items.ItemMaterial;
 import betterwithmods.module.Feature;
 import betterwithmods.util.EntityUtils;
 import com.google.common.collect.Lists;
-
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -18,7 +16,7 @@ import java.util.List;
  * Created by primetoxinz on 4/20/17.
  */
 public class HCGunpowder extends Feature {
-    public static List<Class<? extends Entity>> disableGunpowder = Lists.newArrayList();
+    public static List<Class> disableGunpowder = Lists.newArrayList();
 
     @Override
     public void setupConfig() {
@@ -40,7 +38,7 @@ public class HCGunpowder extends Feature {
     @SubscribeEvent
     public void mobDrops(LivingDropsEvent evt) {
         boolean contained = false;
-        for(Class<? extends Entity> clazz: disableGunpowder) {
+        for (Class clazz : disableGunpowder) {
             if (evt.getEntity().getClass().isAssignableFrom(clazz)) {
                 contained = true;
                 break;

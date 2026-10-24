@@ -10,11 +10,11 @@ import java.util.function.Function;
 
 public class VectorBuilder {
 
-    private Random random = new Random();
+    private final Random random = new Random();
 
     private Vec3d vec;
 
-    private List<Function<Vec3d, Vec3d>> operations = Lists.newArrayList();
+    private final List<Function<Vec3d, Vec3d>> operations = Lists.newArrayList();
 
     public VectorBuilder addOperation(Function<Vec3d, Vec3d> operation) {
         this.operations.add(operation);

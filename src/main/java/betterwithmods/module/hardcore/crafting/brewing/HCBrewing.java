@@ -3,6 +3,8 @@ package betterwithmods.module.hardcore.crafting.brewing;
 import betterwithmods.common.BWMItems;
 import betterwithmods.common.items.ItemMaterial;
 import betterwithmods.module.Feature;
+import betterwithmods.module.hardcore.crafting.brewing.MixPredicateHelper;
+import betterwithmods.util.ReflectionLib;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityWitch;
@@ -15,7 +17,6 @@ import net.minecraft.item.ItemFishFood;
 import net.minecraft.item.ItemSplashPotion;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
-import net.minecraft.potion.MixPredicateWrapper;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.PotionHelper;
 import net.minecraft.potion.PotionType;
@@ -23,10 +24,10 @@ import net.minecraft.potion.PotionUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.brewing.*;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.Iterator;
 import java.util.List;
@@ -39,6 +40,7 @@ public class HCBrewing extends Feature {
     private static boolean removeWitchPotionDrops;
     private static boolean modPotionCompat;
     private static int potionStackSize;
+    @SuppressWarnings("FieldCanBeLocal")
     private boolean tryChangePotions;
 
     @Override
@@ -88,9 +90,11 @@ public class HCBrewing extends Feature {
     public void postInit(FMLPostInitializationEvent event) {
 
         //Unfortunately still have to clear the vanilla registry or JEI will think they still exist.
-        List<MixPredicateWrapper<Item>> itemConversions = ((List<?>) PotionHelper.POTION_ITEM_CONVERSIONS).stream().map(o -> MixPredicateWrapper.from(o, Item.class)).collect(Collectors.toList());
-        List<MixPredicateWrapper<PotionType>> typeConversions = ((List<?>) PotionHelper.POTION_TYPE_CONVERSIONS).stream().map(o -> MixPredicateWrapper.from(o, PotionType.class)).collect(Collectors.toList());
-        List<MixPredicateWrapper<PotionType>> moddedPotions = typeConversions.stream().filter(this::isModdedPotion).collect(Collectors.toList());
+        //noinspection deprecation
+        List<Object> itemConversions = ReflectionHelper.getPrivateValue(PotionHelper.class, null, ReflectionLib.POTIONHELPER_ITEM_CONVERSIONS);
+        //noinspection deprecation
+        List<Object> typeConversions = ReflectionHelper.getPrivateValue(PotionHelper.class, null, ReflectionLib.POTIONHELPER_TYPE_CONVERSIONS);
+        List<Object> moddedPotions = typeConversions.stream().filter(this::isModdedPotion).collect(Collectors.toList());
 
         itemConversions.clear();
         typeConversions.clear();
@@ -201,29 +205,30 @@ public class HCBrewing extends Feature {
 
 
             //Technically still possible, but worth?
-            for (MixPredicateWrapper<PotionType> moddedPotion : moddedPotions) {
-                Ingredient reagent = moddedPotion.reagent;
+            for (Object moddedPotion : moddedPotions) {
+                Ingredient reagent = MixPredicateHelper.getReagent(moddedPotion);
 
-                PotionType input = moddedPotion.getInput().get();
-                PotionType output = moddedPotion.getOutput().get();
+                PotionType input = MixPredicateHelper.getInputPotionType(moddedPotion);
+                PotionType output = MixPredicateHelper.getOutputPotionType(moddedPotion);
 
                 if (reagent.apply(extenderToReplace) && isExtended(input.getEffects(), output.getEffects()))
-                    moddedPotion.reagent = extender;
+                    MixPredicateHelper.setReagent(moddedPotion, extender);
+
                 if (reagent.apply(strengthenerToReplace) && isStrong(input.getEffects(), output.getEffects()))
-                    moddedPotion.reagent = strengthener;
+                    MixPredicateHelper.setReagent(moddedPotion, strengthener);
                 if (reagent.apply(inverterToReplace) && isInverted(input.getEffects(), output.getEffects()))
-                    moddedPotion.reagent = inverter;
-                
+                    MixPredicateHelper.setReagent(moddedPotion, inverter);
                 typeConversions.add(moddedPotion);
             }
 
-            List<IBrewingRecipe> recipes = ObfuscationReflectionHelper.getPrivateValue(BrewingRecipeRegistry.class, null, "recipes");
+            //noinspection deprecation
+            List<IBrewingRecipe> recipes = ReflectionHelper.getPrivateValue(BrewingRecipeRegistry.class, null, "recipes");
             ListIterator<IBrewingRecipe> iterator = recipes.listIterator();
 
             while (iterator.hasNext()) {
                 IBrewingRecipe recipe = iterator.next();
                 if (recipe instanceof AbstractBrewingRecipe) {
-                    AbstractBrewingRecipe<?> abstractRecipe = (AbstractBrewingRecipe<?>) recipe;
+                    AbstractBrewingRecipe abstractRecipe = (AbstractBrewingRecipe) recipe;
                     if (abstractRecipe.isIngredient(extenderToReplace) && isExtended(abstractRecipe.getInput(), abstractRecipe.getOutput())) {
                         iterator.remove();
                         iterator.add(new BrewingRecipe(abstractRecipe.getInput(), ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.WITCH_WART), abstractRecipe.getOutput()));
@@ -245,10 +250,10 @@ public class HCBrewing extends Feature {
     }
 
 
-    private boolean isModdedPotion(MixPredicateWrapper<PotionType> predicate) {
-        ResourceLocation registryName = predicate.getOutput().get().getRegistryName();
+    private boolean isModdedPotion(Object predicate) {
+        ResourceLocation registryName = MixPredicateHelper.getOutputPotionType(predicate).getRegistryName();
         //If there's no registry name it's surely modded as only modders make dumb mistakes like that
-        return registryName == null || (!registryName.getNamespace().toLowerCase().equals("minecraft") && !registryName.getNamespace().toLowerCase().equals("betterwithmods"));
+        return registryName == null || (!registryName.getNamespace().equalsIgnoreCase("minecraft") && !registryName.getNamespace().equalsIgnoreCase("betterwithmods"));
     }
 
     public boolean isExtended(ItemStack potionA, ItemStack potionB) {

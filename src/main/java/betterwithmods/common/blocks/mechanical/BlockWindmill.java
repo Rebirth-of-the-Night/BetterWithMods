@@ -36,8 +36,8 @@ public class BlockWindmill extends BlockAxleGenerator {
         if (color != null) {
             if (world.isRemote)
                 return true;
-            if(tile instanceof IColor) {
-                if(((IColor) tile).dye(color)) {
+            if (tile instanceof IColor) {
+                if (((IColor) tile).dye(color)) {
                     if (!player.capabilities.isCreativeMode)
                         stack.shrink(1);
                     return true;

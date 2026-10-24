@@ -16,11 +16,11 @@ import java.util.List;
 
 public class RecipeArmorDye extends IForgeRegistryEntry.Impl<IRecipe> implements IRecipe {
 
-    private Ingredient validArmor;
+    private final Ingredient validArmor;
 
     public RecipeArmorDye(Ingredient validArmor) {
         this.validArmor = validArmor;
-        setRegistryName(new ResourceLocation(BWMod.MODID,"armor_dye"));
+        setRegistryName(new ResourceLocation(BWMod.MODID, "armor_dye"));
     }
 
     @Override

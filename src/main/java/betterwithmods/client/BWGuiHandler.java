@@ -45,7 +45,7 @@ public class BWGuiHandler implements IGuiHandler {
                     return new ContainerFilteredHopper(player, (TileEntityFilteredHopper) tile);
                 if (tile instanceof TileEntitySteelAnvil)
                     return new ContainerSteelAnvil(player.inventory, (TileEntitySteelAnvil) tile);
-                if(tile instanceof TileEntityInfernalEnchanter)
+                if (tile instanceof TileEntityInfernalEnchanter)
                     return new ContainerInfernalEnchanter(player, (TileEntityInfernalEnchanter) tile);
                 return null;
             default:
@@ -74,7 +74,7 @@ public class BWGuiHandler implements IGuiHandler {
                     return new GuiFilteredHopper(player, (TileEntityFilteredHopper) tile);
                 if (tile instanceof TileEntitySteelAnvil)
                     return new GuiSteelAnvil((TileEntitySteelAnvil) tile, new ContainerSteelAnvil(player.inventory, (TileEntitySteelAnvil) tile));
-                if(tile instanceof TileEntityInfernalEnchanter)
+                if (tile instanceof TileEntityInfernalEnchanter)
                     return new GuiInfernalEnchanter(player, (TileEntityInfernalEnchanter) tile);
                 return null;
             case MANUAL:
@@ -88,7 +88,7 @@ public class BWGuiHandler implements IGuiHandler {
         TILE,
         MANUAL;
 
-        public static Gui[] VALUES = values();
+        public static final Gui[] VALUES = values();
     }
 
 }

@@ -101,11 +101,11 @@ public class TilePump extends TileBasic implements IMechanicalPower, ITickable {
     @Override
     public void update() {
         if (ticks > 10 && Gameplay.pumpFillsContainers) {
-            if(this.power > 0 && hasWaterToPump(world, pos)) {
+            if (this.power > 0 && hasWaterToPump(world, pos)) {
                 TileEntity top = world.getTileEntity(pos.up());
-                if(top != null && top.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)){
+                if (top != null && top.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
                     IFluidHandler fluidHandler = top.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
-                    fluidHandler.fill(new FluidStack(FluidRegistry.WATER, 100),true);
+                    fluidHandler.fill(new FluidStack(FluidRegistry.WATER, 100), true);
                 }
             }
             ticks = 0;

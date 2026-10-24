@@ -1,5 +1,6 @@
 package betterwithmods.testing;
 
+import betterwithmods.BWMod;
 import betterwithmods.testing.base.BaseTest;
 import com.google.common.collect.Lists;
 
@@ -17,7 +18,7 @@ public class BWMTests {
         try {
             clazz.newInstance().run();
         } catch (InstantiationException | IllegalAccessException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Error running test {}", clazz.getSimpleName());
         }
     }
 

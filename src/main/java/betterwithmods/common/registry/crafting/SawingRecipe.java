@@ -22,7 +22,7 @@ public class SawingRecipe extends ToolDamageRecipe {
 
     @Override
     public Pair<Float, Float> getSoundValues() {
-        return Pair.of(1.0f,0.8f);
+        return Pair.of(1.0f, 0.8f);
     }
 
     @Override

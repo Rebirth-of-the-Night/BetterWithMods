@@ -68,7 +68,7 @@ public class TileFurnace extends TileEntityFurnace {
         ItemStack fuel = ItemStack.EMPTY;
         boolean canSmelt = canSmelt();
 
-        if ((HCFurnace.CONSUME_FUEL_WHEN_IDLE || canSmelt ) && !this.isBurning() && !(fuel = furnaceItemStacks.get(FUEL)).isEmpty()) {
+        if ((HCFurnace.CONSUME_FUEL_WHEN_IDLE || canSmelt) && !this.isBurning() && !(fuel = furnaceItemStacks.get(FUEL)).isEmpty()) {
             burnFuel(fuel, false);
         }
 
@@ -155,7 +155,6 @@ public class TileFurnace extends TileEntityFurnace {
     @Override
     public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
         if (oldState.getBlock() == Blocks.FURNACE && newState.getBlock() == Blocks.LIT_FURNACE) return false;
-        else if (oldState.getBlock() == Blocks.LIT_FURNACE && newState.getBlock() == Blocks.FURNACE) return false;
-        return true;
+        else return oldState.getBlock() != Blocks.LIT_FURNACE || newState.getBlock() != Blocks.FURNACE;
     }
 }

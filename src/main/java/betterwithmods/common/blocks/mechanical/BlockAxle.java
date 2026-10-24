@@ -44,7 +44,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
     private static final AxisAlignedBB X_AABB = new AxisAlignedBB(0.0F, 0.375F, 0.375F, 1.0F, 0.625F, 0.625F);
     private static final AxisAlignedBB Y_AABB = new AxisAlignedBB(0.375F, 0.0F, 0.375F, 0.625F, 1.0F, 0.625F);
     private static final AxisAlignedBB Z_AABB = new AxisAlignedBB(0.375F, 0.375F, 0.0F, 0.625F, 0.625F, 1.0F);
-    private EnumTier type;
+    private final EnumTier type;
     private final int minPower;
     private final int maxPower;
     private final int maxSignal;
@@ -74,6 +74,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
     }
 
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(AXIS, DirUtils.getAxis(meta >> 2)).withProperty(ACTIVE, (meta & 1) == 1);
@@ -92,6 +93,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         world.setBlockState(pos, state.withProperty(ACTIVE, false).cycleProperty(AXIS));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return false;
@@ -102,16 +104,19 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         return getAxis(state) == Y;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face.getAxis() == getAxis(state) ? BlockFaceShape.CENTER : BlockFaceShape.UNDEFINED;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -122,6 +127,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         switch (state.getValue(AXIS)) {
@@ -147,6 +153,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         world.scheduleBlockUpdate(pos, this, 1, 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         onChange(world, pos);
@@ -238,6 +245,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(IBlockState state, World worldIn, BlockPos pos) {
         if (type == EnumTier.STEEL)
@@ -252,6 +260,7 @@ public class BlockAxle extends BlockRotate implements IOverpower, IBlockActive {
         return SoundType.WOOD;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         if (type == EnumTier.STEEL)

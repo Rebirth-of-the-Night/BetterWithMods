@@ -10,10 +10,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public interface BaseOrientation extends IStringSerializable {
     BaseOrientation DEFAULT = new BaseOrientation() {
+        @SuppressWarnings("deprecation")
         @SideOnly(Side.CLIENT)
         @Override
         public TRSRTransformation toTransformation() {
-            return TRSRTransformation.from(EnumFacing.UP);
+            return new TRSRTransformation(EnumFacing.UP);
         }
 
         @Override

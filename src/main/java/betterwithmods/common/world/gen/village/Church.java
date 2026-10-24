@@ -27,10 +27,12 @@ public class Church extends AbandonedVillagePiece {
         this.setCoordBaseMode(facing);
         this.boundingBox = p_i45564_4_;
     }
+
     @Override
     public Class<?> getComponentClass() {
         return Church.class;
     }
+
     /**
      * second Part of Structure generating, this for example places Spiderwebs, Mob Spawners, it closes
      * Mineshafts at the end, it adds Fences...
@@ -95,7 +97,7 @@ public class Church extends AbandonedVillagePiece {
         IBlockState ladder = Blocks.LADDER.getDefaultState().withProperty(BlockLadder.FACING, EnumFacing.WEST);
 
         for (int i = 1; i <= 9; ++i) {
-            if(worldIn.rand.nextInt(2) == 0)
+            if (worldIn.rand.nextInt(2) == 0)
                 this.setBlockState(worldIn, ladder, 3, i, 3, structureBoundingBoxIn);
             else
                 this.setBlockState(worldIn, Blocks.AIR.getDefaultState(), 3, i, 3, structureBoundingBoxIn);
@@ -126,7 +128,7 @@ public class Church extends AbandonedVillagePiece {
 
     @Override
     public StructureVillagePieces.PieceWeight getVillagePieceWeight(Random random, int size) {
-        return new StructureVillagePieces.PieceWeight(Church.class, 20, MathHelper.getInt(random, 0 + size, 1 + size));
+        return new StructureVillagePieces.PieceWeight(Church.class, 20, MathHelper.getInt(random, size, 1 + size));
     }
 
     @Override

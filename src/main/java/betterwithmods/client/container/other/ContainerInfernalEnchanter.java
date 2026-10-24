@@ -32,13 +32,13 @@ import java.util.Set;
  */
 public class ContainerInfernalEnchanter extends Container {
     public static final int INV_LAST = 1;
-    public int[] enchantLevels;
+    public final int[] enchantLevels;
     public int xpSeed;
     public int bookcaseCount;
-    private TileEntityInfernalEnchanter tile;
-    private SimpleStackHandler handler;
+    private final TileEntityInfernalEnchanter tile;
+    private final SimpleStackHandler handler;
 
-    @SuppressWarnings("all")
+
     public ContainerInfernalEnchanter(EntityPlayer player, TileEntityInfernalEnchanter tile) {
         this.tile = tile;
         this.enchantLevels = new int[5];
@@ -119,9 +119,7 @@ public class ContainerInfernalEnchanter extends Container {
                     return false;
             }
             enchantment = new InfernalEnchantment(enchantment);
-            if (item.getItem().canApplyAtEnchantingTable(item, enchantment)) {
-                return true;
-            }
+            return item.getItem().canApplyAtEnchantingTable(item, enchantment);
         }
         return false;
     }

@@ -16,7 +16,7 @@ public class BlockWicker extends BlockPane implements IMultiVariants {
         this.setDefaultState(getDefaultState());
         this.setSoundType(SoundType.WOOD);
     }
-    
+
     @Override
     public String[] getVariants() {
         return new String[]{"east=false,north=true,south=true,west=false"};
@@ -27,6 +27,7 @@ public class BlockWicker extends BlockPane implements IMultiVariants {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState();

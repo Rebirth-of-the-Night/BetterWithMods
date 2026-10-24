@@ -1,6 +1,8 @@
 package betterwithmods.common.blocks.mechanical.tile;
 
-public abstract class TileAxleMachine extends TileAxle {
+import net.minecraft.util.ITickable;
+
+public abstract class TileAxleMachine extends TileAxle implements ITickable {
 
 
 }

@@ -4,15 +4,16 @@ import betterwithmods.common.BWMBlocks;
 import betterwithmods.common.BWMRecipes;
 import betterwithmods.common.blocks.BlockFurnace;
 import betterwithmods.module.Feature;
+import betterwithmods.util.ReflectionLib;
 import com.google.common.collect.Maps;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.translation.I18n;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
@@ -59,8 +60,8 @@ public class HCFurnace extends Feature {
         BWMBlocks.registerBlock(FURNACE);
         BWMBlocks.registerBlock(LIT_FURNACE, null);
 
-        Blocks.FURNACE = FURNACE;
-        Blocks.LIT_FURNACE = LIT_FURNACE;
+        ReflectionLib.reflectSubalias(FURNACE, "field_150460_al", "FURNACE");
+        ReflectionLib.reflectSubalias(LIT_FURNACE, "field_150470_am", "LIT_FURNACE");
     }
 
     @Override
@@ -155,7 +156,8 @@ public class HCFurnace extends Feature {
             double ticks = HCFurnace.getCookingTime(event.getItemStack()).orElse(HCFurnace.DEFAULT_FURNACE_TIMING);
             double seconds = ticks / 20.0;
             double items = ticks / 200;
-            event.getToolTip().add(I18n.format("bwm.hcfurnace.cook_time.tooltip", String.format("%.2f", seconds), String.format("%.2f", items)));
+            //noinspection deprecation
+            event.getToolTip().add(I18n.translateToLocalFormatted("bwm.hcfurnace.cook_time.tooltip", String.format("%.2f", seconds), String.format("%.2f", items)));
         }
     }
 

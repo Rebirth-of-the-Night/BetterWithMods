@@ -23,7 +23,7 @@ import java.util.Set;
  */
 public class KilnStructureManager {
 
-    public static Set<IBlockState> KILN_BLOCKS = new HashSet<>();
+    public static final Set<IBlockState> KILN_BLOCKS = new HashSet<>();
 
     public static void registerKilnBlock(IBlockState state) {
         KILN_BLOCKS.add(state);
@@ -55,7 +55,7 @@ public class KilnStructureManager {
 
     //@Param BlockPos pos - the position of the kiln block
     public static int getHeat(World world, BlockPos pos) {
-        return BWMHeatRegistry.getHeat(world,pos.down());
+        return BWMHeatRegistry.getHeat(world, pos.down());
     }
 
     public static IHeated getKiln() {
@@ -63,7 +63,7 @@ public class KilnStructureManager {
     }
 
     public static boolean isValidRecipe(World world, BlockPos pos, KilnRecipe recipe) {
-        return recipe.canCraft(getKiln(),world, pos);
+        return recipe.canCraft(getKiln(), world, pos);
     }
 
     public static boolean isValidKiln(IBlockAccess world, BlockPos pos) {

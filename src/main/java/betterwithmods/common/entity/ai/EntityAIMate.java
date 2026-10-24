@@ -22,7 +22,7 @@ public class EntityAIMate extends EntityAIBase {
     private final World world;
     private final double moveSpeed;
     private int spawnBabyDelay;
-    private double distance;
+    private final double distance;
 
     private EntityAnimal targetMate;
 
@@ -88,7 +88,7 @@ public class EntityAIMate extends EntityAIBase {
      * valid mate found.
      */
     private EntityAnimal getNearbyMate() {
-        List<EntityAnimal> list = this.world.<EntityAnimal>getEntitiesWithinAABB(this.mateClass, this.animal.getEntityBoundingBox().grow(8.0D));
+        List<EntityAnimal> list = this.world.getEntitiesWithinAABB(this.mateClass, this.animal.getEntityBoundingBox().grow(8.0D));
         double d0 = Double.MAX_VALUE;
         EntityAnimal entityanimal = null;
 

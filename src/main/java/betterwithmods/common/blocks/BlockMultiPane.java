@@ -51,6 +51,7 @@ public class BlockMultiPane extends BlockPane implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(TYPES, EnumPaneType.byMeta(meta));
@@ -77,8 +78,8 @@ public class BlockMultiPane extends BlockPane implements IMultiVariants {
             }
         }
 
-        private String name;
-        private int meta;
+        private final String name;
+        private final int meta;
 
         EnumPaneType(int meta, String name) {
             this.meta = meta;

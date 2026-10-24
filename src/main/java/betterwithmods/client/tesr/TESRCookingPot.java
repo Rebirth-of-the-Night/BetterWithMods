@@ -31,7 +31,7 @@ public class TESRCookingPot extends TileEntitySpecialRenderer<TileEntityCookingP
     }
 
     private ResourceLocation getResource(TileEntityCookingPot tile) {
-        boolean stoked = tile.getHeat(tile.getBlockWorld(),tile.getBlockPos()) >= BWMHeatRegistry.STOKED_HEAT;
+        boolean stoked = tile.getHeat(tile.getBlockWorld(), tile.getBlockPos()) >= BWMHeatRegistry.STOKED_HEAT;
 
         if (tile instanceof TileEntityCauldron) {
             return new ResourceLocation(BWMod.MODID, "blocks/cauldron_contents");

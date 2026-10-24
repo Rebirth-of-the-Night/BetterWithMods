@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 public class CombinedOutputs implements IRecipeOutputs {
 
-    private List<IRecipeOutputs> recipeOutputs;
+    private final List<IRecipeOutputs> recipeOutputs;
 
     public CombinedOutputs(IRecipeOutputs... recipeOutputs) {
         this(Lists.newArrayList(recipeOutputs));
@@ -34,12 +34,12 @@ public class CombinedOutputs implements IRecipeOutputs {
 
     @Override
     public boolean matches(List<ItemStack> outputs) {
-        return recipeOutputs.stream().allMatch( r -> r.matches(outputs));
+        return recipeOutputs.stream().allMatch(r -> r.matches(outputs));
     }
 
     @Override
     public boolean matchesFuzzy(List<ItemStack> outputs) {
-        return recipeOutputs.stream().allMatch( r -> r.matchesFuzzy(outputs));
+        return recipeOutputs.stream().allMatch(r -> r.matchesFuzzy(outputs));
     }
 
     @Override

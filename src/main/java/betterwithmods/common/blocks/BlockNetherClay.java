@@ -26,6 +26,7 @@ public class BlockNetherClay extends BlockClay {
         return ItemMaterial.EnumMaterial.NETHER_SLUDGE.ordinal();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public MapColor getMapColor(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         return MapColor.NETHERRACK;

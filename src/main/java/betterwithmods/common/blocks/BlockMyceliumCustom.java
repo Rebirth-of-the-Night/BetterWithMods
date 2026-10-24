@@ -22,6 +22,7 @@ public class BlockMyceliumCustom extends BlockMycelium {
         this.setRegistryName("minecraft:mycelium");
         this.setTranslationKey("mycelium");
     }
+
     /**
      * Spread mycelium or turn mycelium back to dirt.
      * Based on {@link BlockMycelium#updateTick(World, BlockPos, IBlockState, Random)} build 2185

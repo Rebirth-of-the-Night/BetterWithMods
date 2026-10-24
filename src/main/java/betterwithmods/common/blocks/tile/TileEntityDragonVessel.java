@@ -33,8 +33,10 @@ import java.util.List;
 public class TileEntityDragonVessel extends TileBasic implements ITickable, IMechanicalPower, ICrankable {
     private final int MAX_EXPERIENCE = 1395;
     private int experience;
-    private int maxDist = 5;
+    @SuppressWarnings("FieldCanBeLocal")
+    private final int maxDist = 5;
     private EnumFacing facing = EnumFacing.UP;
+
     public TileEntityDragonVessel() {
     }
 
@@ -46,23 +48,24 @@ public class TileEntityDragonVessel extends TileBasic implements ITickable, IMec
         return MAX_EXPERIENCE;
     }
 
-    private int addExperience(int xp)  {
-        if(this.experience >= MAX_EXPERIENCE)
+    private int addExperience(int xp) {
+        if (this.experience >= MAX_EXPERIENCE)
             return xp;
-        if(this.experience < MAX_EXPERIENCE-xp) {
+        if (this.experience < MAX_EXPERIENCE - xp) {
             this.experience += xp;
             return 0;
-        } else if( this.experience >= MAX_EXPERIENCE-xp) {
-            int newXp = xp - (MAX_EXPERIENCE-experience);
+        } else if (this.experience >= MAX_EXPERIENCE - xp) {
+            int newXp = xp - (MAX_EXPERIENCE - experience);
             this.experience += newXp;
             return xp - newXp;
         }
         return xp;
     }
+
     private void hooverXP(EntityXPOrb entity) {
         if (!world.isRemote && !entity.isDead) {
             int xpValue = entity.getXpValue();
-            int xpDrained = MathHelper.clamp(MAX_EXPERIENCE - experience,0,xpValue);
+            int xpDrained = MathHelper.clamp(MAX_EXPERIENCE - experience, 0, xpValue);
             addExperience(xpValue);
             xpValue -= xpDrained;
             markDirty();
@@ -124,7 +127,7 @@ public class TileEntityDragonVessel extends TileBasic implements ITickable, IMec
     }
 
     private void ejectExperience(EnumFacing facing) {
-        if(experience > 0) {
+        if (experience > 0) {
             BlockPos target = pos.offset(facing);
             IBlockState targetState = getBlockWorld().getBlockState(target);
             boolean ejectIntoWorld = getBlockWorld().isAirBlock(target) || targetState.getBlock().isReplaceable(getBlockWorld(), target) || !targetState.getMaterial().isSolid() || targetState.getBoundingBox(getBlockWorld(), target).maxY < 0.5d;

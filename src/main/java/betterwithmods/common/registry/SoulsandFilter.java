@@ -10,10 +10,10 @@ import net.minecraft.world.World;
 
 import java.util.List;
 
-public class SoulsandFilter extends HopperFilter{
+public class SoulsandFilter extends HopperFilter {
 
     public SoulsandFilter(Ingredient filter, List<Ingredient> filtered) {
-        super(BWMod.MODID+":soul_sand", filter, filtered);
+        super(BWMod.MODID + ":soul_sand", filter, filtered);
     }
 
     @Override
@@ -24,7 +24,7 @@ public class SoulsandFilter extends HopperFilter{
             int value = orb.getXpValue();
             if (remaining > 0) {
                 if (value <= remaining) {
-                    tile.setExperienceCount(tile.getExperienceCount()+value);
+                    tile.setExperienceCount(tile.getExperienceCount() + value);
                     orb.setDead();
                     return;
                 }

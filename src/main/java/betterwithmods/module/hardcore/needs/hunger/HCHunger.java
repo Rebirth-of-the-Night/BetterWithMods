@@ -72,9 +72,9 @@ public class HCHunger extends CompatFeature {
     public static boolean overridePumpkinSeeds;
     //	public static boolean fat;
     public static boolean overrideMushrooms;
-    public static Item PUMPKIN_SEEDS = new ItemEdibleSeeds(Blocks.PUMPKIN_STEM, 1, 0).setRegistryName("minecraft:pumpkin_seeds").setTranslationKey("seeds_pumpkin");
-    public static Item BROWN_MUSHROOM = new ItemBlockEdible(Blocks.BROWN_MUSHROOM, 1, 0).setRegistryName("minecraft:brown_mushroom");
-    public static Item RED_MUSHROOM = new ItemBlockEdible(Blocks.RED_MUSHROOM, 1, 0).setPotionEffect(new PotionEffect(MobEffects.POISON, 100, 0), 1).setRegistryName("minecraft:red_mushroom");
+    public static final Item PUMPKIN_SEEDS = new ItemEdibleSeeds(Blocks.PUMPKIN_STEM, Blocks.FARMLAND, 1, 0).setRegistryName("minecraft:pumpkin_seeds").setTranslationKey("seeds_pumpkin");
+    public static final Item BROWN_MUSHROOM = new ItemBlockEdible(Blocks.BROWN_MUSHROOM, 1, 0, false).setRegistryName("minecraft:brown_mushroom");
+    public static final Item RED_MUSHROOM = new ItemBlockEdible(Blocks.RED_MUSHROOM, 1, 0, false).setPotionEffect(new PotionEffect(MobEffects.POISON, 100, 0), 1).setRegistryName("minecraft:red_mushroom");
     public static HungerPenalties hungerPenalties;
     public static FatPenalties fatPenalties;
 
@@ -180,7 +180,7 @@ public class HCHunger extends CompatFeature {
         ((IEdibleBlock) Blocks.CAKE).setEdibleAtMaxHunger(true);
 
         Map<ItemStack, FoodValues> hungerOverrides = loadFoodMap("Food hunger overrides", configCategory, "Allow modifying food values with hchunger, format with each value after the ; being optional, item=hunger;fat;alwaysEdible. An example is minecraft:cooked_beef=8;1.166;false", new String[0]);
-        for(Map.Entry<ItemStack,FoodValues> e: hungerOverrides.entrySet()) {
+        for (Map.Entry<ItemStack, FoodValues> e : hungerOverrides.entrySet()) {
             FoodHelper.registerFood(e.getKey(), e.getValue(), false);
         }
 
@@ -403,7 +403,7 @@ public class HCHunger extends CompatFeature {
             if (a.length == 2) {
                 ItemStack stack = ConfigHelper.stackFromString(a[0]);
                 Pair<FoodValues, Boolean> value = loadFoodValue(a[1]);
-                if(value.getValue())
+                if (value.getValue())
                     FoodHelper.setAlwaysEdible(stack);
                 map.put(stack, value.getKey());
             }

@@ -21,6 +21,7 @@ import java.util.Collections;
 public class ModelKiln implements IModel {
 
     public static final ModelKiln INSTANCE = new ModelKiln();
+
     @Override
     public Collection<ResourceLocation> getDependencies() {
         return Collections.emptySet();

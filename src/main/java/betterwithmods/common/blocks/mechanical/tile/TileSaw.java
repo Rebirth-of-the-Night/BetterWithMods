@@ -33,7 +33,7 @@ public class TileSaw extends TileBasic implements IMechanicalPower {
         EnumFacing facing = getBlock().getFacing(world, pos);
         final BlockPos blockPos = pos.offset(facing);
         final IBlockState state = world.getBlockState(blockPos);
-        if(world.isAirBlock(blockPos))
+        if (world.isAirBlock(blockPos))
             return;
         SawRecipe recipe = BWRegistry.WOOD_SAW.findRecipe(world, blockPos, state).orElse(null);
         boolean tryScreech = false;

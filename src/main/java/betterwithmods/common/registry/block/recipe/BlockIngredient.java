@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Set;
 
 public class BlockIngredient extends Ingredient {
-    private NonNullList<ItemStack> stacks;
+    private final NonNullList<ItemStack> stacks;
     private IntList itemIds = null;
     private ItemStack[] array = null;
     private int lastSizeA = -1, lastSizeL = -1;
@@ -58,7 +58,7 @@ public class BlockIngredient extends Ingredient {
             if (states == null) states = Sets.newHashSet();
             NonNullList<ItemStack> lst = NonNullList.create();
             Iterator<ItemStack> iter = this.stacks.iterator();
-            while(iter.hasNext()) {
+            while (iter.hasNext()) {
                 ItemStack itemstack = iter.next();
                 Set<IBlockState> s = BWMRecipes.getStatesFromStack(itemstack);
                 if (s.isEmpty()) {
@@ -72,7 +72,7 @@ public class BlockIngredient extends Ingredient {
                     lst.add(itemstack);
                 }
             }
-            this.array = lst.toArray(new ItemStack[lst.size()]);
+            this.array = lst.toArray(new ItemStack[0]);
             this.lastSizeA = stacks.size();
         }
         return this.array;

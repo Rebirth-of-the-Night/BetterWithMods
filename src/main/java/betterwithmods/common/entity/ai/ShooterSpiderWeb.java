@@ -11,10 +11,13 @@ import net.minecraft.util.math.MathHelper;
  * Created by primetoxinz on 4/22/17.
  */
 public class ShooterSpiderWeb extends EntityAIBase {
-    private EntitySpider spider;
+    private final EntitySpider spider;
     private EntityLivingBase target;
-    private int attackTime, maxAttackTime;
-    private float radius, maxRadius;
+    private int seeTime;
+    private int attackTime;
+    private final int maxAttackTime;
+    private final float radius;
+    private final float maxRadius;
 
     public ShooterSpiderWeb(EntitySpider spider, int maxAttackTime, float radius) {
         this.spider = spider;
@@ -46,9 +49,9 @@ public class ShooterSpiderWeb extends EntityAIBase {
         }
         spider.getLookHelper().setLookPositionWithEntity(target, 30.0F, 30.0F);
         if (attackTime-- == 0) {
-        	if(canSee) {
-		        shootWeb();
-	        }
+            if (canSee) {
+                shootWeb();
+            }
             float f = MathHelper.sqrt(d) / (radius);
             attackTime = MathHelper.floor(f * maxAttackTime);
 
@@ -70,13 +73,13 @@ public class ShooterSpiderWeb extends EntityAIBase {
     }
 
     private void shootWeb() {
-	    EntitySpiderWeb web = new EntitySpiderWeb(spider.getEntityWorld(), spider);
+        EntitySpiderWeb web = new EntitySpiderWeb(spider.getEntityWorld(), spider);
         double vecX = target.posX - web.posX;
         double vecY = target.posY - web.posY;
         double vecZ = target.posZ - web.posZ;
         double dist = MathHelper.sqrt(vecX * vecX + vecY * vecY + vecZ * vecZ);
         web.shoot(vecX, vecY + (dist * 0.2F), vecZ, 1.0F, 0);
-	    spider.playSound(SoundEvents.ENTITY_SLIME_SQUISH, 1.0F, 1.0F / (spider.getRNG().nextFloat() * 0.4F + 0.8F));
-	    spider.world.spawnEntity(web);
+        spider.playSound(SoundEvents.ENTITY_SLIME_SQUISH, 1.0F, 1.0F / (spider.getRNG().nextFloat() * 0.4F + 0.8F));
+        spider.world.spawnEntity(web);
     }
 }

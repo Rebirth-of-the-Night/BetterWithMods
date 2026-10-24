@@ -8,9 +8,9 @@ import net.minecraft.util.ResourceLocation;
 import java.util.function.Predicate;
 
 public class PredicateEntityIngredientRelation implements EntityIngredientRelation {
-    private Predicate<Entity> predicate;
-    private SetIngredient ingredients = new SetIngredient();
-    private ResourceLocation name;
+    private final Predicate<Entity> predicate;
+    private final SetIngredient ingredients = new SetIngredient();
+    private final ResourceLocation name;
 
     public PredicateEntityIngredientRelation(ResourceLocation name, Predicate<Entity> predicate) {
         this.name = name;

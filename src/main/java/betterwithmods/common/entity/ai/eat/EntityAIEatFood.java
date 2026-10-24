@@ -15,11 +15,11 @@ import java.util.Optional;
  * Created by primetoxinz on 4/22/17.
  */
 public abstract class EntityAIEatFood<T extends EntityLivingBase> extends EntityAIBase {
-    protected T entity;
-    private Ingredient validItem;
+    protected final T entity;
+    private final Ingredient validItem;
     private EntityItem targetItem;
 
-    private double distance;
+    private final double distance;
 
     public EntityAIEatFood(T entity, Ingredient validItem, double distance) {
         this.entity = entity;

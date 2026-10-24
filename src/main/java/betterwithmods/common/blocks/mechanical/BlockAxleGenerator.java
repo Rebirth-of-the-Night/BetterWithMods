@@ -50,21 +50,25 @@ public abstract class BlockAxleGenerator extends BWMBlock implements IBlockActiv
         return axis | tier << 2 | active << 3;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
-        return getDefaultState().withProperty(AXIS, DirUtils.getAxis(meta & 3)).withProperty(EnumTier.TIER, EnumTier.VALUES[meta >> 2 & 1]).withProperty(ACTIVE,(meta >> 3)==1);
+        return getDefaultState().withProperty(AXIS, DirUtils.getAxis(meta & 3)).withProperty(EnumTier.TIER, EnumTier.VALUES[meta >> 2 & 1]).withProperty(ACTIVE, (meta >> 3) == 1);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         switch (state.getValue(AXIS)) {
@@ -83,13 +87,14 @@ public abstract class BlockAxleGenerator extends BWMBlock implements IBlockActiv
         return 20;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public abstract ItemStack getItem(World worldIn, BlockPos pos, IBlockState state);
 
     @Override
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
         super.getDrops(drops, world, pos, state, fortune);
-        if(state.getValue(EnumTier.TIER) == EnumTier.WOOD) {
+        if (state.getValue(EnumTier.TIER) == EnumTier.WOOD) {
             drops.add(new ItemStack(BWMBlocks.WOODEN_AXLE));
         } else {
             drops.add(new ItemStack(BWMBlocks.STEEL_AXLE));
@@ -113,20 +118,22 @@ public abstract class BlockAxleGenerator extends BWMBlock implements IBlockActiv
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(IBlockState state, World worldIn, BlockPos pos) {
-        if (worldIn.getBlockState(pos).getValue(EnumTier.TIER)  == EnumTier.STEEL)
+        if (worldIn.getBlockState(pos).getValue(EnumTier.TIER) == EnumTier.STEEL)
             return 100f;
         return 3.5f;
     }
 
     @Override
     public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
-        if (world.getBlockState(pos).getValue(EnumTier.TIER)  == EnumTier.STEEL)
+        if (world.getBlockState(pos).getValue(EnumTier.TIER) == EnumTier.STEEL)
             return SoundType.METAL;
         return SoundType.WOOD;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public Material getMaterial(IBlockState state) {
         if (state.getValue(EnumTier.TIER) == EnumTier.STEEL)
@@ -139,6 +146,7 @@ public abstract class BlockAxleGenerator extends BWMBlock implements IBlockActiv
         return getAxis(state) == Y;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face.getAxis() == getAxis(state) ? BlockFaceShape.CENTER : BlockFaceShape.UNDEFINED;

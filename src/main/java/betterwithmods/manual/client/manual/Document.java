@@ -79,7 +79,7 @@ public final class Document {
         for (int i = 0; i < segments.size() - 1; i++) {
             segments.get(i).setNext(segments.get(i + 1));
         }
-        return segments.size() > 0 ? segments.get(0) : new TextSegment(manual, "");
+        return !segments.isEmpty() ? segments.get(0) : new TextSegment(manual, "");
     }
 
     /**

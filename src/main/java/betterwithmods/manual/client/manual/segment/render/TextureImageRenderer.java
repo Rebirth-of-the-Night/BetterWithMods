@@ -1,6 +1,7 @@
 package betterwithmods.manual.client.manual.segment.render;
 
 import betterwithmods.manual.api.manual.ImageRenderer;
+import com.google.common.base.Throwables;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.texture.AbstractTexture;
@@ -84,8 +85,9 @@ public class TextureImageRenderer implements ImageRenderer {
                 TextureUtil.uploadTextureImageAllocate(getGlTextureId(), bi, false, false);
                 width = bi.getWidth();
                 height = bi.getHeight();
-            } catch (final IOException t) {
-                throw t;
+            } catch (final Throwable t) {
+                //noinspection deprecation
+                Throwables.propagate(t);
             } finally {
                 if (is != null) {
                     is.close();

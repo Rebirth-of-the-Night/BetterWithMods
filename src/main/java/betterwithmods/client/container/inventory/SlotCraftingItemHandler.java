@@ -13,10 +13,13 @@ import javax.annotation.Nullable;
 public class SlotCraftingItemHandler extends Slot {
     private final InventorySteelCrafting craftingInv;
     private final IItemHandler matrix;
+    @SuppressWarnings("FieldCanBeLocal")
+    private final EntityPlayer player;
 
     public SlotCraftingItemHandler(EntityPlayer player, InventoryCrafting craftingInventory, IInventory inventoryIn, int slotIndex, int xPosition, int yPosition) {
         super(inventoryIn, slotIndex, xPosition, yPosition);
         craftingInv = (InventorySteelCrafting) craftingInventory;
+        this.player = player;
         this.matrix = ((InventorySteelCrafting) craftingInventory).craft.inventory;
     }
 

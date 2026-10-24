@@ -28,8 +28,8 @@ public class BWMHeatRegistry {
     }
 
     public static HeatSource get(World world, BlockPos pos) {
-        for(HeatSource bm: HEAT_SOURCES) {
-            if(bm.matches(world, pos))
+        for (HeatSource bm : HEAT_SOURCES) {
+            if (bm.matches(world, pos))
                 return bm;
         }
         return null;
@@ -44,8 +44,8 @@ public class BWMHeatRegistry {
     }
 
     public static class HeatSource implements IHeatSource {
-        private BlockIngredient ingredient;
-        private int heat;
+        private final BlockIngredient ingredient;
+        private final int heat;
 
         public HeatSource(BlockIngredient ingredient, int heat) {
             this.ingredient = ingredient;

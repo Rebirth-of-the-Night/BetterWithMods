@@ -7,6 +7,7 @@ import net.minecraft.util.text.TextComponentString;
 import java.net.URI;
 import java.util.Optional;
 
+@SuppressWarnings("HttpUrlsUsage")
 public final class LinkSegment extends TextSegment implements InteractiveSegment {
     private static final int NORMAL_COLOR = 0x333399;
     private static final int NORMAL_COLOR_HOVER = 0x6666CC;

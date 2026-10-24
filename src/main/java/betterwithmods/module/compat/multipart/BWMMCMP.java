@@ -23,28 +23,27 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-@MCMPAddon
+@MCMPAddon()
 public class BWMMCMP implements IMCMPAddon {
 
     @Override
     public void registerParts(IMultipartRegistry registry) {
-        // MiniBlocks.MINI_MATERIAL_BLOCKS.keySet()
-        // for (MiniType type : Sets.newHashSet(MiniType.SIDING)) {
-        //     for (BlockMini block : MiniBlocks.MINI_MATERIAL_BLOCKS.get(type).values()) {
-        //         IMultipart part = fromType(block, type);
-        //         if (part != null) {
-        //             register(registry, block, part).setBlockPlacementLogic(this::placeSiding);
-        //         }
-        //     }
-        // }
+//        MiniBlocks.MINI_MATERIAL_BLOCKS.keySet()
+//        for (MiniType type : Sets.newHashSet(MiniType.SIDING)) {
+//            for (BlockMini block : MiniBlocks.MINI_MATERIAL_BLOCKS.get(type).values()) {
+//                IMultipart part = fromType(block, type);
+//                if (part != null) {
+//                    register(registry, block, part).setBlockPlacementLogic(this::placeSiding);
+//                }
+//            }
+//        }
 
         register(registry, BWMBlocks.WOODEN_AXLE, new MultipartProxy(BWMBlocks.WOODEN_AXLE, state -> EnumCenterSlot.CENTER));
         register(registry, BWMBlocks.STEEL_AXLE, new MultipartProxy(BWMBlocks.STEEL_AXLE, state -> EnumCenterSlot.CENTER));
     }
 
-    @SuppressWarnings("unused")
     private boolean placeSiding(ItemStack stack, EntityPlayer player, World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, IBlockState newState) {
-        if (!stack.isEmpty() && stack.getItem() instanceof ItemMini && player.canPlayerEdit(pos, facing, stack) && world.mayPlace(newState.getBlock(), pos, false, facing, (Entity) null)) {
+        if (!stack.isEmpty() && stack.getItem() instanceof ItemMini && player.canPlayerEdit(pos, facing, stack) && world.mayPlace(newState.getBlock(), pos, false, facing, null)) {
 
             if (ItemMini.placeBlockAt((ItemMini) stack.getItem(), stack, player, world, pos, facing, hitX, hitY, hitZ, newState)) {
                 newState = world.getBlockState(pos);

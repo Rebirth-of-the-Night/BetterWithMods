@@ -35,16 +35,19 @@ public abstract class BlockFurniture extends BWMBlock {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
         boolean connected = isConnected(state, world, pos, EnumFacing.NORTH) || isConnected(state, world, pos, EnumFacing.WEST);
@@ -55,6 +58,6 @@ public abstract class BlockFurniture extends BWMBlock {
         EnumFacing opp = facing.getOpposite();
         IBlockState state1 = world.getBlockState(pos.offset(facing));
         IBlockState state2 = world.getBlockState(pos.offset(opp));
-        return state1.getBlock().canBeConnectedTo(world,pos.offset(facing),opp) && state2.getBlock().canBeConnectedTo(world,pos.offset(opp),facing);
+        return state1.getBlock().canBeConnectedTo(world, pos.offset(facing), opp) && state2.getBlock().canBeConnectedTo(world, pos.offset(opp), facing);
     }
 }

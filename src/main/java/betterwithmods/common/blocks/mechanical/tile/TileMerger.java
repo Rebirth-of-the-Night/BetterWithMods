@@ -12,8 +12,8 @@ public class TileMerger extends TileGearbox {
         super(maxPower);
     }
 
-    @SuppressWarnings("unused")
-    private List<Integer> leftHistory = Lists.newArrayList(0, 0, 0, 0, 0), rightHistory = Lists.newArrayList(0, 0, 0, 0, 0);
+    private final List<Integer> leftHistory = Lists.newArrayList(0, 0, 0, 0, 0);
+    private final List<Integer> rightHistory = Lists.newArrayList(0, 0, 0, 0, 0);
 
     @Override
     public void onChanged() {
@@ -37,12 +37,12 @@ public class TileMerger extends TileGearbox {
 //
 //        int leftAverage = (int) Math.floor(leftHistory.stream().mapToDouble(i -> i).average().orElse(0));
 //        int rightAverage = (int) Math.floor(rightHistory.stream().mapToDouble(i -> i).average().orElse(0));
-        if(left < 1 ||  right < 1)
+        if (left < 1 || right < 1)
             return;
-        if(left != right)
-            getBlock().overpower(world,pos);
+        if (left != right)
+            getBlock().overpower(world, pos);
         else {
-            int power = (int) (3* left);
+            int power = 3 * left;
             if (power != this.power) {
                 setPower(power);
             }

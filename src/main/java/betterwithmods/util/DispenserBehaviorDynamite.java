@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public class DispenserBehaviorDynamite extends BehaviorProjectileDispense {
-    boolean lit;
+    final boolean lit;
 
     public DispenserBehaviorDynamite(boolean lit) {
         this.lit = lit;
@@ -25,7 +25,7 @@ public class DispenserBehaviorDynamite extends BehaviorProjectileDispense {
 
     private int getFuseTime(ItemStack stack) {
         Item item = stack.getItem();
-        if(item instanceof ItemDynamite)
+        if (item instanceof ItemDynamite)
             return ((ItemDynamite) item).getFuseTime();
         return 0;
     }

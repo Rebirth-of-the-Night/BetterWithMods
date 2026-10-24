@@ -24,9 +24,9 @@ public abstract class BeaconEffect {
 
     protected boolean enabled;
 
-    protected ResourceLocation resourceLocation;
-    protected BlockIngredient structureBlock;
-    protected Class<? extends EntityLivingBase> validEntityType;
+    protected final ResourceLocation resourceLocation;
+    protected final BlockIngredient structureBlock;
+    protected final Class<? extends EntityLivingBase> validEntityType;
     protected float[] baseBeamColor;
     protected int[] effectRanges;
     protected SoundEvent activationSound, deactivationSound;

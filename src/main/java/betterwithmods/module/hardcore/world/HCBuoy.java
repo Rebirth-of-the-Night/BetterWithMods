@@ -70,7 +70,6 @@ public class HCBuoy extends CompatFeature {
         buoyancy.put(BWMItems.DONUT, 1.0F);
         buoyancy.put(BWMItems.ARCANE_SCROLL, 1.0F);
 
-        
 
     }
 
@@ -83,12 +82,12 @@ public class HCBuoy extends CompatFeature {
     public void init(FMLInitializationEvent event) {
         initBuoyancy();
 
-        for(Stack stack: buoyancy.keySet()) {
+        for (Stack stack : buoyancy.keySet()) {
             NBTTagCompound tag = new NBTTagCompound();
             NBTTagCompound s = stack.getItemStack().serializeNBT();
-            tag.setTag("stack",s);
-            tag.setFloat("value",buoyancy.get(stack));
-            FMLInterModComms.sendMessage("hardcorebuoy","buoy", tag);
+            tag.setTag("stack", s);
+            tag.setFloat("value", buoyancy.get(stack));
+            FMLInterModComms.sendMessage("hardcorebuoy", "buoy", tag);
         }
     }
 

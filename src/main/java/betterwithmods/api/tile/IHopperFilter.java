@@ -14,5 +14,6 @@ public interface IHopperFilter {
 
     Ingredient getFilter();
 
-    default void onInsert(World world, BlockPos pos, TileEntityFilteredHopper tile, Entity entity) {}
+    default void onInsert(World world, BlockPos pos, TileEntityFilteredHopper tile, Entity entity) {
+    }
 }

@@ -30,11 +30,6 @@ public class EntityHCFishHook extends EntityFishHook implements IEntityAdditiona
     }
 
     @Override
-    public void setDead() {
-        super.setDead();
-    }
-
-    @Override
     public void shoot() {
         if (angler == null)
             return;
@@ -85,26 +80,26 @@ public class EntityHCFishHook extends EntityFishHook implements IEntityAdditiona
                 float f1 = MathHelper.sin(f);
                 float f2 = MathHelper.cos(f);
                 double d0 = this.posX + (double) (f1 * (float) this.ticksCatchableDelay * 0.1F);
-                double d1 = (double) ((float) MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F);
+                double d1 = (float) MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F;
                 double d2 = this.posZ + (double) (f2 * (float) this.ticksCatchableDelay * 0.1F);
                 Block block = worldserver.getBlockState(new BlockPos(d0, d1 - 1.0D, d2)).getBlock();
 
                 if (block == Blocks.WATER || block == Blocks.FLOWING_WATER) {
                     if (this.rand.nextFloat() < 0.15F) {
-                        worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, d0, d1 - 0.10000000149011612D, d2, 1, (double) f1, 0.1D, (double) f2, 0.0D);
+                        worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, d0, d1 - 0.10000000149011612D, d2, 1, f1, 0.1D, f2, 0.0D);
                     }
 
                     float f3 = f1 * 0.04F;
                     float f4 = f2 * 0.04F;
-                    worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, d0, d1, d2, 0, (double) f4, 0.01D, (double) (-f3), 1.0D);
-                    worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, d0, d1, d2, 0, (double) (-f4), 0.01D, (double) f3, 1.0D);
+                    worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, d0, d1, d2, 0, f4, 0.01D, -f3, 1.0D);
+                    worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, d0, d1, d2, 0, -f4, 0.01D, f3, 1.0D);
                 }
             } else {
-                this.motionY = (double) (-0.4F * MathHelper.nextFloat(this.rand, 0.6F, 1.0F));
+                this.motionY = -0.4F * MathHelper.nextFloat(this.rand, 0.6F, 1.0F);
                 this.playSound(SoundEvents.ENTITY_BOBBER_SPLASH, 0.25F, 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
                 double d3 = this.getEntityBoundingBox().minY + 0.5D;
-                worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), (double) this.width, 0.0D, (double) this.width, 0.20000000298023224D);
-                worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), (double) this.width, 0.0D, (double) this.width, 0.20000000298023224D);
+                worldserver.spawnParticle(EnumParticleTypes.WATER_BUBBLE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
+                worldserver.spawnParticle(EnumParticleTypes.WATER_WAKE, this.posX, d3, this.posZ, (int) (1.0F + this.width * 20.0F), this.width, 0.0D, this.width, 0.20000000298023224D);
                 this.ticksCatchable = MathHelper.getInt(this.rand, 20, 40);
             }
         } else if (this.ticksCaughtDelay > 0) {
@@ -123,7 +118,7 @@ public class EntityHCFishHook extends EntityFishHook implements IEntityAdditiona
                 float f6 = MathHelper.nextFloat(this.rand, 0.0F, 360.0F) * 0.017453292F;
                 float f7 = MathHelper.nextFloat(this.rand, 25.0F, 60.0F);
                 double d4 = this.posX + (double) (MathHelper.sin(f6) * f7 * 0.1F);
-                double d5 = (double) ((float) MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F);
+                double d5 = (float) MathHelper.floor(this.getEntityBoundingBox().minY) + 1.0F;
                 double d6 = this.posZ + (double) (MathHelper.cos(f6) * f7 * 0.1F);
                 Block block1 = worldserver.getBlockState(new BlockPos((int) d4, (int) d5 - 1, (int) d6)).getBlock();
 
@@ -140,7 +135,7 @@ public class EntityHCFishHook extends EntityFishHook implements IEntityAdditiona
             if (angler.isCreative()) {
                 this.ticksCaughtDelay = 1;
             } else {
-                int minute  = 20 * 60;
+                int minute = 20 * 60;
                 this.ticksCaughtDelay = MathHelper.getInt(this.rand, (int) (initialTime * (minute)), (int) ((initialTime + 2) * (minute)));
                 this.ticksCaughtDelay = Math.max(HCFishing.configuration.minimumTime, this.ticksCaughtDelay - (this.lureSpeed * minute));
             }

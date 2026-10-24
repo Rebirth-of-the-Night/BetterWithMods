@@ -29,11 +29,13 @@ public class BlockSimpleSlab extends Block {
         super(materialIn);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return AABB_BOTTOM_HALF;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
@@ -47,6 +49,7 @@ public class BlockSimpleSlab extends Block {
         return state.isOpaqueCube() || face == EnumFacing.DOWN;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -59,11 +62,13 @@ public class BlockSimpleSlab extends Block {
         return !(side != EnumFacing.UP && side != EnumFacing.DOWN && !super.shouldSideBeRendered(blockState, blockAccess, pos, side)) && super.shouldSideBeRendered(blockState, blockAccess, pos, side);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getLightOpacity(IBlockState state) {
         return 255;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess world, IBlockState state, BlockPos pos, EnumFacing facing) {
         return facing == EnumFacing.DOWN ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED;

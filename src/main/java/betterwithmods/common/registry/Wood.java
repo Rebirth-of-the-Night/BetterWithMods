@@ -5,8 +5,10 @@ import betterwithmods.common.items.ItemBark;
 import betterwithmods.common.items.ItemMaterial;
 import net.minecraft.item.ItemStack;
 
-public  class Wood implements IWood {
-    private ItemStack log, plank, bark;
+public class Wood implements IWood {
+    private final ItemStack log;
+    private final ItemStack plank;
+    private final ItemStack bark;
     private boolean isSoulDust = false;
 
     public Wood(ItemStack log, ItemStack plank) {

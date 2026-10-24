@@ -18,7 +18,7 @@ public class TileEntitySteamPipe extends TileEntity implements ITickable, ISteam
     private int heatUnits = 0;
     private int steamPower = 0;
     private boolean update = false;
-    private Random rand = new Random();
+    private final Random rand = new Random();
 
     @Override
     public void update() {

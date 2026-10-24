@@ -52,7 +52,6 @@ public class ItemCompositeBow extends ItemBow {
         return isBroadHead(stack) || super.isArrow(stack);
     }
 
-    @Override
     protected ItemStack findAmmo(EntityPlayer player) {
         if (this.isArrow(player.getHeldItem(EnumHand.OFF_HAND)))
             return player.getHeldItem(EnumHand.OFF_HAND);
@@ -90,7 +89,7 @@ public class ItemCompositeBow extends ItemBow {
             if (i < 0) return;
 
             if (!itemstack.isEmpty() || flag) {
-                if (itemstack .isEmpty() ) {
+                if (itemstack.isEmpty()) {
                     itemstack = new ItemStack(Items.ARROW);
                 }
 

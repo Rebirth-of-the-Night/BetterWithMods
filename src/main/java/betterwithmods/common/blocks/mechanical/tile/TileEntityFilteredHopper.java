@@ -41,13 +41,14 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class TileEntityFilteredHopper extends TileEntityVisibleInventory implements IMechanicalPower, IProgressSource {
-    public SimpleStackHandler filter;
+    public final SimpleStackHandler filter;
     public IHopperFilter hopperFilter = HopperFilter.NONE;
 
     public int soulsRetained;
     public byte power;
     private int ejectCounter, ejectXPCounter;
-    private int experienceCount, maxExperienceCount = 1000;
+    private int experienceCount;
+    private final int maxExperienceCount = 1000;
     private ISoulSensitive prevContainer;
 
     public TileEntityFilteredHopper() {
@@ -372,7 +373,7 @@ public class TileEntityFilteredHopper extends TileEntityVisibleInventory impleme
         return Math.min(power, 1);
     }
 
-    private class FilterHandler extends SimpleStackHandler {
+    private static class FilterHandler extends SimpleStackHandler {
 
         public FilterHandler(int size, TileEntity tile) {
             super(size, tile);
@@ -388,7 +389,7 @@ public class TileEntityFilteredHopper extends TileEntityVisibleInventory impleme
     }
 
     private class HopperHandler extends SimpleStackHandler {
-        TileEntityFilteredHopper hopper;
+        final TileEntityFilteredHopper hopper;
 
         public HopperHandler(int size, TileEntityFilteredHopper hopper) {
             super(size, hopper);

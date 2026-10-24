@@ -10,7 +10,7 @@ public class ModelRendererParent extends ModelRenderer {
     }
 
     public void renderWithColor(float scale, IColor color) {
-        if (!this.childModels.isEmpty() && this.childModels.size() > 0) {
+        if (!this.childModels.isEmpty() && !this.childModels.isEmpty()) {
             for (int i = 0; i < this.childModels.size(); i++) {
                 if (this.childModels.get(i) instanceof ModelRendererChild) {
                     ((ModelRendererChild) this.childModels.get(i)).renderWithColor(scale, color.getColor(i));

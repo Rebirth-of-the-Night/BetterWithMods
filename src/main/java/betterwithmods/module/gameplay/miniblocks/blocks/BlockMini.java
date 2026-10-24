@@ -78,6 +78,7 @@ public abstract class BlockMini extends BlockRotate implements IRenderRotationPl
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Nonnull
     @Override
     public IBlockState getStateFromMeta(int meta) {
@@ -106,11 +107,13 @@ public abstract class BlockMini extends BlockRotate implements IRenderRotationPl
         return getTile(world, pos).map(t -> extendedBS.withProperty(MINI_INFO, MiniCacheInfo.from(t))).orElse(extendedBS);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -123,6 +126,7 @@ public abstract class BlockMini extends BlockRotate implements IRenderRotationPl
         return Optional.empty();
     }
 
+    @SuppressWarnings("deprecation")
     @Nonnull
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
@@ -214,20 +218,22 @@ public abstract class BlockMini extends BlockRotate implements IRenderRotationPl
         }).orElse(10);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isTopSolid(IBlockState state) {
         return true;
     }
 
+
     @SuppressWarnings("deprecation")
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
-        if(state instanceof IExtendedBlockState) {
+        if (state instanceof IExtendedBlockState) {
             IExtendedBlockState extendedBlockState = (IExtendedBlockState) state;
             MiniCacheInfo info = extendedBlockState.getValue(MINI_INFO);
-            if(info != null) {
+            if (info != null) {
                 IBlockState parent = info.getState();
-                if(parent != null)
+                if (parent != null)
                     return parent.getPushReaction();
             }
         }

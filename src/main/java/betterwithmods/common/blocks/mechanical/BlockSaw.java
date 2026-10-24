@@ -38,14 +38,13 @@ import java.util.Optional;
 import java.util.Random;
 
 public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
-    private static final float HEIGHT = 3f/4f;
+    private static final float HEIGHT = 3f / 4f;
     private static final AxisAlignedBB D_AABB = new AxisAlignedBB(0.0F, 1.0F - HEIGHT, 0.0F, 1.0F, 1.0F, 1.0F);
     private static final AxisAlignedBB U_AABB = new AxisAlignedBB(0.0F, 0.0F, 0.0F, 1.0F, HEIGHT, 1.0F);
     private static final AxisAlignedBB N_AABB = new AxisAlignedBB(0.0F, 0.0F, 1.0F - HEIGHT, 1.0F, 1.0F, 1.0F);
     private static final AxisAlignedBB S_AABB = new AxisAlignedBB(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, HEIGHT);
     private static final AxisAlignedBB W_AABB = new AxisAlignedBB(1.0F - HEIGHT, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
     private static final AxisAlignedBB E_AABB = new AxisAlignedBB(0.0F, 0.0F, 0.0F, HEIGHT, 1.0F, 1.0F);
-
 
 
     public BlockSaw() {
@@ -90,16 +89,19 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         world.scheduleBlockUpdate(pos, this, tickRate(world), 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         state = state.getActualState(world, pos);
@@ -121,6 +123,7 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         world.scheduleBlockUpdate(pos, this, tickRate(world), 5);
@@ -131,8 +134,8 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         withTile(world, pos).ifPresent(TileSaw::onChanged);
         if (isActive(state)) {
             if (!world.isRemote) {
-                TileSaw tile = getTile(world,pos);
-                if(tile != null) {
+                TileSaw tile = getTile(world, pos);
+                if (tile != null) {
                     tile.cut(world, pos, rand);
                     world.scheduleBlockUpdate(pos, this, tickRate(world) + rand.nextInt(6), 5);
                 }
@@ -188,6 +191,7 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         return state.getBlock() == BWMBlocks.AESTHETIC && state.getValue(BlockAesthetic.TYPE).getMeta() < 2;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return side != getFacing(state);
@@ -277,6 +281,7 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         int active = meta & 1;
@@ -312,6 +317,7 @@ public class BlockSaw extends BWMBlock implements IBlockActive, IOverpower {
         return getFacing(state) != EnumFacing.UP;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face != getFacing(state).getOpposite() ? BlockFaceShape.UNDEFINED : BlockFaceShape.SOLID;

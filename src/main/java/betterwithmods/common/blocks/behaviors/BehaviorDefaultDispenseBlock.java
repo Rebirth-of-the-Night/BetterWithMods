@@ -38,7 +38,7 @@ public class BehaviorDefaultDispenseBlock extends BehaviorDefaultDispenseItem {
         IPosition pos = BlockBDispenser.getDispensePosition(source);
         BlockPos check = new BlockPos(pos.getX(), pos.getY(), pos.getZ());
 
-        ItemStack stack = getInputStack(source,stackIn);
+        ItemStack stack = getInputStack(source, stackIn);
 
         World world = source.getWorld();
 
@@ -47,7 +47,7 @@ public class BehaviorDefaultDispenseBlock extends BehaviorDefaultDispenseItem {
         DirUtils.setEntityOrientationFacing(fake, facing.getOpposite());
 
         if (GlobalConfig.debug)
-            BWMod.logger.debug("Better With Mods FakePlayer ID: " + fake.getUniqueID());
+            BWMod.logger.debug("Better With Mods FakePlayer ID: {}", fake.getUniqueID());
 
         if (!world.isAirBlock(check) && !world.getBlockState(check).getBlock().isReplaceable(world, check))
             return ItemStack.EMPTY;

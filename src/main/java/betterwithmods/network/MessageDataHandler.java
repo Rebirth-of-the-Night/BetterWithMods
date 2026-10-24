@@ -18,7 +18,7 @@ import java.util.function.Function;
 /**
  * Created by michaelepps on 4/3/18.
  */
-public class MessageDataHandler<T> {
+public class MessageDataHandler<DataType> {
 
     private static final List<MessageDataHandler<?>> handlers = Lists.newArrayList();
 
@@ -42,26 +42,25 @@ public class MessageDataHandler<T> {
         });
     }
 
-    private Function<ByteBuf, T> reader;
-    private BiConsumer<ByteBuf, T> writer;
-    private Class<T> type;
+    private final Function<ByteBuf, DataType> reader;
+    private final BiConsumer<ByteBuf, DataType> writer;
+    private final Class<DataType> type;
 
-    private MessageDataHandler(Class<T> type, Function<ByteBuf, T> reader, BiConsumer<ByteBuf, T> writer) {
+    private MessageDataHandler(Class<DataType> type, Function<ByteBuf, DataType> reader, BiConsumer<ByteBuf, DataType> writer) {
         this.reader = reader;
         this.writer = writer;
         this.type = type;
     }
 
     @ParametersAreNonnullByDefault
-    public static <T> void addHandler(Class<T> type, Function<ByteBuf, T> reader, BiConsumer<ByteBuf, T> writer) {
+    public static <DataType> void addHandler(Class<DataType> type, Function<ByteBuf, DataType> reader, BiConsumer<ByteBuf, DataType> writer) {
         handlers.add(new MessageDataHandler<>(type, reader, writer));
     }
 
-    @SuppressWarnings("unchecked")
-    public static <T> MessageDataHandler<T> getHandler(@Nonnull Class<T> type) {
+    public static MessageDataHandler getHandler(@Nonnull Class type) {
         for (MessageDataHandler<?> handler : handlers) {
-            if(handler.typeMatches(type)) {
-                return (MessageDataHandler<T>) handler;
+            if (handler.typeMatches(type)) {
+                return handler;
             }
         }
 
@@ -70,11 +69,11 @@ public class MessageDataHandler<T> {
         throw new RuntimeException("Cannot read packet data! Unsupported data type!");
     }
 
-    public T read(@Nonnull ByteBuf buf) {
+    public DataType read(@Nonnull ByteBuf buf) {
         return reader.apply(buf);
     }
 
-    public void write(@Nonnull ByteBuf buf, @Nonnull T data) {
+    public void write(@Nonnull ByteBuf buf, @Nonnull DataType data) {
         writer.accept(buf, data);
     }
 

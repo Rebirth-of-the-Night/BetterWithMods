@@ -36,10 +36,7 @@ public class ResourceProxy extends AbstractResourcePack {
     }
 
     public void addResource(String space, String dir, String file, String ext) {
-        String bare = String.format(BARE_FORMAT, MINECRAFT, space, dir, file, ext);
-        String override = String.format(OVERRIDE_FORMAT, BWMod.MODID, space, dir, file, ext);
-        overrides.put(bare, override);
-        BWMod.logger.info("Override texture: {} to {}", bare, override);
+        addResource(space, BWMod.MODID, dir, file, ext);
     }
 
 

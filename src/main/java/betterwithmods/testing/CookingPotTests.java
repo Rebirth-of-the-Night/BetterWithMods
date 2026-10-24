@@ -20,9 +20,9 @@ public class CookingPotTests extends BaseTest {
 
     private CookingPotManager TEST_MANAGER;
 
-    private List<Ingredient> inputs = Lists.newArrayList(StackIngredient.fromStacks(new ItemStack(Blocks.COBBLESTONE)));
-    private List<ItemStack> outputs = Lists.newArrayList(new ItemStack(Items.DIAMOND));
-    private CookingPotRecipe recipe = new CookingPotRecipe(inputs, outputs, 1);
+    private final List<Ingredient> inputs = Lists.newArrayList(StackIngredient.fromStacks(new ItemStack(Blocks.COBBLESTONE)));
+    private final List<ItemStack> outputs = Lists.newArrayList(new ItemStack(Items.DIAMOND));
+    private final CookingPotRecipe recipe = new CookingPotRecipe(inputs, outputs, 1);
 
     @Before
     public void beforeTest() {

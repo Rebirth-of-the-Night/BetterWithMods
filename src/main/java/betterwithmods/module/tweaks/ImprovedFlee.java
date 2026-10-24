@@ -30,7 +30,7 @@ public class ImprovedFlee extends Feature {
     private static boolean blockPlace, blockBreak, groupFlee;
 
     public static boolean canSeeBlock(BlockPos pos, EntityLiving entity) {
-        RayTraceResult result = entity.world.rayTraceBlocks(entity.getPositionVector(), new Vec3d(pos).add(0.5,0.5,0.5));
+        RayTraceResult result = entity.world.rayTraceBlocks(entity.getPositionVector(), new Vec3d(pos).add(0.5, 0.5, 0.5));
         return result != null && pos.equals(result.getBlockPos());
     }
 
@@ -53,6 +53,7 @@ public class ImprovedFlee extends Feature {
         }
     }
 
+
     @SuppressWarnings("deprecation")
     @SubscribeEvent
     public void onPlaceBlock(BlockEvent.PlaceEvent event) {
@@ -64,7 +65,7 @@ public class ImprovedFlee extends Feature {
                 if (cantBeScared(animal)) continue;
                 if (canSeeBlock(event.getPos(), animal)) {
                     animal.setRevengeTarget(event.getPlayer());
-                    doGroupFlee(event.getPlayer(),animal);
+                    doGroupFlee(event.getPlayer(), animal);
                 }
             }
         }
@@ -80,7 +81,7 @@ public class ImprovedFlee extends Feature {
                 if (cantBeScared(animal)) continue;
                 if (canSeeBlock(event.getPos(), animal)) {
                     animal.setRevengeTarget(event.getPlayer());
-                    doGroupFlee(event.getPlayer(),animal);
+                    doGroupFlee(event.getPlayer(), animal);
                 }
             }
         }
@@ -96,9 +97,9 @@ public class ImprovedFlee extends Feature {
     }
 
     private EntityLivingBase getProperSource(DamageSource source) {
-        if(source.getImmediateSource() instanceof EntityLivingBase)
+        if (source.getImmediateSource() instanceof EntityLivingBase)
             return (EntityLivingBase) source.getImmediateSource();
-        else if(source.getTrueSource() instanceof EntityLivingBase)
+        else if (source.getTrueSource() instanceof EntityLivingBase)
             return (EntityLivingBase) source.getTrueSource();
         else
             return null;
@@ -131,9 +132,7 @@ public class ImprovedFlee extends Feature {
             return true;
         if (animal instanceof AbstractHorse && ((AbstractHorse) animal).isTame())
             return true;
-        if (!EntityUtils.hasAI(animal, EntityAIFlee.class))
-            return true;
-        return false;
+        return !EntityUtils.hasAI(animal, EntityAIFlee.class);
     }
 
     @Override

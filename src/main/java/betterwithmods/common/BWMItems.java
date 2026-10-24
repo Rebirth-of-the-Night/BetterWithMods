@@ -221,7 +221,6 @@ public final class BWMItems {
     }
 
 
-
     @SideOnly(Side.CLIENT)
     public static void setInventoryModel(Item item) {
         if (item.isDamageable()) {

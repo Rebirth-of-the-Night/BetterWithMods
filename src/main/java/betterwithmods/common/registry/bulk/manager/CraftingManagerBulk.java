@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public abstract class CraftingManagerBulk<T extends BulkRecipe> {
-    protected List<T> recipes;
+    protected final List<T> recipes;
 
     protected CraftingManagerBulk() {
         this.recipes = new ArrayList<>();
@@ -42,7 +42,7 @@ public abstract class CraftingManagerBulk<T extends BulkRecipe> {
         }).filter(p -> p.getValue() > -1).sorted(Comparator.comparingInt(Pair::getValue)).map(Pair::getKey).sorted().findFirst();
     }
 
-    public T findRecipe(TileEntity tile, ItemStackHandler inv){
+    public T findRecipe(TileEntity tile, ItemStackHandler inv) {
         return findRecipe(recipes, tile, inv).orElse(null);
     }
 
@@ -62,7 +62,7 @@ public abstract class CraftingManagerBulk<T extends BulkRecipe> {
     }
 
     public boolean canCraft(T recipe, TileEntity tile, ItemStackHandler inv) {
-        return recipe!=null;
+        return recipe != null;
     }
 
     public T getRecipe(TileEntity tile, ItemStackHandler inv) {

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Set;
 
 public class ExplosionHelper {
-    Explosion explosion;
+    final Explosion explosion;
 
     private final List<BlockPos> affectedBlockPositions;
     private final List<Entity> affectedEntities;
@@ -68,9 +68,9 @@ public class ExplosionHelper {
             for (int ry = 0; ry < i; ++ry) {
                 for (int rz = 0; rz < i; ++rz) {
                     if (rx == 0 || rx == i - 1 || ry == 0 || ry == i - 1 || rz == 0 || rz == i - 1) {
-                        double dx = (double) ((float) rx / (i - 1) * 2.0F - 1.0F);
-                        double dy = (double) ((float) ry / (i - 1) * 2.0F - 1.0F);
-                        double dz = (double) ((float) rz / (i - 1) * 2.0F - 1.0F);
+                        double dx = (float) rx / (i - 1) * 2.0F - 1.0F;
+                        double dy = (float) ry / (i - 1) * 2.0F - 1.0F;
+                        double dz = (float) rz / (i - 1) * 2.0F - 1.0F;
                         double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
                         dx = dx / length;
                         dy = dy / length;
@@ -93,7 +93,7 @@ public class ExplosionHelper {
                                 rayWaterDistance -= cost;
                             }
 
-                            if(!ignoreLiquids || !isLiquid)
+                            if (!ignoreLiquids || !isLiquid)
                                 rayDistance = rayWaterDistance;
 
                             if (rayDistance > 0.0F && (exploder == null || exploder.canExplosionDestroyBlock(explosion, world, blockpos, iblockstate, rayDistance))) {
@@ -136,7 +136,7 @@ public class ExplosionHelper {
                     double dx = entity.posX - x;
                     double dy = entity.posY + (double) entity.getEyeHeight() - y;
                     double dz = entity.posZ - z;
-                    double length = (double) MathHelper.sqrt(dx * dx + dy * dy + dz * dz);
+                    double length = MathHelper.sqrt(dx * dx + dy * dy + dz * dz);
 
                     if (length != 0.0D) {
                         affectedEntities.add(entity);

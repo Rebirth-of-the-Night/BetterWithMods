@@ -60,12 +60,12 @@ public class TileEntityInfernalEnchanter extends TileBasic implements ITickable 
             boolean players = !playerList.isEmpty();
             if (active != players) {
                 active = players;
-                if(active)
+                if (active)
                     world.playSound(null, pos, SoundEvents.ITEM_FIRECHARGE_USE, SoundCategory.BLOCKS, 1, 1);
             }
             IBlockState state = world.getBlockState(pos);
             if (active) {
-                world.setBlockState(pos, state.withProperty(BlockInfernalEnchanter.ACTIVE,true));
+                world.setBlockState(pos, state.withProperty(BlockInfernalEnchanter.ACTIVE, true));
                 int x = pos.getX(), y = pos.getY(), z = pos.getZ();
                 getWorld().spawnParticle(EnumParticleTypes.FLAME, x + .125, y + .9, z + .125, 0, 0, 0);
                 getWorld().spawnParticle(EnumParticleTypes.FLAME, x + .875, y + .9, z + .125, 0, 0, 0);
@@ -74,7 +74,7 @@ public class TileEntityInfernalEnchanter extends TileBasic implements ITickable 
 
                 playerList.stream().filter(p -> p instanceof EntityPlayerMP).map(p -> (EntityPlayerMP) p).forEach(player -> BWAdvancements.CONSTRUCT_LIBRARY.trigger(player, getBookcaseCount()));
             } else {
-                world.setBlockState(pos, state.withProperty(BlockInfernalEnchanter.ACTIVE,false));
+                world.setBlockState(pos, state.withProperty(BlockInfernalEnchanter.ACTIVE, false));
             }
         }
     }

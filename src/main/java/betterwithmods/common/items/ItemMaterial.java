@@ -50,9 +50,9 @@ public class ItemMaterial extends Item implements IMultiLocations {
                 return 37;
             case HAFT:
                 return 150;
-            default:
-                return -1;
+
         }
+        return -1;
     }
 
     public static ItemStack getMaterial(EnumMaterial material) {

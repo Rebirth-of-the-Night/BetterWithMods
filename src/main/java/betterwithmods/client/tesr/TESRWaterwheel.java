@@ -12,7 +12,7 @@ import net.minecraft.util.math.BlockPos;
 
 public class TESRWaterwheel extends TileEntitySpecialRenderer<TileEntityWaterwheel> {
 
-    public static final ResourceLocation WATERWHEEL = new ResourceLocation(BWMod.MODID,"textures/blocks/waterwheel.png");
+    public static final ResourceLocation WATERWHEEL = new ResourceLocation(BWMod.MODID, "textures/blocks/waterwheel.png");
 
     private final ModelWaterwheel waterwheel;
 
@@ -23,7 +23,7 @@ public class TESRWaterwheel extends TileEntitySpecialRenderer<TileEntityWaterwhe
     @Override
     public void render(TileEntityWaterwheel te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
         BlockPos pos = te.getBlockPos();
-        RenderUtils.renderDebugBoundingBox(x,y,z,te.getRenderBoundingBox().offset(-pos.getX(),-pos.getY(),-pos.getZ()));
+        RenderUtils.renderDebugBoundingBox(x, y, z, te.getRenderBoundingBox().offset(-pos.getX(), -pos.getY(), -pos.getZ()));
 
         GlStateManager.pushMatrix();
         GlStateManager.translate(x + 0.5D, y + 0.5D, z + 0.5D);

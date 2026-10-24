@@ -26,6 +26,7 @@ import betterwithmods.module.hardcore.creatures.EntityTentacle;
 import betterwithmods.module.hardcore.needs.HCGloom;
 import betterwithmods.module.hardcore.world.stumping.HCStumping;
 import betterwithmods.module.hardcore.world.stumping.PlacedCapability;
+import betterwithmods.util.ReflectionLib;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -65,6 +66,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 
 import javax.annotation.Nonnull;
@@ -77,10 +79,11 @@ import java.util.UUID;
 
 public class ClientProxy implements IProxy {
 
-    private static ResourceProxy resourceProxy;
+    private static final ResourceProxy resourceProxy;
 
     static {
-        List<IResourcePack> packs = Minecraft.getMinecraft().defaultResourcePacks;
+        //noinspection deprecation
+        List<IResourcePack> packs = ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), ReflectionLib.DEFAULT_RESOURCE_PACKS);
         resourceProxy = new ResourceProxy();
         packs.add(resourceProxy);
     }
@@ -105,6 +108,8 @@ public class ClientProxy implements IProxy {
 
     @Override
     public void init(FMLInitializationEvent event) {
+        //noinspection deprecation
+        List<IResourcePack> packs = ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), ReflectionLib.DEFAULT_RESOURCE_PACKS);
         ModuleLoader.initClient(event);
         registerColors();
 
@@ -140,13 +145,13 @@ public class ClientProxy implements IProxy {
     }
 
     private void registerColor(ItemColors registry, Item item) {
-        if(item instanceof IColorable) {
+        if (item instanceof IColorable) {
             registry.registerItemColorHandler(((IColorable) item).getColorHandler(), item);
         }
     }
 
-    @SuppressWarnings("deprecation")
     private void registerColors() {
+
         final BlockColors col = Minecraft.getMinecraft().getBlockColors();
         col.registerBlockColorHandler(ColorHandlers.BlockPlanterColor, BWMBlocks.PLANTER);
         col.registerBlockColorHandler(ColorHandlers.BlockFoliageColor, BWMBlocks.VINE_TRAP);
@@ -155,9 +160,10 @@ public class ClientProxy implements IProxy {
         itCol.registerItemColorHandler(ColorHandlers.ItemPlanterColor, BWMBlocks.PLANTER);
         itCol.registerItemColorHandler(ColorHandlers.ItemFoliageColor, BWMBlocks.VINE_TRAP);
         itCol.registerItemColorHandler(ColorHandlers.ItemBloodLeafColor, BWMBlocks.BLOOD_LEAVES);
-        BWMItems.getItems().forEach( item -> registerColor(itCol, item));
+        BWMItems.getItems().forEach(item -> registerColor(itCol, item));
         col.registerBlockColorHandler((state, worldIn, pos, tintIndex) -> worldIn != null && pos != null ? BiomeColorHelper.getGrassColorAtPos(worldIn, pos) : ColorizerGrass.getGrassColor(0.5D, 1.0D), BWMBlocks.DIRT_SLAB);
         itCol.registerItemColorHandler((stack, tintIndex) -> {
+            //noinspection deprecation
             IBlockState iblockstate = ((ItemBlock) stack.getItem()).getBlock().getStateFromMeta(stack.getMetadata());
             return col.colorMultiplier(iblockstate, null, null, tintIndex);
         }, BWMBlocks.DIRT_SLAB);
@@ -179,7 +185,6 @@ public class ClientProxy implements IProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityJungleSpider.class, RenderJungleSpider::new);
         RenderingRegistry.registerEntityRenderingHandler(EntityTentacle.class, RenderTentacle::new);
     }
-
 
 
     @Override
@@ -265,17 +270,17 @@ public class ClientProxy implements IProxy {
             dz *= velocity;
             IBlockState state = world.getBlockState(pos);
 
-            if(state.getMaterial() == Material.WATER) { //Water shockwave to show the range of the dynamite
-                particleManager.addEffect(new ParticleBubbleFast(world,(xRandom + x) / 2.0D, (yRandom + y) / 2.0D, (zRandom + z) / 2.0D, dx, dy, dz));
+            if (state.getMaterial() == Material.WATER) { //Water shockwave to show the range of the dynamite
+                particleManager.addEffect(new ParticleBubbleFast(world, (xRandom + x) / 2.0D, (yRandom + y) / 2.0D, (zRandom + z) / 2.0D, dx, dy, dz));
                 particleManager.addEffect(new ParticleBubbleFast(world, xRandom, yRandom, zRandom, dx, dy, dz));
-                world.spawnParticle(EnumParticleTypes.WATER_BUBBLE,pos.getX() + world.rand.nextDouble(), pos.getY() + world.rand.nextDouble(), pos.getZ() + world.rand.nextDouble(), dx, dy, dz);
+                world.spawnParticle(EnumParticleTypes.WATER_BUBBLE, pos.getX() + world.rand.nextDouble(), pos.getY() + world.rand.nextDouble(), pos.getZ() + world.rand.nextDouble(), dx, dy, dz);
             } else {
                 world.spawnParticle(EnumParticleTypes.EXPLOSION_NORMAL, (xRandom + x) / 2.0D, (yRandom + y) / 2.0D, (zRandom + z) / 2.0D, dx, dy, dz);
                 world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, xRandom, yRandom, zRandom, dx, dy, dz);
             }
 
-            if(state.getMaterial() == Material.LAVA) {
-                world.spawnParticle(EnumParticleTypes.LAVA,pos.getX() + world.rand.nextDouble(),pos.getY() + world.rand.nextDouble(), pos.getZ() + world.rand.nextDouble(),0,0,0);
+            if (state.getMaterial() == Material.LAVA) {
+                world.spawnParticle(EnumParticleTypes.LAVA, pos.getX() + world.rand.nextDouble(), pos.getY() + world.rand.nextDouble(), pos.getZ() + world.rand.nextDouble(), 0, 0, 0);
             }
         }
     }

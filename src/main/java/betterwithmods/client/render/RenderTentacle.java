@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -58,11 +59,11 @@ public class RenderTentacle extends Render<EntityTentacle> {
             GlStateManager.disableRescaleNormal();
             GlStateManager.popMatrix();
 
-            // float f7 = angler.getSwingProgress(partialTicks);
-            // float f8 = MathHelper.sin(MathHelper.sqrt(f7) * (float) Math.PI);
-            // float f9 = (angler.prevRenderYawOffset + (angler.renderYawOffset - angler.prevRenderYawOffset) * partialTicks) * 0.017453292F;
-            // double d0 = (double) MathHelper.sin(f9);
-            // double d1 = (double) MathHelper.cos(f9);
+            float f7 = angler.getSwingProgress(partialTicks);
+            float f8 = MathHelper.sin(MathHelper.sqrt(f7) * (float) Math.PI);
+            float f9 = (angler.prevRenderYawOffset + (angler.renderYawOffset - angler.prevRenderYawOffset) * partialTicks) * 0.017453292F;
+            double d0 = MathHelper.sin(f9);
+            double d1 = MathHelper.cos(f9);
             double d4;
             double d5;
             double d6;
@@ -78,9 +79,9 @@ public class RenderTentacle extends Render<EntityTentacle> {
             double d13 = entity.prevPosX + (entity.posX - entity.prevPosX) * (double) partialTicks;
             double d8 = entity.prevPosY + (entity.posY - entity.prevPosY) * (double) partialTicks + 0.25D;
             double d9 = entity.prevPosZ + (entity.posZ - entity.prevPosZ) * (double) partialTicks;
-            double d10 = (double) ((float) (d4 - d13));
+            double d10 = (float) (d4 - d13);
             double d11 = (double) ((float) (d5 - d8)) + d7;
-            double d12 = (double) ((float) (d6 - d9));
+            double d12 = (float) (d6 - d9);
             GlStateManager.disableTexture2D();
             GlStateManager.disableLighting();
             bufferbuilder.begin(3, DefaultVertexFormats.POSITION_COLOR);

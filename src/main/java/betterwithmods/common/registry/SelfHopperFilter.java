@@ -8,7 +8,7 @@ import net.minecraft.item.crafting.Ingredient;
 
 public class SelfHopperFilter implements IHopperFilter {
 
-    private Ingredient filter;
+    private final Ingredient filter;
 
     public SelfHopperFilter(ItemStack stack) {
         this(StackIngredient.fromStacks(stack));

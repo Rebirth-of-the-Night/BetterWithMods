@@ -22,6 +22,7 @@ public class BlockWoodTable extends BlockFurniture implements IMultiVariants {
         super(Material.WOOD);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         if (state.getBlock() instanceof BlockWoodTable) {
@@ -39,9 +40,10 @@ public class BlockWoodTable extends BlockFurniture implements IMultiVariants {
         for (BlockPlanks.EnumType blockplanks$enumtype : BlockPlanks.EnumType.values()) {
             variants.add("supported=false,variant=" + blockplanks$enumtype.getName());
         }
-        return variants.toArray(new String[variants.size()]);
+        return variants.toArray(new String[0]);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void addCollisionBoxToList(IBlockState state, World world, BlockPos pos, AxisAlignedBB entityBox, List<AxisAlignedBB> collidingBoxes, @Nullable Entity entity, boolean pass) {
         addCollisionBoxToList(pos, entityBox, collidingBoxes, TABLE_AABB);
@@ -53,6 +55,7 @@ public class BlockWoodTable extends BlockFurniture implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return side == EnumFacing.UP;
@@ -68,6 +71,7 @@ public class BlockWoodTable extends BlockFurniture implements IMultiVariants {
         return state.getValue(BlockPlanks.VARIANT).getMetadata();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(BlockPlanks.VARIANT, BlockPlanks.EnumType.byMetadata(meta));
@@ -78,6 +82,7 @@ public class BlockWoodTable extends BlockFurniture implements IMultiVariants {
         return new BlockStateContainer(this, SUPPORTED, BlockPlanks.VARIANT);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return face == EnumFacing.DOWN ? BlockFaceShape.CENTER : (face == EnumFacing.UP ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED);

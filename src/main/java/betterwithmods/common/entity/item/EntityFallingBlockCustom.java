@@ -5,6 +5,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 public class EntityFallingBlockCustom extends EntityFallingBlock {
+    @SuppressWarnings("unused")
     public EntityFallingBlockCustom(World worldIn) {
         super(worldIn);
     }

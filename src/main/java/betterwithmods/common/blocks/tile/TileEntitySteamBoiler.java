@@ -21,9 +21,10 @@ public class TileEntitySteamBoiler extends TileEntity implements ITickable, ISte
 
     private int heatUnits = 0;
     private boolean isActive = false;
+    private final int heatingProgress = 0;
     private byte update = 0;
-    private FluidTankRestricted water = new FluidTankRestricted(new FluidStack(FluidRegistry.WATER, 4000), 4000);
-    private FluidTankRestricted steam = new FluidTankRestricted(new FluidStack(BWFluidRegistry.STEAM, 4000), 4000);
+    private final FluidTankRestricted water = new FluidTankRestricted(new FluidStack(FluidRegistry.WATER, 4000), 4000);
+    private final FluidTankRestricted steam = new FluidTankRestricted(new FluidStack(BWFluidRegistry.STEAM, 4000), 4000);
 
     @Override
     public void update() {
@@ -78,8 +79,8 @@ public class TileEntitySteamBoiler extends TileEntity implements ITickable, ISte
     public void calculateHeatUnits() {
         BlockPos pos = this.pos.offset(EnumFacing.DOWN);
         int heat = 0;
-        BWMHeatRegistry.HeatSource source = BWMHeatRegistry.get(world,pos);
-        if(source != null)
+        BWMHeatRegistry.HeatSource source = BWMHeatRegistry.get(world, pos);
+        if (source != null)
             heat = source.getHeat();
         if (heat > 0) {
             for (int x = -1; x < 2; x++) {
@@ -87,7 +88,7 @@ public class TileEntitySteamBoiler extends TileEntity implements ITickable, ISte
                     if (x == 0 && z == 0)
                         continue;
                     BlockPos check = pos.add(x, 0, z);
-                    heat += BWMHeatRegistry.getHeat(world,check);
+                    heat += BWMHeatRegistry.getHeat(world, pos);
                 }
             }
         }

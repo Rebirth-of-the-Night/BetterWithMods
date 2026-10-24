@@ -1,12 +1,12 @@
 package betterwithmods.api.block;
 
-/**
- * This class was created by <williewillus>. It's distributed as
- * part of the Botania Mod. Get the Source Code in github:
- * https://github.com/Vazkii/Botania
- * <p>
- * Botania is Open Source and distributed under the
- * Botania License: http://botaniamod.net/license.php
+/*
+  This class was created by <williewillus>. It's distributed as
+  part of the Botania Mod. Get the Source Code in github:
+  https://github.com/Vazkii/Botania
+  <p>
+  Botania is Open Source and distributed under the
+  Botania License: http://botaniamod.net/license.php
  */
 
 import com.google.common.base.Function;
@@ -32,7 +32,7 @@ public class PropertyObject<T> implements IUnlistedProperty<T> {
     }
 
     public PropertyObject(String name, Class<T> clazz) {
-        this(name, clazz, Predicates.alwaysTrue(), input -> Objects.toString(input));
+        this(name, clazz, Predicates.alwaysTrue(), Objects::toString);
     }
 
     @Override

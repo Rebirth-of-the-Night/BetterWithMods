@@ -14,7 +14,7 @@ import java.util.List;
 
 public class ItemBark extends Item implements IMultiLocations {
 
-    public static List<String> barks = Lists.newArrayList("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "bloody");
+    public static final List<String> barks = Lists.newArrayList("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "bloody");
 
     public ItemBark() {
         super();
@@ -35,10 +35,10 @@ public class ItemBark extends Item implements IMultiLocations {
     @Override
     public String[] getLocations() {
         ArrayList<String> locations = new ArrayList<>();
-        for (int i = 0; i < barks.size(); i++) {
-            locations.add("bark_" + barks.get(i));
+        for (String bark : barks) {
+            locations.add("bark_" + bark);
         }
-        return locations.toArray(new String[locations.size()]);
+        return locations.toArray(new String[0]);
     }
 
     @Override

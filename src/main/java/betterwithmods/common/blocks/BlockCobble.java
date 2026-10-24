@@ -29,7 +29,7 @@ public class BlockCobble extends Block implements IMultiVariants {
 
     @Override
     public String[] getVariants() {
-        return new String[] {"type=granite", "type=diorite", "type=andesite"};
+        return new String[]{"type=granite", "type=diorite", "type=andesite"};
     }
 
     @Override
@@ -43,11 +43,13 @@ public class BlockCobble extends Block implements IMultiVariants {
             items.add(new ItemStack(this, 1, type.ordinal()));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public MapColor getMapColor(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         return state.getValue(TYPE).getColor();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return getDefaultState().withProperty(TYPE, EnumCobbleType.byType(meta));
@@ -63,17 +65,17 @@ public class BlockCobble extends Block implements IMultiVariants {
         return new BlockStateContainer(this, TYPE);
     }
 
-    public static enum EnumCobbleType implements IStringSerializable {
+    public enum EnumCobbleType implements IStringSerializable {
         GRANITE("granite", MapColor.DIRT),
         DIORITE("diorite", MapColor.QUARTZ),
         ANDESITE("andesite", MapColor.STONE);
 
-        private String name;
-        private MapColor color;
+        private final String name;
+        private final MapColor color;
 
         private static final EnumCobbleType[] TYPES = values();
 
-        private EnumCobbleType(String name, MapColor color) {
+        EnumCobbleType(String name, MapColor color) {
             this.name = name;
             this.color = color;
         }

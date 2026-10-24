@@ -73,17 +73,16 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
 
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ) {
-        if (world.isRemote)
-            return true;
-        else {
+        if (world.isRemote) {
+        } else {
             if (!state.getValue(ACTIVE)) {
                 world.setBlockState(pos, state.withProperty(ACTIVE, true));
                 world.playSound(null, pos, state.getMaterial() == Material.IRON ? BWSounds.METALCHIME : BWSounds.WOODCHIME, SoundCategory.BLOCKS, 0.4F, 1.0F);
                 for (EnumFacing facing : EnumFacing.VALUES)
                     world.notifyNeighborsOfStateChange(pos.offset(facing), this, false);
             }
-            return true;
         }
+        return true;
     }
 
     @Override
@@ -96,11 +95,13 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         return 20;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
@@ -125,6 +126,7 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         if (!canPlaceBlockAt(world, pos)) {
@@ -135,11 +137,13 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return CHIME_AABB;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     @Nullable
     public AxisAlignedBB getCollisionBoundingBox(IBlockState blockState, IBlockAccess worldIn, BlockPos pos) {
@@ -195,11 +199,13 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getStrongPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return getWeakPower(state, world, pos, side);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getWeakPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing facing) {
         if (state.getValue(ACTIVE))
@@ -207,6 +213,7 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean canProvidePower(IBlockState state) {
         return true;
@@ -218,6 +225,7 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         return meta + (state.getValue(ACTIVE) ? 8 : 0);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean active = meta > 7;
@@ -226,6 +234,7 @@ public class BlockChime extends BWMBlock implements IMultiVariants {
         return this.getDefaultState().withProperty(ACTIVE, active).withProperty(BlockPlanks.VARIANT, BlockPlanks.EnumType.byMetadata(meta));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return BlockFaceShape.UNDEFINED;

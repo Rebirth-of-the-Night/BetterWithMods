@@ -18,7 +18,7 @@ import java.util.Map;
  * Created by primetoxinz on 5/24/17.
  */
 public class CompatModule extends Module {
-    private HashMap<String, String> compatRegistry = Maps.newHashMap();
+    private final HashMap<String, String> compatRegistry = Maps.newHashMap();
 
     public void registerCompatFeature(String modid, String clazz) {
         compatRegistry.put(modid, clazz);
@@ -62,15 +62,16 @@ public class CompatModule extends Module {
             String classPath = feature.getValue();
             if (isLoaded(modId)) try {
                 registerFeature(Class.forName(classPath).asSubclass(CompatFeature.class).newInstance());
-                BWMod.logger.info(" [BWM] Successfully load compat for " + modId);
-            } catch (ExceptionInInitializerError | InstantiationException | ClassNotFoundException | IllegalAccessException ignore) {
-                BWMod.logger.info(" [BWM] Compatibility class " + classPath + " could not be loaded. Report this!");
+                BWMod.logger.info(" [BWM] Successfully load compat for {}", modId);
+            } catch (ExceptionInInitializerError | InstantiationException | ClassNotFoundException |
+                     IllegalAccessException ignore) {
+                BWMod.logger.info(" [BWM] Compatibility class {} could not be loaded. Report this!", classPath);
             }
         }
     }
 
     private boolean isLoaded(String modId) {
-        return loadPropBool(modId.toLowerCase() + "_compat", String.format("Requires %s to be installed" ,modId), true) && Loader.isModLoaded(modId);
+        return loadPropBool(modId.toLowerCase() + "_compat", String.format("Requires %s to be installed", modId), true) && Loader.isModLoaded(modId);
     }
 
     public ItemStack getItem(String location) {

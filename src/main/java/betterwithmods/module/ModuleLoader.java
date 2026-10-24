@@ -37,12 +37,12 @@ import java.util.function.Consumer;
 
 public final class ModuleLoader {
 
-    public static Map<Class<? extends Module>, Module> moduleInstances = Maps.newHashMap();
-    public static Map<Class<? extends Feature>, Feature> featureInstances = Maps.newHashMap();
+    public static final Map<Class<? extends Module>, Module> moduleInstances = Maps.newHashMap();
+    public static final Map<Class<? extends Feature>, Feature> featureInstances = Maps.newHashMap();
     public static List<Module> enabledModules;
     public static Configuration config;
     public static File configFile;
-    private static List<Class<? extends Module>> moduleClasses;
+    private static final List<Class<? extends Module>> moduleClasses;
 
     static {
         moduleClasses = Lists.newArrayList();
@@ -64,10 +64,10 @@ public final class ModuleLoader {
 
         setupConfig(event);
 
-        forEachModule(module -> BWMod.logger.info("[BWM] Module " + module.name + " is " + (module.enabled ? "enabled" : "disabled")));
+        forEachModule(module -> BWMod.logger.info("[BWM] Module {} is {}", module.name, module.enabled ? "enabled" : "disabled"));
         enabledModules.sort(Comparator.comparingInt(Module::getPriority));
         forEachEnabled(module -> {
-            BWMod.logger.info("[BWM] Module PreInit : " + module.name);
+            BWMod.logger.info("[BWM] Module PreInit : {}", module.name);
             module.preInit(event);
         });
 
@@ -150,13 +150,12 @@ public final class ModuleLoader {
             config.save();
     }
 
-    @SuppressWarnings("unchecked")
     public static boolean isModuleEnabled(String name) {
         try {
-            Class<? extends Module> clazz = (Class<? extends Module>) Class.forName(name);
+            Class clazz = Class.forName(name);
             return isModuleEnabled(clazz);
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (ClassNotFoundException e) {
+            BWMod.logger.error("Module {} not found", name);
         }
         return false;
     }
@@ -181,13 +180,12 @@ public final class ModuleLoader {
         return getFeature(name) != null;
     }
 
-    @SuppressWarnings("unchecked")
     public static boolean isFeatureEnabled(String clazzName) {
         try {
-            Class<? extends Feature> clazz = (Class<? extends Feature>) Class.forName(clazzName);
+            Class clazz = Class.forName(clazzName);
             return isFeatureEnabled(clazz);
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            BWMod.logger.error("Feature {} not found", clazzName);
         }
         return false;
     }

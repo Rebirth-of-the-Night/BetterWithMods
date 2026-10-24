@@ -66,8 +66,7 @@ public class BWMAttributes {
         return Arrays.stream(stringList).map(PotionTemplate::deserialize).toArray(PotionTemplate[]::new);
     }
 
-    @SuppressWarnings("unchecked")
-    public static <T extends Number & Comparable<?>> Range<T> getRange(String category, String penalty, String desc, Range<T> defaultValue) {
+    public static <T extends Number & Comparable> Range<T> getRange(String category, String penalty, String desc, Range<T> defaultValue) {
         if (isCustom(category)) {
             Number max = defaultValue.getMaximum(), min = defaultValue.getMinimum();
             if (max instanceof Float) {

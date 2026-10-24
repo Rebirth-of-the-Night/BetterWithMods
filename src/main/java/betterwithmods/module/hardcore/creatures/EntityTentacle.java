@@ -22,7 +22,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.util.List;
 
 public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData {
-    private static final DataParameter<Integer> DATA_HOOKED_ENTITY = EntityDataManager.<Integer>createKey(net.minecraft.entity.projectile.EntityFishHook.class, DataSerializers.VARINT);
+    private static final DataParameter<Integer> DATA_HOOKED_ENTITY = EntityDataManager.createKey(net.minecraft.entity.projectile.EntityFishHook.class, DataSerializers.VARINT);
     private boolean inGround;
     private int ticksInGround;
     private EntityLivingBase angler;
@@ -57,16 +57,16 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
         double anglerZ = this.angler.prevPosZ + (this.angler.posZ - this.angler.prevPosZ);
 
         this.setLocationAndAngles(anglerX, anglerY, anglerZ, f1, f);
-        this.motionX = (double) (-f3);
-        this.motionY = (double) MathHelper.clamp(-(f5 / f4), -5.0F, 5.0F);
-        this.motionZ = (double) (-f2);
+        this.motionX = -f3;
+        this.motionY = MathHelper.clamp(-(f5 / f4), -5.0F, 5.0F);
+        this.motionZ = -f2;
         float f6 = MathHelper.sqrt(this.motionX * this.motionX + this.motionY * this.motionY + this.motionZ * this.motionZ);
         this.motionX *= 0.6D / (double) f6 + 0.5D + this.rand.nextGaussian() * 0.0045D;
         this.motionY *= 0.6D / (double) f6 + 0.5D + this.rand.nextGaussian() * 0.0045D;
         this.motionZ *= 0.6D / (double) f6 + 0.5D + this.rand.nextGaussian() * 0.0045D;
         float f7 = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
         this.rotationYaw = (float) (MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
-        this.rotationPitch = (float) (MathHelper.atan2(this.motionY, (double) f7) * (180D / Math.PI));
+        this.rotationPitch = (float) (MathHelper.atan2(this.motionY, f7) * (180D / Math.PI));
         this.prevRotationYaw = this.rotationYaw;
         this.prevRotationPitch = this.rotationPitch;
     }
@@ -145,7 +145,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
                             this.currentState = State.FLYING;
                         } else {
                             this.posX = this.caughtEntity.posX;
-                            double d2 = (double) this.caughtEntity.height;
+                            double d2 = this.caughtEntity.height;
                             this.posY = this.caughtEntity.getEntityBoundingBox().minY + d2 * 0.8D;
                             this.posZ = this.caughtEntity.posZ;
                             this.setPosition(this.posX, this.posY, this.posZ);
@@ -174,7 +174,7 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
         float f = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
         this.rotationYaw = (float) (MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
 
-        for (this.rotationPitch = (float) (MathHelper.atan2(this.motionY, (double) f) * (180D / Math.PI)); this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F) {
+        for (this.rotationPitch = (float) (MathHelper.atan2(this.motionY, f) * (180D / Math.PI)); this.rotationPitch - this.prevRotationPitch < -180.0F; this.prevRotationPitch -= 360.0F) {
         }
 
         while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
@@ -299,13 +299,6 @@ public class EntityTentacle extends Entity implements IEntityAdditionalSpawnData
      */
     protected boolean canTriggerWalking() {
         return false;
-    }
-
-    /**
-     * Will get destroyed next tick.
-     */
-    public void setDead() {
-        super.setDead();
     }
 
     public EntityLivingBase getAngler() {

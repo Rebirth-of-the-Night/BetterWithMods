@@ -6,8 +6,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import javax.annotation.Nonnull;
 import java.util.List;
 
-public abstract class PenaltyHandler<T extends Number & Comparable<T>, P extends Penalty<T>> {
-    protected List<P> penalties = Lists.newArrayList();
+public abstract class PenaltyHandler<T extends Number & Comparable, P extends Penalty<T>> {
+    protected final List<P> penalties = Lists.newArrayList();
     private P defaultPenalty;
 
     public PenaltyHandler() {
@@ -30,7 +30,7 @@ public abstract class PenaltyHandler<T extends Number & Comparable<T>, P extends
     public abstract P getPenalty(EntityPlayer player);
 
     public P getMostSevere() {
-        return penalties.stream().max((a,b) -> Float.compare(a.getSeverity(), b.getSeverity())).orElse(null);
+        return penalties.stream().max((a, b) -> Float.compare(a.getSeverity(), b.getSeverity())).orElse(null);
     }
 
     public boolean isDisplayed() {

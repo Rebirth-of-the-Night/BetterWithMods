@@ -1,6 +1,7 @@
 package betterwithmods.module.compat.multipart;
 
 import betterwithmods.module.gameplay.miniblocks.ItemMini;
+import betterwithmods.module.gameplay.miniblocks.blocks.BlockMini;
 import betterwithmods.module.gameplay.miniblocks.blocks.BlockSiding;
 import betterwithmods.module.gameplay.miniblocks.orientations.SidingOrientation;
 import betterwithmods.module.gameplay.miniblocks.tiles.TileMini;
@@ -22,7 +23,7 @@ import net.minecraft.world.World;
 
 public class MultipartSiding implements IMultipart {
 
-    private BlockSiding siding;
+    private final BlockSiding siding;
 
     public MultipartSiding(BlockSiding siding) {
         this.siding = siding;
@@ -49,6 +50,7 @@ public class MultipartSiding implements IMultipart {
     public IPartSlot getSlotFromWorld(IBlockAccess world, BlockPos pos, IBlockState state) {
         TileEntity tile = world.getTileEntity(pos);
         if (tile instanceof TileMini) {
+            BlockMini mini = (BlockMini) state.getBlock();
             SidingOrientation orientation = (SidingOrientation) ((TileMini) tile).getOrientation();
             return EnumFaceSlot.fromFace(orientation.getFacing());
         }

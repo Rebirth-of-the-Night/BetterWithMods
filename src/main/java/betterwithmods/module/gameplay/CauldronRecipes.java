@@ -135,37 +135,37 @@ public class CauldronRecipes extends Feature {
 
 
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                new OreIngredient("dustSulfur"),
-                new OreIngredient("dustSaltpeter"),
-                new OreIngredient("dustCarbon")),
+                        new OreIngredient("dustSulfur"),
+                        new OreIngredient("dustSaltpeter"),
+                        new OreIngredient("dustCarbon")),
                 new ItemStack(Items.GUNPOWDER, 2));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                new OreIngredient("gunpowder"),
-                cord),
+                        new OreIngredient("gunpowder"),
+                        cord),
                 ItemMaterial.getMaterial(ItemMaterial.EnumMaterial.FUSE));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                StackIngredient.fromStacks(BlockAesthetic.getStack(BlockAesthetic.EnumType.CHOPBLOCKBLOOD, 4)),
-                new OreIngredient("soap")),
+                        StackIngredient.fromStacks(BlockAesthetic.getStack(BlockAesthetic.EnumType.CHOPBLOCKBLOOD, 4)),
+                        new OreIngredient("soap")),
                 BlockAesthetic.getStack(BlockAesthetic.EnumType.CHOPBLOCK, 4));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                StackIngredient.fromStacks(new ItemStack(Blocks.STICKY_PISTON, 4)),
-                new OreIngredient("soap")),
+                        StackIngredient.fromStacks(new ItemStack(Blocks.STICKY_PISTON, 4)),
+                        new OreIngredient("soap")),
                 new ItemStack(Blocks.PISTON, 4));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                new OreIngredient("meatFish"),
-                StackIngredient.fromItem(Items.MILK_BUCKET),
-                StackIngredient.fromStacks(new ItemStack(Items.BOWL, 2))),
+                        new OreIngredient("meatFish"),
+                        StackIngredient.fromItem(Items.MILK_BUCKET),
+                        StackIngredient.fromStacks(new ItemStack(Items.BOWL, 2))),
                 new ItemStack(BWMItems.CHOWDER, 2));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                new OreIngredient("meatChicken"),
-                new OreIngredient("cookedCarrot"),
-                new OreIngredient("cookedPotato"),
-                StackIngredient.fromStacks(new ItemStack(Items.BOWL, 3))),
+                        new OreIngredient("meatChicken"),
+                        new OreIngredient("cookedCarrot"),
+                        new OreIngredient("cookedPotato"),
+                        StackIngredient.fromStacks(new ItemStack(Items.BOWL, 3))),
                 new ItemStack(BWMItems.CHICKEN_SOUP, 3));
         BWRegistry.CAULDRON.addUnstokedRecipe(Lists.newArrayList(
-                new OreIngredient("foodCocoapowder"),
-                StackIngredient.fromItem(Items.SUGAR),
-                StackIngredient.fromItem(Items.MILK_BUCKET)),
+                        new OreIngredient("foodCocoapowder"),
+                        StackIngredient.fromItem(Items.SUGAR),
+                        StackIngredient.fromItem(Items.MILK_BUCKET)),
                 new ItemStack(BWMItems.CHOCOLATE, 2)
         );
 

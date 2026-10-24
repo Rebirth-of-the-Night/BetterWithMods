@@ -7,13 +7,12 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import javax.annotation.Nonnull;
 
 public class BWMessage implements IMessage {
-    protected static <T> T readData(ByteBuf buf, Class<T> type) {
-        return (T) MessageDataHandler.getHandler(type).read(buf);
+    protected static <DataType> DataType readData(ByteBuf buf, Class type) {
+        return (DataType) MessageDataHandler.getHandler(type).read(buf);
     }
 
-    @SuppressWarnings("unchecked")
-    protected static <T> void writeData(@Nonnull ByteBuf buf, T data) {
-        MessageDataHandler.getHandler((Class<T>) data.getClass()).write(buf, data);
+    protected static <DataType> void writeData(@Nonnull ByteBuf buf, DataType data) {
+        MessageDataHandler.getHandler(data.getClass()).write(buf, data);
     }
 
     @Override

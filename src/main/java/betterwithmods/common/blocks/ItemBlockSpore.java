@@ -20,7 +20,7 @@ public class ItemBlockSpore extends ItemBlock {
 
     @Override
     public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, BlockPos pos, EnumFacing side, float hitX, float hitY, float hitZ, IBlockState newState) {
-        if(!world.provider.isNether())
+        if (!world.provider.isNether())
             return false;
         return super.placeBlockAt(stack, player, world, pos, side, hitX, hitY, hitZ, newState);
     }

@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
+@SuppressWarnings("EmptyMethod")
 public class Feature {
 
     public Module module;
@@ -151,7 +152,8 @@ public class Feature {
     }
 
     public static void registerTile(Class<? extends TileEntity> clazz, String key) {
-        GameRegistry.registerTileEntity(clazz, new ResourceLocation(BWMod.MODID, key));
+        //noinspection deprecation
+        GameRegistry.registerTileEntity(clazz, BWMod.MODID + key);
     }
 
     public static IRecipe registerHardcoreRecipe(String ID, IRecipe recipe) {

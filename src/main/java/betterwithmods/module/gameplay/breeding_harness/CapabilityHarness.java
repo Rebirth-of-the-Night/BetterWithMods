@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 public class CapabilityHarness implements ICapabilitySerializable<NBTTagCompound> {
 
     @CapabilityInject(CapabilityHarness.class)
-    public static Capability<CapabilityHarness> HARNESS_CAPABILITY = null;
+    public static final Capability<CapabilityHarness> HARNESS_CAPABILITY = null;
 
     public CapabilityHarness() {
     }
@@ -38,7 +38,7 @@ public class CapabilityHarness implements ICapabilitySerializable<NBTTagCompound
     @Nullable
     @Override
     public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
-        if(hasCapability(capability,facing))
+        if (hasCapability(capability, facing))
             return HARNESS_CAPABILITY.cast(this);
         return null;
     }

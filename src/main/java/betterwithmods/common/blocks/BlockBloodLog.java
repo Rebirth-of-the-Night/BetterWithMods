@@ -34,7 +34,7 @@ public class BlockBloodLog extends BlockLog {
 
     @Override
     public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
-        world.playSound(null, pos, SoundEvents.ENTITY_GHAST_HURT, SoundCategory.BLOCKS, 1f,0.2f);
+        world.playSound(null, pos, SoundEvents.ENTITY_GHAST_HURT, SoundCategory.BLOCKS, 1f, 0.2f);
         return super.removedByPlayer(state, world, pos, player, willHarvest);
     }
 
@@ -62,8 +62,7 @@ public class BlockBloodLog extends BlockLog {
     @Override
     public IBlockState getStateFromMeta(int meta) {
         IBlockState state = this.getDefaultState().withProperty(EXPANDABLE, (meta & 3) % 4 == 1);
-        switch (meta & 12)
-        {
+        switch (meta & 12) {
             case 0:
                 state = state.withProperty(LOG_AXIS, BlockLog.EnumAxis.Y);
                 break;
@@ -83,15 +82,14 @@ public class BlockBloodLog extends BlockLog {
     public int getMetaFromState(IBlockState state) {
         int meta = state.getValue(EXPANDABLE) ? 1 : 0;
 
-        switch (state.getValue(LOG_AXIS))
-        {
+        switch (state.getValue(LOG_AXIS)) {
             case X:
                 meta |= 4;
                 break;
             case Z:
                 meta |= 8;
                 break;
-            default:
+            case NONE:
                 meta |= 12;
         }
         return meta;

@@ -8,7 +8,7 @@ import net.minecraftforge.common.capabilities.CapabilityInject;
 
 public class PollutionCapability {
     @CapabilityInject(IPollutant.class)
-    public static Capability<IPollutant> POLLUTION = null;
+    public static final Capability<IPollutant> POLLUTION = null;
 
     public static class Impl implements Capability.IStorage<IPollutant> {
         @Override

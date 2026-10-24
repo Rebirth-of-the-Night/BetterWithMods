@@ -1,5 +1,6 @@
 package betterwithmods.module.hardcore.world;
 
+import betterwithmods.BWMod;
 import betterwithmods.module.hardcore.world.spawn.HCSpawn;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
@@ -38,7 +39,7 @@ public class DebugCommand extends CommandBase {
                 }
                 writer.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                BWMod.logger.error("Error writing to file", e);
             }
 
         }).start();

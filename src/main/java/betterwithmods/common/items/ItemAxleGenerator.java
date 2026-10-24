@@ -48,6 +48,7 @@ public class ItemAxleGenerator extends Item implements IMultiLocations {
     public String[] getLocations() {
         return names;
     }
+
     @SideOnly(Side.CLIENT)
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
@@ -245,8 +246,7 @@ public class ItemAxleGenerator extends Item implements IMultiLocations {
                 return false;
         }
         if (zP == -4 || zP == 4) {
-            if (!vertCheck(world, pos, EnumFacing.Axis.Z, zP < 0))
-                return false;
+            return vertCheck(world, pos, EnumFacing.Axis.Z, zP < 0);
         }
         return true;
     }
@@ -269,7 +269,7 @@ public class ItemAxleGenerator extends Item implements IMultiLocations {
     private boolean checkForSupportingAxles(World world, BlockPos pos) {
         for (int i = -3; i <= 3; i++) {
             BlockPos target = pos.add(0, i, 0);
-            IAxle axle = BWMAPI.IMPLEMENTATION.getAxle(world,target,EnumFacing.UP);
+            IAxle axle = BWMAPI.IMPLEMENTATION.getAxle(world, target, EnumFacing.UP);
             if (axle == null) return false;
             if (axle.getAxis() != EnumFacing.Axis.Y) return false;
         }

@@ -66,7 +66,7 @@ public class TurntableRecipes extends Feature {
         public boolean rotate(World world, BlockPos pos, Rotation rotation) {
             IBlockState state = world.getBlockState(pos);
             Block block = state.getBlock();
-            return block.rotateBlock(world,pos, EnumFacing.UP);
+            return block.rotateBlock(world, pos, EnumFacing.UP);
         }
     }
 }

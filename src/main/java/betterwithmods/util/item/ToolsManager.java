@@ -1,10 +1,13 @@
 package betterwithmods.util.item;
 
+import betterwithmods.util.ReflectionLib;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.*;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.Collections;
+import java.util.Set;
 
 /**
  * Set of methods dealing with ItemTools.
@@ -39,8 +42,14 @@ public final class ToolsManager {
         }
     }
 
+    public static Set<Block> getEffectiveBlocks(ItemTool tool) {
+        //noinspection deprecation
+        return ReflectionHelper.getPrivateValue(ItemTool.class, tool, ReflectionLib.ITEMTOOL_EFFECTIVE_BLOCKS);
+    }
+
     public static void setToolAsEffectiveAgainst(ItemTool tool, Block... blocks) {
-        Collections.addAll(tool.effectiveBlocks, blocks);
+        Set<Block> effectiveOn = getEffectiveBlocks(tool);
+        Collections.addAll(effectiveOn, blocks);
     }
 
     //Potential to crash if tool material is improperly assigned?

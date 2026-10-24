@@ -40,7 +40,7 @@ import java.util.Random;
 public class HCEnchanting extends Feature {
     private static final HashMap<Class<? extends EntityLivingBase>, ScrollDrop> SCROLL_DROPS = Maps.newHashMap();
 
-    private static Map<Enchantment, Integer> LEVEL_OVERRIDE = Maps.newHashMap();
+    private static final Map<Enchantment, Integer> LEVEL_OVERRIDE = Maps.newHashMap();
     private static double dropChance, lootingDropBonus;
     private static boolean fuckMending;
     private static boolean steelRequiresInfernal;
@@ -186,7 +186,6 @@ public class HCEnchanting extends Feature {
                 new EntityVillager.PriceInfo(10, 20), ItemArcaneScroll.getScrollWithEnchant(Enchantments.LUCK_OF_THE_SEA));
 
 
-
         addVillagerTrade("minecraft:butcher", 0, 5, sharpness);
         addVillagerTrade("minecraft:farmer", 0, 5, looting);
         addVillagerTrade("minecraft:smith", 2, 5, unbreaking);
@@ -252,7 +251,7 @@ public class HCEnchanting extends Feature {
     }
 
     public static class TradeList implements EntityVillager.ITradeList {
-        private List<MerchantRecipe> recipes;
+        private final List<MerchantRecipe> recipes;
 
         public TradeList(MerchantRecipe... recipes) {
             this.recipes = Lists.newArrayList(recipes);
@@ -267,11 +266,11 @@ public class HCEnchanting extends Feature {
 
     public static class PricedTradeList implements EntityVillager.ITradeList {
         @Nonnull
-        private ItemStack input;
+        private final ItemStack input;
         @Nonnull
-        private EntityVillager.PriceInfo info;
+        private final EntityVillager.PriceInfo info;
         @Nonnull
-        private ItemStack output;
+        private final ItemStack output;
 
         public PricedTradeList(@Nonnull ItemStack input, @Nonnull EntityVillager.PriceInfo info, @Nonnull ItemStack output) {
             this.input = input;

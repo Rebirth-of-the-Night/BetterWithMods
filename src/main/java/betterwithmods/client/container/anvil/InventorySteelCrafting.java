@@ -8,9 +8,9 @@ import net.minecraftforge.items.IItemHandler;
 
 public class InventorySteelCrafting extends InventoryCrafting {
 
-    public TileEntitySteelAnvil craft;
-    public Container container;
-    private IItemHandler handler;
+    public final TileEntitySteelAnvil craft;
+    public final Container container;
+    private final IItemHandler handler;
 
     public InventorySteelCrafting(Container container, TileEntitySteelAnvil te) {
         super(container, 4, 4);
@@ -45,17 +45,15 @@ public class InventorySteelCrafting extends InventoryCrafting {
                 itemstack = stack.copy();
                 stack = ItemStack.EMPTY;
                 craft.setInventorySlotContents(slot, ItemStack.EMPTY);
-                this.container.onCraftMatrixChanged(this);
-                return itemstack;
             } else {
                 itemstack = stack.splitStack(decrement);
                 if (stack.getCount() == 0) {
                     stack = ItemStack.EMPTY;
                     craft.setInventorySlotContents(slot, ItemStack.EMPTY);
                 }
-                this.container.onCraftMatrixChanged(this);
-                return itemstack;
             }
+            this.container.onCraftMatrixChanged(this);
+            return itemstack;
         } else {
             return null;
         }

@@ -83,7 +83,7 @@ public class EntityDynamite extends Entity implements IProjectile {
 
     public int getMaxFuse() {
         Item item = getDynamiteStack().getItem();
-        if(item instanceof ItemDynamite)
+        if (item instanceof ItemDynamite)
             return ((ItemDynamite) item).getFuseTime();
         return 1;
     }
@@ -107,14 +107,14 @@ public class EntityDynamite extends Entity implements IProjectile {
     @Override
     protected void dealFireDamage(int amount) {
         super.dealFireDamage(amount);
-        if(getFuse() <= 0)
+        if (getFuse() <= 0)
             setFuse(50);
     }
 
     @Override
     public void setFire(int seconds) { //Both? Both is good.
         super.setFire(seconds);
-        if(getFuse() <= 0)
+        if (getFuse() <= 0)
             setFuse(50);
     }
 
@@ -129,12 +129,10 @@ public class EntityDynamite extends Entity implements IProjectile {
 
         boolean flag1 = this.isWet();
 
-        if (this.world.isFlammableWithin(this.getEntityBoundingBox().shrink(0.001D)))
-        {
+        if (this.world.isFlammableWithin(this.getEntityBoundingBox().shrink(0.001D))) {
             this.dealFireDamage(1);
 
-            if (!flag1)
-            {
+            if (!flag1) {
                 this.setFire(8);
             }
         }
@@ -173,8 +171,7 @@ public class EntityDynamite extends Entity implements IProjectile {
                     explode();
                 }
                 this.setDead();
-            }
-            else {
+            } else {
                 setFuse(fuse);
             }
         } else {
@@ -192,13 +189,11 @@ public class EntityDynamite extends Entity implements IProjectile {
         vec3d1 = new Vec3d(this.posX, this.posY, this.posZ);
         vec3d = new Vec3d(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
 
-        if (raytraceresult != null)
-        {
+        if (raytraceresult != null) {
             vec3d = new Vec3d(raytraceresult.hitVec.x, raytraceresult.hitVec.y, raytraceresult.hitVec.z);
         }
 
-        if (raytraceresult != null && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, raytraceresult))
-        {
+        if (raytraceresult != null && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, raytraceresult)) {
             this.onImpact(raytraceresult);
         }
 
@@ -206,17 +201,15 @@ public class EntityDynamite extends Entity implements IProjectile {
 
         float f1 = 0.999F;
 
-        if (this.isInWater())
-        {
+        if (this.isInWater()) {
             f1 = 0.6F;
         }
 
-        this.motionX *= (double)f1;
-        this.motionY *= (double)f1;
-        this.motionZ *= (double)f1;
+        this.motionX *= f1;
+        this.motionY *= f1;
+        this.motionZ *= f1;
 
-        if (!this.hasNoGravity())
-        {
+        if (!this.hasNoGravity()) {
             this.motionY -= 0.05000000074505806D;
         }
 
@@ -232,9 +225,9 @@ public class EntityDynamite extends Entity implements IProjectile {
     }
 
     protected void onImpact(RayTraceResult result) {
-        if(result.typeOfHit == RayTraceResult.Type.BLOCK) {
+        if (result.typeOfHit == RayTraceResult.Type.BLOCK) {
             double speed = motionX * motionX + motionY * motionY + motionZ * motionZ;
-            if(speed > 0.1) {
+            if (speed > 0.1) {
                 switch (result.sideHit) {
                     case DOWN:
                     case UP:
@@ -299,14 +292,14 @@ public class EntityDynamite extends Entity implements IProjectile {
 
     public void explode() {
         Item item = getDynamiteStack().getItem();
-        if(item instanceof ItemDynamite) {
+        if (item instanceof ItemDynamite) {
             ((ItemDynamite) item).explode(this);
         }
 
     }
 
     public void redneckFishing(BlockPos center, Iterable<BlockPos> set, float chance) {
-        if(!isWaterBlock(center))
+        if (!isWaterBlock(center))
             return;
         for (BlockPos pos : set) {
             if (isWaterBlock(pos) && this.rand.nextFloat() < chance) {
@@ -315,6 +308,7 @@ public class EntityDynamite extends Entity implements IProjectile {
         }
     }
 
+    @SuppressWarnings("DeprecatedIsStillUsed")
     @Deprecated
     private boolean isWaterBlock(BlockPos pos) {
         Block block = this.getEntityWorld().getBlockState(pos).getBlock();

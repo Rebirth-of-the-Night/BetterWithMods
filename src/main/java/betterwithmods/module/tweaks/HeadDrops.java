@@ -49,7 +49,7 @@ public class HeadDrops extends Feature {
     }
 
 
-    private static IngredientTool BATTLE_AXE = new IngredientTool(stack -> stack.getItem().equals(BWMItems.STEEL_BATTLEAXE), new ItemStack(BWMItems.STEEL_BATTLEAXE));
+    private static final IngredientTool BATTLE_AXE = new IngredientTool(stack -> stack.getItem().equals(BWMItems.STEEL_BATTLEAXE), new ItemStack(BWMItems.STEEL_BATTLEAXE));
 
     private static boolean isBattleAxe(DamageSource source) {
         if (source != null && source.getImmediateSource() != null) {

@@ -1,14 +1,14 @@
 package betterwithmods.common.blocks.tile;
 
-/**
- * This class was created by <Vazkii>. It's distributed as
- * part of the Botania Mod. Get the Source Code in github:
- * https://github.com/Vazkii/Botania
- * <p>
- * Botania is Open Source and distributed under the
- * Botania License: http://botaniamod.net/license.php
- * <p>
- * File Created @ [Jun 7, 2014, 2:21:28 PM (GMT)]
+/*
+  This class was created by <Vazkii>. It's distributed as
+  part of the Botania Mod. Get the Source Code in github:
+  https://github.com/Vazkii/Botania
+  <p>
+  Botania is Open Source and distributed under the
+  Botania License: http://botaniamod.net/license.php
+  <p>
+  File Created @ [Jun 7, 2014, 2:21:28 PM (GMT)]
  */
 
 
@@ -90,12 +90,12 @@ public class TileKiln extends TileBasic {
         return compound;
     }
 
-    @SuppressWarnings("deprecation")
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);
         Block b = Block.getBlockFromName(compound.getString(TAG_CAMO));
         if (b != null) {
+            //noinspection deprecation
             camoState = b.getStateFromMeta(compound.getInteger(TAG_CAMO_META));
         }
     }

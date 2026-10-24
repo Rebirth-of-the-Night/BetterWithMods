@@ -43,6 +43,7 @@ public class ReflectionHelperBlock extends Block {
         markMethod();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getBlockHardness(
             final @Nullable IBlockState state,
@@ -52,12 +53,14 @@ public class ReflectionHelperBlock extends Block {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void addCollisionBoxToList(IBlockState state, World worldIn, BlockPos pos, AxisAlignedBB entityBox,
                                       List<AxisAlignedBB> collidingBoxes, Entity entityIn, boolean p_185477_7_) {
         markMethod();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getPlayerRelativeBlockHardness(
             final @Nullable IBlockState state,
@@ -68,6 +71,7 @@ public class ReflectionHelperBlock extends Block {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public float getExplosionResistance(
             final @Nullable Entity exploder) {

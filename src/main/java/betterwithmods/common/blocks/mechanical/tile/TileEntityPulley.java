@@ -9,7 +9,6 @@ import betterwithmods.api.util.IProgressSource;
 import betterwithmods.common.BWMBlocks;
 import betterwithmods.common.blocks.BlockRope;
 import betterwithmods.common.blocks.mechanical.BlockMechMachines;
-import betterwithmods.common.blocks.tile.SimpleStackHandler;
 import betterwithmods.common.blocks.tile.TileEntityVisibleInventory;
 import betterwithmods.common.entity.EntityExtendingRope;
 import betterwithmods.common.registry.PulleyStructureManager;
@@ -71,11 +70,6 @@ public class TileEntityPulley extends TileEntityVisibleInventory implements IMec
     }
 
     @Override
-    public SimpleStackHandler createItemStackHandler() {
-        return super.createItemStackHandler();
-    }
-
-    @Override
     public String getName() {
         return "inv.pulley.name";
     }
@@ -120,9 +114,7 @@ public class TileEntityPulley extends TileEntityVisibleInventory implements IMec
         if (isRaising()) {
             if (putRope(false)) {
                 BlockPos lowest = BlockRope.getLowestRopeBlock(getBlockWorld(), pos);
-                if (!lowest.equals(pos)) {
-                    return true;
-                }
+                return !lowest.equals(pos);
             }
         }
         return false;
@@ -134,10 +126,8 @@ public class TileEntityPulley extends TileEntityVisibleInventory implements IMec
                 BlockPos newPos = BlockRope.getLowestRopeBlock(getBlockWorld(), pos).down();
                 IBlockState state = getBlockWorld().getBlockState(newPos);
                 boolean flag = !isMoving && validRopeConnector(newPos);
-                if (newPos.getY() > 0 && (getBlockWorld().isAirBlock(newPos) || state.getBlock().isReplaceable(getBlockWorld(), newPos) || flag)
-                        && newPos.up().getY() > 0) {
-                    return true;
-                }
+                return newPos.getY() > 0 && (getBlockWorld().isAirBlock(newPos) || state.getBlock().isReplaceable(getBlockWorld(), newPos) || flag)
+                        && newPos.up().getY() > 0;
             }
         }
         return false;

@@ -24,7 +24,7 @@ public abstract class CraftingManagerBlock<T extends BlockRecipe> {
 
     protected final ArrayList<T> recipes = Lists.newArrayList();
 
-    protected HashMap<IBlockState, T> recipeCache = Maps.newHashMap();
+    protected final HashMap<IBlockState, T> recipeCache = Maps.newHashMap();
 
     public T addRecipe(T recipe) {
         if (!recipe.isInvalid())
@@ -60,7 +60,7 @@ public abstract class CraftingManagerBlock<T extends BlockRecipe> {
         boolean hasTile = state.getBlock().hasTileEntity(state);
         if (!hasTile && recipeCache.containsKey(state)) {
             T t = recipeCache.get(state);
-            if(t != null && t.matches(world,pos,state)) {
+            if (t != null && t.matches(world, pos, state)) {
                 return Optional.of(t);
             }
         }

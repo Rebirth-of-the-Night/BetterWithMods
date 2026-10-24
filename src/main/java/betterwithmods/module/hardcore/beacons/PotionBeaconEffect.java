@@ -21,7 +21,7 @@ import java.util.function.Predicate;
 
 public class PotionBeaconEffect extends BeaconEffect {
 
-    private Map<PotionEffect, Amplification> potionEffects;
+    private final Map<PotionEffect, Amplification> potionEffects;
     private Predicate<EntityLivingBase> canApply;
 
     public PotionBeaconEffect(String name, BlockIngredient structureBlock, Class<? extends EntityLivingBase> validEntityType) {
@@ -76,7 +76,7 @@ public class PotionBeaconEffect extends BeaconEffect {
         LEVEL((beaconLevel) -> beaconLevel),
         LEVEL_REDUCED((beaconLevel) -> beaconLevel - 1);
 
-        private Function<Integer, Integer> amplifier;
+        private final Function<Integer, Integer> amplifier;
 
         Amplification(Function<Integer, Integer> amplifier) {
             this.amplifier = amplifier;

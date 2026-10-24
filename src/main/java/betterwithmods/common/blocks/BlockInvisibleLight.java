@@ -32,6 +32,7 @@ public class BlockInvisibleLight extends BWMBlock {
         this.setDefaultState(this.blockState.getBaseState().withProperty(SUNLIGHT, false).withProperty(DirUtils.FACING, EnumFacing.UP));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumBlockRenderType getRenderType(IBlockState state) {
         return EnumBlockRenderType.INVISIBLE;
@@ -42,16 +43,19 @@ public class BlockInvisibleLight extends BWMBlock {
         return 6;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
         return EnumPushReaction.DESTROY;
@@ -68,6 +72,7 @@ public class BlockInvisibleLight extends BWMBlock {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     @Nullable
     public AxisAlignedBB getCollisionBoundingBox(IBlockState blockState, IBlockAccess worldIn, BlockPos pos) {
@@ -88,6 +93,7 @@ public class BlockInvisibleLight extends BWMBlock {
     public void dropBlockAsItemWithChance(World world, BlockPos pos, IBlockState state, float f, int fortune) {
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         if (world.getBlockState(pos).getBlock() == BWMBlocks.LIGHT_SOURCE)
@@ -138,7 +144,7 @@ public class BlockInvisibleLight extends BWMBlock {
             int y = bPos.getY();
             int z = bPos.getZ();
             List<Entity> entity = world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(x, y, z, x + 1, y + 1, z + 1));
-            if (entity.size() > 0)
+            if (!entity.isEmpty())
                 clear = false;
             else if (world.getBlockState(bPos).getBlock() == BWMBlocks.LIGHT_SOURCE)
                 clear = false;
@@ -153,6 +159,7 @@ public class BlockInvisibleLight extends BWMBlock {
         return clear;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean sun = false;

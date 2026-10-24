@@ -1,21 +1,7 @@
 package betterwithmods.module.industry;
 
 /*
-import betterwithmods.common.blocks.BlockUrn;
-import betterwithmods.util.WorldUtils;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.storage.WorldInfo;
-
-import javax.annotation.Nullable;
-
-/**
- * Created by primetoxinz on 7/25/17.
+  Created by primetoxinz on 7/25/17.
  */
 /*
 public class WeatherBeaconEffect implements IBeaconEffect {

@@ -22,9 +22,9 @@ public final class FluidRenderUtils {
     private FluidRenderUtils() {
     }
 
-    public static float FLUID_OFFSET = 0.005f;
+    public static final float FLUID_OFFSET = 0.005f;
 
-    protected static Minecraft mc = Minecraft.getMinecraft();
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     /**
      * Renders a fluid block, call from TESR. x/y/z is the rendering offset.
@@ -413,8 +413,6 @@ public final class FluidRenderUtils {
                 renderer.pos(x1, y, z2).color(r, g, b, a).tex(maxU, maxV).lightmap(light1, light2).endVertex();
                 renderer.pos(x2, y, z2).color(r, g, b, a).tex(maxU, minV).lightmap(light1, light2).endVertex();
                 renderer.pos(x2, y, z1).color(r, g, b, a).tex(minU, minV).lightmap(light1, light2).endVertex();
-                break;
-            default:
                 break;
         }
     }

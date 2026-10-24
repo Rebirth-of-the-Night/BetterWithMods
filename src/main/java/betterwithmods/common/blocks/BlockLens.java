@@ -68,6 +68,7 @@ public class BlockLens extends BlockRotate implements IMultiVariants {
         setFacingInBlock(state, facing);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         world.scheduleBlockUpdate(pos, this, 3, 5);
@@ -164,6 +165,7 @@ public class BlockLens extends BlockRotate implements IMultiVariants {
         world.scheduleBlockUpdate(pos, this, 5, 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
         return EnumPushReaction.BLOCK;
@@ -255,6 +257,7 @@ public class BlockLens extends BlockRotate implements IMultiVariants {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean lit = false;

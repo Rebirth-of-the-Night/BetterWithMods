@@ -20,7 +20,7 @@ public final class JEISegment extends TextSegment implements InteractiveSegment,
 
     public JEISegment(
             @Nullable
-                    Segment parent, String text) {
+            Segment parent, String text) {
         super(parent, text);
         this.recipeOutput = null;
     }

@@ -55,7 +55,7 @@ public class TextSegment extends BasicTextSegment {
         final String format = resolvedFormat();
         final int color = resolvedColor();
         final Optional<InteractiveSegment> interactive = resolvedInteractive();
-        while (chars.length() > 0) {
+        while (!chars.isEmpty()) {
             final String part = chars.substring(0, numChars);
             if (!hovered.isPresent()) {
                 final int cx = currentX;

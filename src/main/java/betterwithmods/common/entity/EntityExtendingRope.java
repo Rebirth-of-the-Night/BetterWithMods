@@ -7,7 +7,6 @@ import betterwithmods.common.blocks.mechanical.tile.TileEntityPulley;
 import betterwithmods.module.GlobalConfig;
 import betterwithmods.util.AABBArray;
 import betterwithmods.util.InvUtils;
-
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import io.netty.buffer.ByteBuf;
@@ -19,11 +18,9 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
@@ -34,7 +31,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.IEntityAdditionalSpawnData;
 
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.Map.Entry;
@@ -48,7 +44,7 @@ public class EntityExtendingRope extends Entity implements IEntityAdditionalSpaw
     private boolean up;
     private Map<Vec3i, IBlockState> blocks;
     private Map<Vec3i, NBTTagCompound> tiles;
-    private float speed = 0.12f;
+    private final float speed = 0.12f;
 
     public EntityExtendingRope(World worldIn) {
         this(worldIn, null, null, 0);
@@ -180,7 +176,7 @@ public class EntityExtendingRope extends Entity implements IEntityAdditionalSpaw
                 if (resourcelocation != null) {
                     String blockName = resourcelocation.toString();
                     buf.writeInt(blockName.length());
-                    buf.writeBytes(blockName.getBytes(Charset.forName("UTF-8")));
+                    buf.writeBytes(blockName.getBytes(StandardCharsets.UTF_8));
                     buf.writeByte((byte) block.getMetaFromState(state));
                 }
             }
@@ -312,8 +308,8 @@ public class EntityExtendingRope extends Entity implements IEntityAdditionalSpaw
                         }
                     }
                     Block block = state.getBlock();
-                    if(block instanceof IRopeConnector) {
-                        ((IRopeConnector) block).onLand(getEntityWorld(),blockPos,previousState);
+                    if (block instanceof IRopeConnector) {
+                        ((IRopeConnector) block).onLand(getEntityWorld(), blockPos, previousState);
                     }
                     blocks.remove(entry.getKey());
                     tiles.remove(entry.getKey());
@@ -328,11 +324,8 @@ public class EntityExtendingRope extends Entity implements IEntityAdditionalSpaw
         }
 
         if (retries > 0) {
-            blocks.forEach((vec, state) -> {
-                NonNullList<ItemStack> l = NonNullList.create();
-                state.getBlock().getDrops(l, getEntityWorld(), pos, state, 0);
-                l.forEach(stack -> InvUtils.spawnStack(getEntityWorld(), posX, posY, posZ, stack, 10));
-            });
+            //noinspection deprecation
+            blocks.forEach((vec, state) -> state.getBlock().getDrops(getEntityWorld(), pos, state, 0).forEach(stack -> InvUtils.spawnStack(getEntityWorld(), posX, posY, posZ, stack, 10)));
         }
 
         updatePassengers(posY, posY + (up ? 0 : 0.5), true);

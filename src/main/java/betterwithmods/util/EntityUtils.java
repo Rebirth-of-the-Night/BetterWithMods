@@ -1,13 +1,10 @@
 package betterwithmods.util;
 
 import com.google.common.collect.Lists;
-
-import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,9 +19,8 @@ public class EntityUtils {
         return entity.tasks.taskEntries.stream().anyMatch(entityAITaskEntry -> clazz.isAssignableFrom(entityAITaskEntry.action.getClass()));
     }
 
-    @SuppressWarnings("unchecked")
     public static <T extends EntityAIBase> Optional<T> findFirst(EntityLiving entity, Class<? extends EntityAIBase> clazz) {
-        return entity.tasks.taskEntries.stream().filter( t -> clazz.isAssignableFrom(t.getClass())).map(t -> (T) t.action).findFirst();
+        return entity.tasks.taskEntries.stream().filter(t -> clazz.isAssignableFrom(t.getClass())).map(t -> (T) t.action).findFirst();
     }
 
     public static void copyEntityInfo(EntityLivingBase copyFrom, EntityLivingBase copyTo) {
@@ -33,11 +29,26 @@ public class EntityUtils {
         copyTo.setRotationYawHead(copyFrom.getRotationYawHead());
     }
 
-    public static List<Class<? extends Entity>> loadEntitiesFromStrings(String[] strings) {
-        List<Class<? extends Entity>> entities = Lists.newArrayList();
-        for (String s : strings) {
-            if (ForgeRegistries.ENTITIES.containsKey(new ResourceLocation(s))) {
-                entities.add(ForgeRegistries.ENTITIES.getValue(new ResourceLocation(s)).getEntityClass());
+
+    private static Class entityFromID(String id) {
+        return EntityList.getClassFromName(id);
+    }
+
+    private static Class entityFromClassName(String className) {
+        try {
+            return Class.forName(className);
+        } catch (ClassNotFoundException ignore) {
+            return null;
+        }
+    }
+
+    public static List<Class> loadEntitiesFromStrings(String[] strings) {
+        List<Class> entities = Lists.newArrayList();
+        for (String string : strings) {
+            if (string.contains(":")) {
+                entities.add(entityFromID(string));
+            } else {
+                entities.add(entityFromClassName(string));
             }
         }
 

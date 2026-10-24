@@ -47,7 +47,7 @@ import java.util.concurrent.TimeUnit;
 
 public abstract class ModelFactory<T extends IRenderComparable<T>> extends BaseBakedModel implements IStateParticleBakedModel {
     public static final boolean DISABLE_CACHE = true;
-    private static final Set<ModelFactory<? extends IRenderComparable<?>>> FACTORIES = new HashSet<>();
+    private static final Set<ModelFactory> FACTORIES = new HashSet<>();
 
     private static class MFItemOverride extends ItemOverrideList {
         public static final MFItemOverride INSTANCE = new MFItemOverride();
@@ -57,7 +57,7 @@ public abstract class ModelFactory<T extends IRenderComparable<T>> extends BaseB
         }
 
         @Override
-        @SuppressWarnings({"unchecked", "rawtypes"})
+        @SuppressWarnings("unchecked")
         public @Nonnull
         IBakedModel handleItemState(@Nonnull IBakedModel originalModel, ItemStack stack, World world, EntityLivingBase entity) {
             if (originalModel instanceof ModelFactory) {
@@ -89,7 +89,7 @@ public abstract class ModelFactory<T extends IRenderComparable<T>> extends BaseB
     }
 
     public static void clearCaches() {
-        for (ModelFactory<?> factory : FACTORIES) {
+        for (ModelFactory factory : FACTORIES) {
             factory.cache.invalidateAll();
         }
     }
@@ -112,13 +112,11 @@ public abstract class ModelFactory<T extends IRenderComparable<T>> extends BaseB
             return bake(object, layer == null, layer);
         } else {
             IBakedModel model = cache.getIfPresent(key);
-            if (model != null) {
-                return model;
-            } else {
+            if (model == null) {
                 model = bake(object, layer == null, layer);
                 cache.put(key, model);
-                return model;
             }
+            return model;
         }
     }
 

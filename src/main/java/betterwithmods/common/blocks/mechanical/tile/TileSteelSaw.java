@@ -19,10 +19,6 @@ import java.util.Random;
 import java.util.Set;
 
 public class TileSteelSaw extends TileAxleMachine {
-    @Override
-    public AxisAlignedBB getRenderBoundingBox() {
-        return super.getRenderBoundingBox();
-    }
 
     public static final AxisAlignedBB X_BOX = new AxisAlignedBB(0, -1, -1, 0, 1, 1);
     public static final AxisAlignedBB Y_BOX = new AxisAlignedBB(-1, 0, -1, 1, 0, 1);
@@ -145,15 +141,5 @@ public class TileSteelSaw extends TileAxleMachine {
 //            return true;
 //        }
         return false;
-    }
-
-    @Override
-    public World getBlockWorld() {
-        return super.getBlockWorld();
-    }
-
-    @Override
-    public BlockPos getBlockPos() {
-        return super.getBlockPos();
     }
 }

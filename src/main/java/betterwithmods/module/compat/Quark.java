@@ -13,7 +13,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
@@ -49,7 +48,7 @@ public class Quark extends CompatFeature {
             BWMRecipes.removeRecipe(Pattern.compile("quark:.*trapdoor"));
         }
 
-        if(ModuleLoader.isFeatureEnabled(HCRedstone.class)) {
+        if (ModuleLoader.isFeatureEnabled(HCRedstone.class)) {
             BWMRecipes.removeRecipe("quark:hopper");
         }
     }
@@ -57,12 +56,6 @@ public class Quark extends CompatFeature {
     @Override
     public void init(FMLInitializationEvent event) {
         MobSpawning.NETHER.addBlock(getBlock(new ResourceLocation(modid, "basalt")));
-    }
-
-    @Override
-    public void postInit(FMLPostInitializationEvent event) {
-
-
     }
 
     private IRecipe addHERecipe(IRecipe recipe) {

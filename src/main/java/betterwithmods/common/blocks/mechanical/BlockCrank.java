@@ -61,6 +61,7 @@ public class BlockCrank extends BWMBlock implements IMultiVariants, IOverpower {
         return new String[]{"stage=0"};
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getCollisionBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
         return CRANK_AABB;
@@ -111,16 +112,19 @@ public class BlockCrank extends BWMBlock implements IMultiVariants, IOverpower {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean shouldSideBeRendered(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return true;
@@ -158,6 +162,7 @@ public class BlockCrank extends BWMBlock implements IMultiVariants, IOverpower {
         world.notifyNeighborsOfStateChange(pos, this, false);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         BlockPos down = pos.down();
@@ -167,6 +172,7 @@ public class BlockCrank extends BWMBlock implements IMultiVariants, IOverpower {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         return this.getDefaultState().withProperty(STAGE, meta);

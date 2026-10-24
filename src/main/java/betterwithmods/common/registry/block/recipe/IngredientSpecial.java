@@ -15,7 +15,7 @@ import java.util.function.Predicate;
 public class IngredientSpecial extends Ingredient {
     private ItemStack[] matchingStacks = new ItemStack[0];
     private boolean matchingStacksCached;
-    private Predicate<ItemStack> matcher;
+    private final Predicate<ItemStack> matcher;
 
     public IngredientSpecial(Predicate<ItemStack> matcher) {
         super(0);
@@ -47,7 +47,7 @@ public class IngredientSpecial extends Ingredient {
                 NonNullList<ItemStack> items = NonNullList.create();
                 try {
                     item.getSubItems(tab, items);
-                }   catch(Exception e) {
+                } catch (Exception e) {
                     items.add(new ItemStack(item));
                     BWMod.getLog().catching(e);
                 }

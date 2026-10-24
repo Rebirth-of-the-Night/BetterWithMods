@@ -18,8 +18,10 @@ public class VanillaShapedAnvilRecipe extends ShapedAnvilRecipe {
     }
 
     private static Object[] buildIngredientList(IRecipe recipe) {
-        int width = recipe instanceof ShapedRecipes ? ((ShapedRecipes)recipe).getWidth() : ((ShapedOreRecipe)recipe).getRecipeWidth();
-        int height = recipe instanceof ShapedRecipes ? ((ShapedRecipes)recipe).getHeight() : ((ShapedOreRecipe)recipe).getRecipeHeight();
+        //noinspection deprecation
+        int width = recipe instanceof ShapedRecipes ? ((ShapedRecipes) recipe).getWidth() : ((ShapedOreRecipe) recipe).getWidth();
+        //noinspection deprecation
+        int height = recipe instanceof ShapedRecipes ? ((ShapedRecipes) recipe).getHeight() : ((ShapedOreRecipe) recipe).getHeight();
         NonNullList<Ingredient> ings = recipe.getIngredients();
         char[] args = {'A', 'B', 'C', 'E', 'F', 'G', 'I', 'J', 'K'};
         List<Object> obj = new ArrayList<>();
@@ -33,8 +35,7 @@ public class VanillaShapedAnvilRecipe extends ShapedAnvilRecipe {
             if (ings.get(i) != Ingredient.EMPTY) {
                 str.append(args[i]);
                 ingredientMap.put(i, ings.get(i));
-            }
-            else {
+            } else {
                 str.append(' ');
             }
         }

@@ -10,7 +10,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityMountEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
@@ -53,14 +52,9 @@ public class HCSquid extends Feature {
             if (squid.isRiding() && squid.getRidingEntity() instanceof EntityLivingBase) {
                 //Keep vertical
                 float f1 = MathHelper.sqrt(squid.motionX * squid.motionX + squid.motionZ * squid.motionZ);
-                squid.squidPitch += (-((float) MathHelper.atan2((double) f1, squid.motionY)) * (180F / (float) Math.PI) - squid.squidPitch) * 0.5F;
+                squid.squidPitch += (-((float) MathHelper.atan2(f1, squid.motionY)) * (180F / (float) Math.PI) - squid.squidPitch) * 0.5F;
             }
         }
-    }
-
-    @SubscribeEvent
-    public void onClicked(PlayerInteractEvent.EntityInteractSpecific event) {
-
     }
 
     @SubscribeEvent

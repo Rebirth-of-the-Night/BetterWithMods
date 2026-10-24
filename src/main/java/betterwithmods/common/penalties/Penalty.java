@@ -11,12 +11,12 @@ import javax.annotation.Nonnull;
 import java.util.Arrays;
 import java.util.Map;
 
-public class Penalty<T extends Number & Comparable<T>> implements Comparable<Penalty<T>> {
-    private Range<T> range;
+public class Penalty<T extends Number & Comparable> implements Comparable<Penalty> {
+    private final Range<T> range;
 
-    private float severity;
-    private Map<IAttribute<?>, IAttributeInstance<?>> attributeMap = Maps.newHashMap();
-    private String name;
+    private final float severity;
+    private final Map<IAttribute<?>, IAttributeInstance<?>> attributeMap = Maps.newHashMap();
+    private final String name;
 
     public Penalty(String name, float severity, Range<T> range, IAttributeInstance<?>... attributes) {
         this.name = name;
@@ -66,7 +66,7 @@ public class Penalty<T extends Number & Comparable<T>> implements Comparable<Pen
     }
 
     @Override
-    public int compareTo(@Nonnull Penalty<T> penalty) {
+    public int compareTo(@Nonnull Penalty penalty) {
         return Float.compare(this.getSeverity(), penalty.getSeverity());
     }
 }

@@ -53,6 +53,7 @@ public class BlockBUD extends BWMBlock {
         return new BlockStateContainer(this, DirUtils.FACING, REDSTONE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         int facing = (meta >> 1);
@@ -83,6 +84,7 @@ public class BlockBUD extends BWMBlock {
         worldIn.scheduleUpdate(pos, state.getBlock(), 1);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean canProvidePower(IBlockState state) {
         return true;
@@ -92,6 +94,7 @@ public class BlockBUD extends BWMBlock {
         return BLACKLIST.apply(world, pos, world.getBlockState(pos));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block blockIn, BlockPos other) {
         if (!isRedstoneOn(world, pos) && !isBlacklisted(world, other)) {
@@ -127,11 +130,13 @@ public class BlockBUD extends BWMBlock {
         return world.getBlockState(pos).getValue(REDSTONE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getWeakPower(IBlockState blockState, IBlockAccess blockAccess, BlockPos pos, EnumFacing side) {
         return getPower(blockAccess, pos, side);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getStrongPower(IBlockState blockState, IBlockAccess blockAccess, BlockPos pos, EnumFacing side) {
         return getPower(blockAccess, pos, side);

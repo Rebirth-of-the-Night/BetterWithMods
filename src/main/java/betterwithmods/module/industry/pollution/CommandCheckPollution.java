@@ -47,7 +47,8 @@ public class CommandCheckPollution extends CommandBase {
             }
             if (!information.isEmpty())
                 information.forEach(s -> sender.sendMessage(new TextComponentString(s)));
-            else sender.sendMessage(new TextComponentString("Pollution data for chunk [" + pos.x + ", " + pos.z + "] somehow empty."));
+            else
+                sender.sendMessage(new TextComponentString("Pollution data for chunk [" + pos.x + ", " + pos.z + "] somehow empty."));
         }
     }
 

@@ -31,7 +31,7 @@ public class TileEntityTurntable extends TileBasic implements IMechSubtype, ITic
     private static final int[] ticksToRotate = {10, 20, 40, 80};
     public byte timerPos = 0;
     private int potteryRotation = 0;
-    private double[] offsets = {0.25D, 0.375D, 0.5D, 0.625D};
+    private final double[] offsets = {0.25D, 0.375D, 0.5D, 0.625D};
     private boolean asynchronous = false;
     private int rotationTime = 0;
     private int power;
@@ -142,7 +142,7 @@ public class TileEntityTurntable extends TileBasic implements IMechSubtype, ITic
                 break;
             if (handler.canTransmitHorizontally(world, pos))
                 TurntableRotationManager.rotateAttachments(world, pos, rotation);
-            if (!handler.canTransmitVertically(world, pos,recipe))
+            if (!handler.canTransmitVertically(world, pos, recipe))
                 break;
         }
 

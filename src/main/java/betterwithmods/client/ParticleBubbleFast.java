@@ -17,7 +17,7 @@ public class ParticleBubbleFast extends Particle {
         this.motionX = xSpeedIn * 0.5D + (Math.random() * 2.0D - 1.0D) * 0.02D;
         this.motionY = ySpeedIn * 0.5D + (Math.random() * 2.0D - 1.0D) * 0.02D;
         this.motionZ = zSpeedIn * 0.5D + (Math.random() * 2.0D - 1.0D) * 0.02D;
-        this.particleMaxAge = (int)(8.0D / (Math.random() * 0.8D + 0.2D));
+        this.particleMaxAge = (int) (8.0D / (Math.random() * 0.8D + 0.2D));
     }
 
     public void onUpdate() {

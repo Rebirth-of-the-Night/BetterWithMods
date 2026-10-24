@@ -71,11 +71,10 @@ public class CraftingRecipes extends Feature {
     public boolean hasLog(IRecipe recipe, ItemStack log) {
         NonNullList<Ingredient> ingredients = recipe.getIngredients();
         for (Ingredient ingredient : ingredients) {
-            if (ingredient.getMatchingStacks().length > 0) {
-                for (ItemStack stack : ingredient.getMatchingStacks()) {
-                    if (stack.isItemEqual(log))
-                        return true;
-                }
+            ingredient.getMatchingStacks();
+            for (ItemStack stack : ingredient.getMatchingStacks()) {
+                if (stack.isItemEqual(log))
+                    return true;
             }
         }
         return false;
@@ -83,12 +82,12 @@ public class CraftingRecipes extends Feature {
 
     @Override
     public void postInit(FMLPostInitializationEvent event) {
-        if(HCLumber.axeBarkAmount > 0 || HCLumber.axePlankAmount > 0 || HCLumber.axeSawDustAmount > 0)
-        for (IRecipe recipe : BWOreDictionary.logRecipes) {
-            ItemStack plank = recipe.getRecipeOutput();
-            BWOreDictionary.woods.stream().filter(w -> w.getPlank(4).isItemEqual(plank) && hasLog(recipe, w.getLog(1))).forEach(wood ->
-                    addHardcoreRecipe(new ChoppingRecipe(wood).setRegistryName(new ResourceLocation(BWMod.MODID, recipe.getRegistryName().getPath()))));
-        }
+        if (HCLumber.axeBarkAmount > 0 || HCLumber.axePlankAmount > 0 || HCLumber.axeSawDustAmount > 0)
+            for (IRecipe recipe : BWOreDictionary.logRecipes) {
+                ItemStack plank = recipe.getRecipeOutput();
+                BWOreDictionary.woods.stream().filter(w -> w.getPlank(4).isItemEqual(plank) && hasLog(recipe, w.getLog(1))).forEach(wood ->
+                        addHardcoreRecipe(new ChoppingRecipe(wood).setRegistryName(new ResourceLocation(BWMod.MODID, recipe.getRegistryName().getPath()))));
+            }
     }
 
     @Override

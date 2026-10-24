@@ -39,9 +39,9 @@ public class ExplosionTracker extends Feature {
 
 
     public static class ExplosionTrackingEvent extends Event {
-        private Vec3d source;
-        private EntityLivingBase exploder;
-        private World world;
+        private final Vec3d source;
+        private final EntityLivingBase exploder;
+        private final World world;
 
         public ExplosionTrackingEvent(World world, Explosion explosion) {
             this.world = world;

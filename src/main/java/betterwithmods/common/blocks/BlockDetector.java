@@ -40,6 +40,7 @@ public class BlockDetector extends BlockRotate {
         this.setHarvestLevel("pickaxe", 0);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return true;
@@ -77,6 +78,7 @@ public class BlockDetector extends BlockRotate {
         world.scheduleBlockUpdate(pos, this, tickRate(world), 5);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         world.scheduleBlockUpdate(pos, this, tickRate(world), 5);
@@ -92,11 +94,13 @@ public class BlockDetector extends BlockRotate {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean canProvidePower(IBlockState state) {
         return state.getValue(ACTIVE);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int getWeakPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing facing) {
         return isBlockOn(world, pos) ? 15 : 0;
@@ -141,6 +145,7 @@ public class BlockDetector extends BlockRotate {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean isActive = false;
@@ -184,8 +189,8 @@ public class BlockDetector extends BlockRotate {
     }
 
     public static class IngredientDetection implements IDetection {
-        private BlockIngredient ingredients;
-        private Predicate<EnumFacing> direction;
+        private final BlockIngredient ingredients;
+        private final Predicate<EnumFacing> direction;
 
         public IngredientDetection(BlockIngredient ingredients) {
             this(ingredients, facing -> true);

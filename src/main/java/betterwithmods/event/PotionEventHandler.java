@@ -19,7 +19,6 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemSoup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.NonNullList;
 import net.minecraftforge.client.event.RenderBlockOverlayEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
@@ -82,10 +81,10 @@ public class PotionEventHandler {
             GlStateManager.translate((float) (-(i * 2 - 1)) * 0.24F, -0.3F, 0.0F);
             GlStateManager.rotate((float) (i * 2 - 1) * 10.0F, 0.0F, 1.0F, 0.0F);
             vertexbuffer.begin(7, DefaultVertexFormats.POSITION_TEX);
-            vertexbuffer.pos(-0.5D, -0.5D, -0.5D).tex((double) f2, (double) f4).endVertex();
-            vertexbuffer.pos(0.5D, -0.5D, -0.5D).tex((double) f1, (double) f4).endVertex();
-            vertexbuffer.pos(0.5D, 0.5D, -0.5D).tex((double) f1, (double) f3).endVertex();
-            vertexbuffer.pos(-0.5D, 0.5D, -0.5D).tex((double) f2, (double) f3).endVertex();
+            vertexbuffer.pos(-0.5D, -0.5D, -0.5D).tex(f2, f4).endVertex();
+            vertexbuffer.pos(0.5D, -0.5D, -0.5D).tex(f1, f4).endVertex();
+            vertexbuffer.pos(0.5D, 0.5D, -0.5D).tex(f1, f3).endVertex();
+            vertexbuffer.pos(-0.5D, 0.5D, -0.5D).tex(f2, f3).endVertex();
             tessellator.draw();
             GlStateManager.popMatrix();
         }
@@ -103,9 +102,8 @@ public class PotionEventHandler {
             int level = effect.getAmplifier() + 1;
             if (event.getFortuneLevel() < level) {
                 event.getDrops().clear();
-                NonNullList<ItemStack> l = NonNullList.create();
-                event.getState().getBlock().getDrops(l, event.getWorld(), event.getPos(), event.getState(), level);
-                event.getDrops().addAll(l);
+                //noinspection deprecation
+                event.getDrops().addAll(event.getState().getBlock().getDrops(event.getWorld(), event.getPos(), event.getState(), level));
             }
         }
     }

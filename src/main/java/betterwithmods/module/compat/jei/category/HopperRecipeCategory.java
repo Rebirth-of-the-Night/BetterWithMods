@@ -3,14 +3,12 @@ package betterwithmods.module.compat.jei.category;
 import betterwithmods.BWMod;
 import betterwithmods.api.recipe.IOutput;
 import betterwithmods.common.blocks.mechanical.BlockMechMachines;
-import betterwithmods.module.compat.jei.IngredientTypes;
 import betterwithmods.module.compat.jei.wrapper.HopperRecipeWrapper;
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.gui.IGuiIngredientGroup;
 import mezz.jei.api.gui.IGuiItemStackGroup;
 import mezz.jei.api.gui.IRecipeLayout;
 import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.util.Translator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
@@ -33,8 +31,8 @@ public class HopperRecipeCategory extends BWMRecipeCategory<HopperRecipeWrapper>
     public static final int height = 80;
     public static final String UID = "bwm.hopper";
     public static final ResourceLocation location = new ResourceLocation(BWMod.MODID, "textures/gui/jei/hopper.png");
-    int outputSlot = 3;
-    int secondaryOutputSlot = 5;
+    final int outputSlot = 3;
+    final int secondaryOutputSlot = 5;
 
     public HopperRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(location, 0, 0, width, height), UID, Translator.translateToLocal("inv.hopper.name"));
@@ -54,7 +52,7 @@ public class HopperRecipeCategory extends BWMRecipeCategory<HopperRecipeWrapper>
     @Override
     public void setRecipe(@Nonnull IRecipeLayout layout, @Nonnull HopperRecipeWrapper wrapper, @Nonnull IIngredients ingredients) {
         IGuiItemStackGroup guiItemStacks = layout.getItemStacks();
-        IGuiIngredientGroup<IOutput> outputs = layout.getIngredientsGroup(IngredientTypes.OUTPUT_GENERIC);
+        IGuiIngredientGroup<IOutput> outputs = layout.getIngredientsGroup(IOutput.class);
 
 
         guiItemStacks.addTooltipCallback((slotIndex, input, ingredient, tooltip) -> {
@@ -76,15 +74,15 @@ public class HopperRecipeCategory extends BWMRecipeCategory<HopperRecipeWrapper>
         guiItemStacks.set(ingredients);
         guiItemStacks.set(7, BlockMechMachines.getStack(BlockMechMachines.EnumType.HOPPER));
 
-        List<List<ItemStack>> containers = ingredients.getOutputs(VanillaTypes.ITEM);
-        if(!containers.isEmpty()) {
+        List<List<ItemStack>> containers = ingredients.getOutputs(ItemStack.class);
+        if (!containers.isEmpty()) {
             List<ItemStack> container = containers.get(0);
             if (container != null)
                 guiItemStacks.set(8, container);
         }
 
         outputs.set(ingredients);
-        List<List<IOutput>> o = ingredients.getOutputs(IngredientTypes.OUTPUT_GENERIC);
+        List<List<IOutput>> o = ingredients.getOutputs(IOutput.class);
         for (int i = 0; i < 4; i++) {
             List<IOutput> output = o.get(i);
             if (output != null)

@@ -23,19 +23,22 @@ public class ItemBlockEdible extends ItemBlock {
     public final int itemUseDuration;
     private final int food;
     private final float saturation;
+    @SuppressWarnings("FieldCanBeLocal")
+    private final boolean wolfFood;
+    private boolean alwaysEdible;
     private PotionEffect potionId;
     private float potionProbabilty;
 
-    public ItemBlockEdible(Block block, int amount, float saturation) {
+    public ItemBlockEdible(Block block, int amount, float saturation, boolean isWolfFood) {
         super(block);
         this.itemUseDuration = 32;
         this.food = amount;
+        this.wolfFood = isWolfFood;
         this.saturation = saturation;
         this.setCreativeTab(CreativeTabs.FOOD);
     }
 
-    public ItemBlockEdible setPotionEffect(PotionEffect effect, float probability)
-    {
+    public ItemBlockEdible setPotionEffect(PotionEffect effect, float probability) {
         this.potionId = effect;
         this.potionProbabilty = probability;
         return this;
@@ -69,13 +72,11 @@ public class ItemBlockEdible extends ItemBlock {
     }
 
 
-    public int getMaxItemUseDuration(ItemStack stack)
-    {
+    public int getMaxItemUseDuration(ItemStack stack) {
         return 32;
     }
 
-    public EnumAction getItemUseAction(ItemStack stack)
-    {
+    public EnumAction getItemUseAction(ItemStack stack) {
         return EnumAction.EAT;
     }
 

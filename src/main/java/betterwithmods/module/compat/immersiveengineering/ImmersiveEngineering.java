@@ -10,6 +10,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 /**
  * Created by primetoxinz on 7/26/17.
  */
+@SuppressWarnings("unused")
 public class ImmersiveEngineering extends CompatFeature {
 
     public ImmersiveEngineering() {

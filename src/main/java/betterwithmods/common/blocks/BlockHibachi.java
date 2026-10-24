@@ -63,6 +63,7 @@ public class BlockHibachi extends BWMBlock {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos other) {
         if (!isCurrentlyValid(world, pos))
@@ -82,8 +83,7 @@ public class BlockHibachi extends BWMBlock {
             Block block = world.getBlockState(pos).getBlock();
 
             if (block != Blocks.FIRE && block != BWMBlocks.STOKED_FLAME) {
-                if (shouldIgnite(world, pos.up()))
-                    return false;
+                return !shouldIgnite(world, pos.up());
             }
         }
         return true;
@@ -126,6 +126,7 @@ public class BlockHibachi extends BWMBlock {
         world.setBlockState(pos, state.withProperty(LIT, false));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean isLit = meta == 1;

@@ -277,8 +277,7 @@ public final class SpaceUtils {
         double x, y, z;
         x = y = z = 0;
         boolean first = true;
-        for (int i = 0; i < vs.length; i++) {
-            Vec3d v = vs[i];
+        for (Vec3d v : vs) {
             if (v == null) continue;
             if (first) {
                 first = false;
@@ -298,8 +297,7 @@ public final class SpaceUtils {
         double x, y, z;
         x = y = z = 0;
         boolean first = true;
-        for (int i = 0; i < vs.length; i++) {
-            Vec3d v = vs[i];
+        for (Vec3d v : vs) {
             if (v == null) continue;
             if (first) {
                 first = false;
@@ -532,7 +530,7 @@ public final class SpaceUtils {
     }
 
     public static AxisAlignedBB createBox(BlockPos at, int radius) {
-        return new AxisAlignedBB(at.add(-radius, -radius, -radius), at.add(+radius + 1, +radius + 1, +radius + 1));
+        return new AxisAlignedBB(at.add(-radius, -radius, -radius), at.add(radius + 1, radius + 1, radius + 1));
     }
 
     /**

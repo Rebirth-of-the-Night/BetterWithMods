@@ -48,7 +48,7 @@ public abstract class AbandonedVillagePiece extends StructureVillagePieces.Villa
 
                 ++this.villagersSpawned;
                 EntityVillager entityvillager = new EntityVillager(worldIn);
-                entityvillager.setLocationAndAngles((double) j + 0.5D, (double) k, (double) l + 0.5D, 0.0F, 0.0F);
+                entityvillager.setLocationAndAngles((double) j + 0.5D, k, (double) l + 0.5D, 0.0F, 0.0F);
                 entityvillager.setProfession(this.chooseForgeProfession(i, entityvillager.getProfessionForge()));
                 entityvillager.finalizeMobSpawn(worldIn.getDifficultyForLocation(new BlockPos(entityvillager)), null, false);
                 worldIn.spawnEntity(entityvillager);

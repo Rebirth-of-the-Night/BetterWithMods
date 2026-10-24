@@ -41,7 +41,7 @@ public abstract class TileEntityCookingPot extends TileEntityVisibleInventory im
     public int cookProgress, cookTime;
     public EnumFacing facing;
     public int heat;
-    protected CraftingManagerBulk<CookingPotRecipe> manager;
+    protected final CraftingManagerBulk<CookingPotRecipe> manager;
 
     public TileEntityCookingPot(CraftingManagerBulk<CookingPotRecipe> manager) {
         this.manager = manager;
@@ -133,7 +133,7 @@ public abstract class TileEntityCookingPot extends TileEntityVisibleInventory im
                 entityCollision();
 
                 //Only do crafting on the server
-                if(!world.isRemote && !InvUtils.isEmpty(inventory)) {
+                if (!world.isRemote && !InvUtils.isEmpty(inventory)) {
                     int heat = findHeat(getPos());
                     if (this.heat != heat) {
                         this.heat = heat;
@@ -174,16 +174,17 @@ public abstract class TileEntityCookingPot extends TileEntityVisibleInventory im
         return getHeatCached(pos.down());
     }
 
-    private HashMap<BlockPos, BWMHeatRegistry.HeatSource> heatCache = new HashMap<>();
-    private int getHeatCached(BlockPos pos){
+    private final HashMap<BlockPos, BWMHeatRegistry.HeatSource> heatCache = new HashMap<>();
+
+    private int getHeatCached(BlockPos pos) {
         BWMHeatRegistry.HeatSource src = heatCache.get(pos);
-        if (src != null && src.matches(world, pos)){
+        if (src != null && src.matches(world, pos)) {
             return src.getHeat();
-        } else if (src!=null){
+        } else if (src != null) {
             heatCache.remove(pos);
         }
         src = BWMHeatRegistry.get(world, pos);
-        if (src != null){
+        if (src != null) {
             heatCache.put(pos, src);
             return src.getHeat();
         }
@@ -256,9 +257,9 @@ public abstract class TileEntityCookingPot extends TileEntityVisibleInventory im
         Vec3i vec = new BlockPos(0, 0, 0).offset(facing);
         EntityItem item = new EntityItem(world, pos.getX() + 0.5F - (vec.getX() / 4d), pos.getY() + 0.25D, pos.getZ() + 0.5D - (vec.getZ() / 4d), stack);
         float velocity = 0.05F;
-        item.motionX = (double) (vec.getX() * velocity);
+        item.motionX = vec.getX() * velocity;
         item.motionY = vec.getY() * velocity * 0.1;
-        item.motionZ = (double) (vec.getZ() * velocity);
+        item.motionZ = vec.getZ() * velocity;
         item.setDefaultPickupDelay();
         world.spawnEntity(item);
     }

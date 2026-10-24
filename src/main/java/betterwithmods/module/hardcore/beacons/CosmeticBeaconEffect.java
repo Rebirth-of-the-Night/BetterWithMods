@@ -17,7 +17,7 @@ import java.util.Map;
 
 public class CosmeticBeaconEffect extends BeaconEffect {
 
-    private Map<BlockPos, float[]> colorCache;
+    private final Map<BlockPos, float[]> colorCache;
 
     public CosmeticBeaconEffect(String name, BlockIngredient structureBlock) {
         super(name, structureBlock, EntityLivingBase.class);

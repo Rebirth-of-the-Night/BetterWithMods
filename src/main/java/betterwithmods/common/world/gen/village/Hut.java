@@ -39,6 +39,7 @@ public class Hut extends AbandonedVillagePiece {
     public Class<?> getComponentClass() {
         return Hut.class;
     }
+
     /**
      * (abstract) Helper method to write subclass data to NBT
      */

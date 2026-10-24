@@ -29,6 +29,7 @@ public class BlockPlatform extends BWMBlock {
         this.setSoundType(SoundType.WOOD);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isTopSolid(IBlockState state) {
         return true;
@@ -39,6 +40,7 @@ public class BlockPlatform extends BWMBlock {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return true;
@@ -49,16 +51,19 @@ public class BlockPlatform extends BWMBlock {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullBlock(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean isOpaqueCube(IBlockState state) {
         return false;
@@ -74,11 +79,13 @@ public class BlockPlatform extends BWMBlock {
         return super.shouldSideBeRendered(blockState, world, pos, side);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
         return BlockFaceShape.SOLID;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void addCollisionBoxToList(IBlockState state, World worldIn, BlockPos pos, AxisAlignedBB entityBox, List<AxisAlignedBB> collidingBoxes, @Nullable Entity entityIn, boolean p_185477_7_) {
         addCollisionBoxToList(pos, entityBox, collidingBoxes, new AxisAlignedBB(.0625f, 0, .0625f, .9375f, 1, .9375f));
@@ -115,7 +122,6 @@ public class BlockPlatform extends BWMBlock {
     public BlockRenderLayer getRenderLayer() {
         return BlockRenderLayer.CUTOUT;
     }
-
 
 
 }

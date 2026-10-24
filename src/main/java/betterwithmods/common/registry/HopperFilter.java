@@ -10,11 +10,11 @@ import java.util.List;
 
 public class HopperFilter implements IHopperFilter {
 
-    public static IHopperFilter NONE = new HopperFilter(BWMod.MODID+":none", Ingredient.EMPTY, Lists.newArrayList());
+    public static final IHopperFilter NONE = new HopperFilter(BWMod.MODID + ":none", Ingredient.EMPTY, Lists.newArrayList());
 
-    public String name;
-    public Ingredient filter;
-    public List<Ingredient> filtered;
+    public final String name;
+    public final Ingredient filter;
+    public final List<Ingredient> filtered;
 
     public HopperFilter(String name, Ingredient filter, List<Ingredient> filtered) {
         this.name = name;

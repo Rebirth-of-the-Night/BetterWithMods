@@ -16,7 +16,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Mod.EventBusSubscriber(modid = BWMod.MODID)
 public class FakePlayerHandler {
-    private static FakePlayer player, shoveler;
+    private static FakePlayer player, creative, shoveler;
 
     public static FakePlayer getShoveler() {
         return shoveler;
@@ -28,6 +28,10 @@ public class FakePlayerHandler {
 
     public static void setPlayer(FakePlayer player) {
         FakePlayerHandler.player = player;
+    }
+
+    public static void setCreativePlayer(FakePlayer creative) {
+        FakePlayerHandler.creative = creative;
     }
 
     //Initializing a static fake player for saws, so spawn isn't flooded with player equipping sounds when mobs hit the saw.
@@ -44,4 +48,5 @@ public class FakePlayerHandler {
             shoveler.setHeldItem(EnumHand.MAIN_HAND, shovel);
         }
     }
+
 }

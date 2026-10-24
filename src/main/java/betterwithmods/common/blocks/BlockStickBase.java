@@ -37,6 +37,7 @@ public abstract class BlockStickBase extends BWMBlock {
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getStateFromMeta(int meta) {
         boolean ground = (meta & 1) == 1;
@@ -55,12 +56,15 @@ public abstract class BlockStickBase extends BWMBlock {
 
     public abstract double getHeight(IBlockState state);
 
+    @SuppressWarnings("deprecation")
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         IBlockState newState = state;
         if (worldIn.getBlockState(pos.down()).isBlockNormalCube()) {
             newState = newState.withProperty(GROUND, true);
         }
+        IBlockState above = worldIn.getBlockState(pos.up());
+        Block block = above.getBlock();
         return getConnections(newState, worldIn, pos);
     }
 
@@ -69,6 +73,7 @@ public abstract class BlockStickBase extends BWMBlock {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public BlockFaceShape getBlockFaceShape(IBlockAccess p_193383_1_, IBlockState p_193383_2_, BlockPos p_193383_3_, EnumFacing face) {
         return face.getAxis() == EnumFacing.Axis.Y ? BlockFaceShape.CENTER_SMALL : BlockFaceShape.UNDEFINED;
@@ -79,16 +84,19 @@ public abstract class BlockStickBase extends BWMBlock {
         return BlockRenderLayer.CUTOUT;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         double y = getHeight(state);
         return new AxisAlignedBB(7d / 16d, 0, 7d / 16d, 9d / 16d, y, 9d / 16d);
     }
 
+    @SuppressWarnings("deprecation")
     public boolean isOpaqueCube(IBlockState state) {
         return false;
     }
 
+    @SuppressWarnings("deprecation")
     public boolean isFullCube(IBlockState state) {
         return false;
     }
@@ -116,7 +124,7 @@ public abstract class BlockStickBase extends BWMBlock {
         CANDLE,
         SKULL;
 
-        public static Connection[] VALUES = values();
+        public static final Connection[] VALUES = values();
 
         @Override
         public String getName() {

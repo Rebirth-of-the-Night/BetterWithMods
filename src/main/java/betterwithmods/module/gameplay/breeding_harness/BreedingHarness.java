@@ -60,7 +60,6 @@ public class BreedingHarness extends Feature {
     }
 
 
-
     @SideOnly(Side.CLIENT)
     private static <T extends EntityLiving> void addLayer(Class<T> entity, ModelBase model, ResourceLocation texture) {
         RenderLiving<T> render = RenderUtils.getRender(entity);
@@ -81,7 +80,7 @@ public class BreedingHarness extends Feature {
     private static void sendPacket(Entity entity) {
         CapabilityHarness cap = getCapability(entity);
         if (cap != null) {
-            BWNetwork.sendToAllAround(new MessageHarness(entity.getEntityId(), cap.getHarness()), entity.getEntityWorld(),entity.getPosition());
+            BWNetwork.sendToAllAround(new MessageHarness(entity.getEntityId(), cap.getHarness()), entity.getEntityWorld(), entity.getPosition());
         }
     }
 
@@ -114,7 +113,7 @@ public class BreedingHarness extends Feature {
             if (harness.isEmpty() && !event.getEntityPlayer().isSneaking()) {
                 if (hand.getItem() instanceof ItemBreedingHarness) {
                     cap.setHarness(InvUtils.setCount(hand.copy(), 1));
-                    if(!event.getEntityPlayer().capabilities.isCreativeMode)
+                    if (!event.getEntityPlayer().capabilities.isCreativeMode)
                         hand.shrink(1);
                     event.getWorld().playSound(null, entity.getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, SoundCategory.NEUTRAL, 0.5f, 1.3f);
                     event.getWorld().playSound(null, entity.getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, SoundCategory.NEUTRAL, 0.5f, 1.3f);
@@ -141,7 +140,7 @@ public class BreedingHarness extends Feature {
     @SubscribeEvent
     public void onLivingTick(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase entity = e.getEntityLiving();
-        if(harnessEntity(entity)) {
+        if (harnessEntity(entity)) {
             if (hasHarness(entity)) {
                 entity.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(-1);
                 if (entity instanceof EntitySheep && !((EntitySheep) entity).getSheared()) {
@@ -164,27 +163,29 @@ public class BreedingHarness extends Feature {
     }
 
     public static final Set<Class<? extends EntityAnimal>> HARNESS_ANIMALS = Sets.newHashSet();
-    private static Object2BooleanMap<Class<? extends Entity>> HARNESS_CACHE = new Object2BooleanOpenHashMap<>();
+    private static final Object2BooleanMap<Class<? extends Entity>> HARNESS_CACHE = new Object2BooleanOpenHashMap<>();
+
     static {
         HARNESS_ANIMALS.add(EntityCow.class);
         HARNESS_ANIMALS.add(EntitySheep.class);
         HARNESS_ANIMALS.add(EntityPig.class);
-        for (Class<? extends EntityAnimal> c : HARNESS_ANIMALS){
+        for (Class<? extends EntityAnimal> c : HARNESS_ANIMALS) {
             HARNESS_CACHE.put(c, true);
         }
     }
+
     public static boolean harnessEntity(Entity entity) {
-        if (!(entity instanceof EntityAnimal)){
+        if (!(entity instanceof EntityAnimal)) {
             return false;
         }
         Class<? extends Entity> c = entity.getClass();
         Boolean harness = HARNESS_CACHE.get(c);
-        if (harness != null){
+        if (harness != null) {
             return harness;
         }
         boolean canHarness = false;
-        for (Class<? extends EntityAnimal> cTest : HARNESS_ANIMALS){
-            if (cTest.isAssignableFrom(c)){
+        for (Class<? extends EntityAnimal> cTest : HARNESS_ANIMALS) {
+            if (cTest.isAssignableFrom(c)) {
                 canHarness = true;
                 break;
             }
