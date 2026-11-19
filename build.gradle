@@ -45,7 +45,7 @@ repositories {
 }
 
 dependencies {
-    deobfProvided "mezz.jei:jei_1.12.2:4.16.1.302"
+    implementation "mezz.jei:jei_1.12.2:4.16.1.302"
     compileOnly "applecore:AppleCore:1.12.2-3.4.0"
     implementation "team.chisel.ctm:CTM:MC1.12+"
     implementation "com.azanor.baubles:Baubles:1.12-1.5.2"
@@ -81,7 +81,7 @@ sourceSets {
 
 jar {
     manifest {
-        attributes 'FMLAT': 'bwm_at.cfg'
+        attributes 'FMLAT': 'bwe_at.cfg'
     }
     exclude 'assets/betterwithmods/docs/en_us/assets/**'
 }
