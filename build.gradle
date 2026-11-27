@@ -20,6 +20,8 @@ minecraft {
         client {
             args "--username=InDev"
 
+            jvmArg "-Dfml.coreMods.load=${coremod_class}"
+
             workingDirectory project.file('run')
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
@@ -27,6 +29,8 @@ minecraft {
         }
 
         server {
+            jvmArg "-Dfml.coreMods.load=${coremod_class}"
+
             workingDirectory project.file('run')
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
@@ -52,7 +56,6 @@ dependencies {
     implementation "CraftTweaker2:ZenScript:${crafttweaker_version}"
     implementation fg.deobf("curse.maven:ctm-${ctm_version}")
     implementation fg.deobf("curse.maven:mcmultipart-${mcmultipart_version}")
-    implementation fg.deobf("curse.maven:betterwithlib-${betterwithlib_version}")
     compileOnly fg.deobf("curse.maven:applecore-${applecore_version}")
     compileOnly fg.deobf("curse.maven:thaumcraft-${thaumcraft_version}")
 
@@ -107,6 +110,8 @@ processResources {
 jar {
     manifest {
         attributes([
+            "FMLCorePlugin": coremod_class,
+            "FMLCorePluginContainsFMLMod": "true",
             "FMLAT": "bwe_at.cfg"
         ])
     }

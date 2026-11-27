@@ -28,5 +28,16 @@
       "Democat",
       "ProvidenceDaemon"
     ]
+  },
+  {
+    "modid": "betterwithlib",
+    "name": "Better With Lib",
+    "description": "Oh no a core mod",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/Rebirth-of-the-Night/BetterWithMods",
+    "authorList": [
+      "primetoxinz"
+    ]
   }
 ]
