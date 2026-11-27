@@ -1,7 +1,7 @@
 [
   {
-    "modid": "betterwithmods",
-    "name": "Better With Mods",
+    "modid": "${mod_id}",
+    "name": "${mod_name}",
     "description": "Your one-stop shop for mechanical power and sadism.",
     "version": "${version}",
     "mcversion": "${mcversion}",

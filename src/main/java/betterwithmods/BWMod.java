@@ -22,9 +22,9 @@ import org.apache.logging.log4j.Logger;
 @Mod.EventBusSubscriber(modid = BWMod.MODID)
 @Mod(modid = BWMod.MODID, name = BWMod.NAME, version = BWMod.VERSION, dependencies = BWMod.DEPENDENCIES, guiFactory = "betterwithmods.client.gui.BWGuiFactory", acceptedMinecraftVersions = "[1.12, 1.13)")
 public class BWMod {
-    public static final String MODID = "betterwithmods";
-    public static final String VERSION = "%VERSION%";
-    public static final String NAME = "Better With Mods";
+    public static final String MODID = Tags.MODID;
+    public static final String VERSION = Tags.VERSION;
+    public static final String NAME = Tags.NAME;
     public static final String DEPENDENCIES = "before:survivalist;after:traverse;after:thaumcraft;after:natura;after:mantle;after:tconstruct;after:minechem;after:natura;after:terrafirmacraft;after:immersiveengineering;after:mekanism;after:thermalexpansion;after:ctm;after:geolosys;after:pvj;after:techreborn";
 
     public static Logger logger;
