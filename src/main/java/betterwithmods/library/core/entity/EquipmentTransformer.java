@@ -7,6 +7,7 @@ import org.objectweb.asm.tree.*;
 
 public class EquipmentTransformer implements Transformer {
 
+    @Deprecated
     @Override
     public byte[] transform(byte[] basicClass) {
         BWLib.log("Transforming setEquipmentBasedOnDifficulty");

@@ -6,6 +6,7 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
 public class EquipmentDropTransformer implements Transformer {
+    @Deprecated
     @Override
     public byte[] transform(byte[] basicClass) {
         BWLib.log("Transforming dropEquipment");

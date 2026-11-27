@@ -2,6 +2,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'net.minecraftforge.gradle' version "${forge_gradle_version}"
+    id 'org.spongepowered.mixin' version "${mixin_gradle_version}"
     id 'wtf.gofancy.fancygradle' version "${fancy_gradle_version}"
 }
 
@@ -21,6 +22,8 @@ minecraft {
             args "--username=InDev"
 
             jvmArg "-Dfml.coreMods.load=${coremod_class}"
+            jvmArg "-Dmixin.checks.interfaces=true"
+            jvmArg "-Dmixin.debug.export=true"
 
             workingDirectory project.file('run')
 
@@ -30,6 +33,8 @@ minecraft {
 
         server {
             jvmArg "-Dfml.coreMods.load=${coremod_class}"
+            jvmArg "-Dmixin.checks.interfaces=true"
+            jvmArg "-Dmixin.debug.export=true"
 
             workingDirectory project.file('run')
 
@@ -48,6 +53,14 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
+    compileOnly "org.spongepowered:mixin:${mixin_version}"
+    annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
+
+    // provides mixin + mixinextras in dev. remove to test the legacy asm patches
+    runtimeOnly fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
+
     implementation fg.deobf("curse.maven:jei-${jei_version}")
     implementation fg.deobf("curse.maven:baubles-${baubles_version}")
     implementation fg.deobf("CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-${crafttweaker_version}") { transitive = false }
@@ -62,6 +75,10 @@ dependencies {
     // only used by the dev-only tests in betterwithmods.testing
     implementation 'org.easytesting:fest-assert:1.4'
     implementation 'org.easytesting:fest-util:1.1.6'
+}
+
+mixin {
+    add sourceSets.main, "mixins.betterwithmods.refmap.json"
 }
 
 fancyGradle {

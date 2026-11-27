@@ -3,6 +3,7 @@ package betterwithmods.library.core;
 
 import betterwithmods.library.core.entity.EquipmentDropTransformer;
 import betterwithmods.library.core.entity.EquipmentTransformer;
+import betterwithmods.library.core.mixin.BWMixins;
 import betterwithmods.library.core.structure.StructureComponentTransformer;
 import com.google.common.collect.Sets;
 import net.minecraft.launchwrapper.IClassTransformer;
@@ -24,11 +25,12 @@ import java.util.function.Predicate;
 public class ClassTransformer implements IClassTransformer {
 
     private static final Set<Transformer> transformers = Sets.newHashSet();
+    private static final Set<Transformer> legacyTransformers = Sets.newHashSet();
 
     static {
-        transformers.add(new EquipmentTransformer());
-        transformers.add(new EquipmentDropTransformer());
-        transformers.add(new StructureComponentTransformer());
+        legacyTransformers.add(new EquipmentTransformer());
+        legacyTransformers.add(new EquipmentDropTransformer());
+        legacyTransformers.add(new StructureComponentTransformer());
     }
 
     public static boolean findMethodAndTransform(ClassNode node, MethodSignature sig, MethodAction pred) {
@@ -86,6 +88,13 @@ public class ClassTransformer implements IClassTransformer {
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
+        // legacy transformers have a mixin replacement and are only applied if mixins can't be used
+        if (!BWMixins.enabled())
+            basicClass = transform(legacyTransformers, transformedName, basicClass);
+        return transform(transformers, transformedName, basicClass);
+    }
+
+    private static byte[] transform(Set<Transformer> transformers, String transformedName, byte[] basicClass) {
         for (Transformer transformer : transformers) {
             for (String clazz : transformer.getClasses()) {
 

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "betterwithmods.mixin",
+  "refmap": "mixins.betterwithmods.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "library.EntityLivingMixin",
+    "library.MobEquipmentMixin",
+    "library.StructureComponentMixin"
+  ],
+  "client": [
+  ]
+}

@@ -1,5 +1,6 @@
 package betterwithmods.library.core;
 
+import betterwithmods.library.core.mixin.BWMixins;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 
 import java.util.Map;
@@ -26,6 +27,9 @@ public class LoadingPlugin implements IFMLLoadingPlugin {
 
     @Override
     public void injectData(Map<String, Object> data) {
+        // called after all coremods are constructed, so any mixin provider is on the classpath by now
+        if (BWMixins.enabled())
+            BWMixins.Loader.load();
     }
 
     @Override
