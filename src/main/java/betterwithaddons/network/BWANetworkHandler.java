@@ -13,5 +13,6 @@ public class BWANetworkHandler {
         int id = 0;
         INSTANCE.registerMessage(MessageRenameItem.Handler.class, MessageRenameItem.class, id++, Side.SERVER);
         INSTANCE.registerMessage(MessageFireBlastFX.Handler.class, MessageFireBlastFX.class, id++, Side.CLIENT);
+        INSTANCE.registerMessage(MessageFireExplosionFX.Handler.class, MessageFireExplosionFX.class, id++, Side.CLIENT);
     }
 }

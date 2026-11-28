@@ -1,9 +1,6 @@
 package betterwithaddons.network;
 
-import betterwithaddons.BetterWithAddons;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
@@ -54,10 +51,7 @@ public class MessageFireExplosionFX implements IMessage {
     {
         @Override
         public IMessage onMessage(MessageFireExplosionFX message, MessageContext ctx) {
-            World world = Minecraft.getMinecraft().world;
-            Minecraft.getMinecraft().addScheduledTask(() -> {
-                BetterWithAddons.proxy.makeFireExplosionFX(world, message.x, message.y, message.z, message.size, message.radius, message.time, message.count);
-            });
+            ClientFXHandler.handle(message);
 
             return null;
         }

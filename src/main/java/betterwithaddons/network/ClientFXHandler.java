@@ -16,4 +16,12 @@ public class ClientFXHandler {
             BetterWithAddons.proxy.makeFireBlastFX(world, message.x, message.y, message.z, message.size, message.time);
         });
     }
+
+    public static void handle(MessageFireExplosionFX message) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            World world = mc.world;
+            BetterWithAddons.proxy.makeFireExplosionFX(world, message.x, message.y, message.z, message.size, message.radius, message.time, message.count);
+        });
+    }
 }
