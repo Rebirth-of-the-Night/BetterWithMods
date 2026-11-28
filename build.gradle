@@ -74,10 +74,6 @@ dependencies {
     implementation fg.deobf("curse.maven:mcmultipart-${mcmultipart_version}")
     compileOnly fg.deobf("curse.maven:applecore-${applecore_version}")
     compileOnly fg.deobf("curse.maven:thaumcraft-${thaumcraft_version}")
-
-    // only used by the dev-only tests in betterwithmods.testing
-    implementation 'org.easytesting:fest-assert:1.4'
-    implementation 'org.easytesting:fest-util:1.1.6'
 }
 
 mixin {

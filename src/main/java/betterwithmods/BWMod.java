@@ -8,7 +8,6 @@ import betterwithmods.event.FakePlayerHandler;
 import betterwithmods.module.GlobalConfig;
 import betterwithmods.module.ModuleLoader;
 import betterwithmods.proxy.IProxy;
-import betterwithmods.testing.BWMTests;
 import betterwithmods.util.commands.HealthCommand;
 import net.minecraftforge.common.ForgeModContainer;
 import net.minecraftforge.fluids.FluidRegistry;
@@ -85,9 +84,6 @@ public class BWMod {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent evt) {
         ModuleLoader.serverStarting(evt);
-        if (isDev()) {
-            BWMTests.runTests();
-        }
         if (GlobalConfig.debug) {
             evt.registerServerCommand(new HealthCommand());
         }
@@ -97,10 +93,6 @@ public class BWMod {
     public void serverStopping(FMLServerStoppingEvent evt) {
         FakePlayerHandler.setPlayer(null);
         FakePlayerHandler.setCreativePlayer(null);
-    }
-
-    public static boolean isDev() {
-        return BWMod.VERSION.equalsIgnoreCase("${version}");
     }
 
 }
