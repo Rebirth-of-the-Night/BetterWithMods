@@ -3,13 +3,11 @@ package betterwithmods.common;
 import betterwithmods.BWMod;
 import betterwithmods.common.registry.KilnStructureManager;
 import betterwithmods.module.hardcore.world.HCBonemeal;
-import betterwithmods.util.ReflectionLib;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.event.FMLInterModComms.IMCMessage;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.Logger;
@@ -41,6 +39,18 @@ public class BWIMCHandler {
         });
     }
 
+    private static Object getValue(IMCMessage m) {
+        if (m.isItemStackMessage())
+            return m.getItemStackValue();
+        if (m.isStringMessage())
+            return m.getStringValue();
+        if (m.isNBTMessage())
+            return m.getNBTValue();
+        if (m.isResourceLocationMessage())
+            return m.getResourceLocationValue();
+        throw new IllegalArgumentException("Unsupported IMC message type " + m.getMessageType());
+    }
+
     public static void processIMC(ImmutableList<IMCMessage> message) {
         Logger log = BWMod.logger;
         for (IMCMessage m : message) {
@@ -48,8 +58,7 @@ public class BWIMCHandler {
                 String k = m.key;
                 log.debug("[BWIMCHandler] %s from %s", k, m.getSender());
                 if (IMC_HANDLER.containsKey(k)) {
-                    //noinspection deprecation
-                    IMC_HANDLER.get(k).accept(ObfuscationReflectionHelper.getPrivateValue(IMCMessage.class, m, ReflectionLib.IMC_MESSAGE_VALUE));
+                    IMC_HANDLER.get(k).accept(getValue(m));
                 }
             } catch (Throwable t) {
                 bigWarning(log, Level.ERROR, "Bad IMC message (%s)\nfrom %s", m.key, m.getSender());

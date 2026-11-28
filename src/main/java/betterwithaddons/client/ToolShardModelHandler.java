@@ -19,15 +19,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.model.IModelState;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
 
 public class ToolShardModelHandler {
-    Method getVariantNames;
     public static IModelState STATE;
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -38,7 +32,7 @@ public class ToolShardModelHandler {
 
         for (Item item : Item.REGISTRY) {
             if (!ItemUtil.isTool(item)) continue;
-            for (String s : getVariantNames(event.getModelLoader(), item)) {
+            for (String s : ((ModelBakery) event.getModelLoader()).getVariantNames(item)) {
                 ResourceLocation file = getItemLocation(s);
                 ModelResourceLocation memory = ModelLoader.getInventoryVariant(s);
                 IModel model = null;
@@ -57,23 +51,6 @@ public class ToolShardModelHandler {
                 ToolShardOverrideHandler.addModel(item,bakedbrokenmodel);
             }
         }
-    }
-
-    @SuppressWarnings({"deprecation", "unchecked"})
-    protected List<String> getVariantNames(ModelLoader loader, Item item)
-    {
-        if(getVariantNames == null)
-            getVariantNames = ReflectionHelper.findMethod(ModelBakery.class, "getVariantNames", "func_177596_a", Item.class);
-
-        try {
-            return (List<String>) getVariantNames.invoke(loader,item);
-        } catch (IllegalAccessException e) {
-            e.printStackTrace();
-        } catch (InvocationTargetException e) {
-            e.printStackTrace();
-        }
-
-        return new ArrayList<>();
     }
 
     protected ResourceLocation getItemLocation(String location)

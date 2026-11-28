@@ -1,12 +1,10 @@
 package betterwithmods.common.entity.ai;
 
-import betterwithmods.util.ReflectionLib;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.List;
 import java.util.Random;
@@ -34,8 +32,7 @@ public class EntityAIVillagerMate extends EntityAIBase {
 
     public static boolean isWillingToMate(EntityVillager villager) {
         if (villager != null) {
-            //noinspection deprecation
-            return ReflectionHelper.getPrivateValue(EntityVillager.class, villager, ReflectionLib.ENTITY_VILLAGER_ISWILLINGTOMATE);
+            return villager.isWillingToMate;
         }
         return false;
     }

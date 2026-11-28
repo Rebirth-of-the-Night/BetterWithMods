@@ -4,7 +4,6 @@ import betterwithmods.client.BWCreativeTabs;
 import betterwithmods.common.BWMItems;
 import betterwithmods.common.BWOreDictionary;
 import betterwithmods.module.hardcore.creatures.HCEnchanting;
-import betterwithmods.util.item.ToolsManager;
 import betterwithmods.util.player.PlayerHelper;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
@@ -21,7 +20,7 @@ import javax.annotation.Nullable;
 import java.util.Set;
 
 public class ItemSoulforgedMattock extends ItemTool {
-    private static final Set<Block> EFFECTIVE = Sets.union(ToolsManager.getEffectiveBlocks((ItemTool) BWMItems.STEEL_PICKAXE), ToolsManager.getEffectiveBlocks((ItemTool) BWMItems.STEEL_SHOVEL));
+    private static final Set<Block> EFFECTIVE = Sets.union(((ItemTool) BWMItems.STEEL_PICKAXE).effectiveBlocks, ((ItemTool) BWMItems.STEEL_SHOVEL).effectiveBlocks);
 
     private static final Set<Material> EFFECTIVE_MATERIALS = Sets.newHashSet(Material.ROCK, Material.IRON, Material.ANVIL,
             Material.GROUND, Material.GRASS, Material.CLAY, Material.GLASS, Material.PISTON, Material.SNOW);

@@ -18,17 +18,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
 public class WheatHandler {
-    static Field toolMaterialField;
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void harvestBlock(BlockEvent.HarvestDropsEvent event)
@@ -64,9 +61,6 @@ public class WheatHandler {
         if(!InteractionWheat.DIG_UP_CROPS)
             return;
 
-        if(toolMaterialField == null)
-            toolMaterialField = ObfuscationReflectionHelper.findField(ItemHoe.class,"field_77843_a");
-
         EntityPlayer player = event.getEntityPlayer();
 
         if(player == null)
@@ -78,13 +72,9 @@ public class WheatHandler {
 
         if(tool.getItem() instanceof ItemHoe && "hoe".equals(block.getHarvestTool(state)))
         {
-            try {
-                Item.ToolMaterial material = (Item.ToolMaterial) toolMaterialField.get(tool.getItem());
-                if(material != null)
-                    event.setNewSpeed(event.getNewSpeed() * material.getEfficiency());
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            }
+            Item.ToolMaterial material = ((ItemHoe) tool.getItem()).toolMaterial;
+            if(material != null)
+                event.setNewSpeed(event.getNewSpeed() * material.getEfficiency());
         }
     }
 

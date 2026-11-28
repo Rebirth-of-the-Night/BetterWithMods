@@ -109,7 +109,7 @@ public class BlockIce extends net.minecraft.block.BlockIce {
     }
 
     @Override
-    protected ItemStack getSilkTouchDrop(IBlockState state) {
+    public ItemStack getSilkTouchDrop(IBlockState state) {
         return new ItemStack(this, 1, getMetaFromState(state));
     }
 }

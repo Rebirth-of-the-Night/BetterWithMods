@@ -1,7 +1,6 @@
 package betterwithmods.common.registry.crafting;
 
 import betterwithmods.client.container.anvil.ContainerSteelAnvil;
-import betterwithmods.util.ReflectionLib;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
@@ -13,7 +12,6 @@ import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.Random;
 import java.util.function.Predicate;
@@ -47,14 +45,12 @@ public abstract class ToolDamageRecipe extends ToolBaseRecipe {
     }
 
     public void playSound(InventoryCrafting inv) {
-        @SuppressWarnings("deprecation") Container container = ReflectionHelper.getPrivateValue(InventoryCrafting.class, inv, ReflectionLib.INVENTORY_CRAFTING_EVENTHANDLER);
+        Container container = inv.eventHandler;
         EntityPlayer player = null;
         if (container instanceof ContainerWorkbench)
-            //noinspection deprecation
-            player = ReflectionHelper.getPrivateValue(ContainerWorkbench.class, (ContainerWorkbench) container, ReflectionLib.CONTAINER_WORKBENCH_PLAYER);
+            player = ((ContainerWorkbench) container).player;
         if (container instanceof ContainerPlayer)
-            //noinspection deprecation
-            player = ReflectionHelper.getPrivateValue(ContainerPlayer.class, (ContainerPlayer) container, ReflectionLib.CONTAINER_PLAYER_PLAYER);
+            player = ((ContainerPlayer) container).player;
         if (container instanceof ContainerSteelAnvil)
             player = ((ContainerSteelAnvil) container).player;
 

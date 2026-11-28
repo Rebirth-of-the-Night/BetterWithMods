@@ -156,7 +156,7 @@ public class BlockModLeaves extends BlockLeaves {
     }
 
     @Override
-    protected ItemStack getSilkTouchDrop(IBlockState state) {
+    public ItemStack getSilkTouchDrop(IBlockState state) {
         return new ItemStack(this);
     }
 

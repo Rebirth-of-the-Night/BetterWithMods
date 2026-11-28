@@ -23,7 +23,6 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import betterwithaddons.block.*;
@@ -119,7 +118,7 @@ public class ClientProxy implements IProxy {
     @SuppressWarnings("deprecation")
     @Override
     public void registerResourcePack() {
-        List<IResourcePack> packs = ObfuscationReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "aD", "field_110449_ao", "defaultResourcePacks");
+        List<IResourcePack> packs = Minecraft.getMinecraft().defaultResourcePacks;
         packs.add(resourceProxy);
     }
 

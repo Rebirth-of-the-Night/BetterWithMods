@@ -26,7 +26,6 @@ import betterwithmods.module.hardcore.creatures.EntityTentacle;
 import betterwithmods.module.hardcore.needs.HCGloom;
 import betterwithmods.module.hardcore.world.stumping.HCStumping;
 import betterwithmods.module.hardcore.world.stumping.PlacedCapability;
-import betterwithmods.util.ReflectionLib;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -66,7 +65,6 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 
 import javax.annotation.Nonnull;
@@ -82,8 +80,7 @@ public class ClientProxy implements IProxy {
     private static final ResourceProxy resourceProxy;
 
     static {
-        //noinspection deprecation
-        List<IResourcePack> packs = ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), ReflectionLib.DEFAULT_RESOURCE_PACKS);
+        List<IResourcePack> packs = Minecraft.getMinecraft().defaultResourcePacks;
         resourceProxy = new ResourceProxy();
         packs.add(resourceProxy);
     }
@@ -108,8 +105,6 @@ public class ClientProxy implements IProxy {
 
     @Override
     public void init(FMLInitializationEvent event) {
-        //noinspection deprecation
-        List<IResourcePack> packs = ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), ReflectionLib.DEFAULT_RESOURCE_PACKS);
         ModuleLoader.initClient(event);
         registerColors();
 

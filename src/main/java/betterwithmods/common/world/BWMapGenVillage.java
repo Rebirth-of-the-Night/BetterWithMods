@@ -5,7 +5,6 @@ import betterwithmods.common.world.gen.village.Well;
 import betterwithmods.common.world.gen.village.field.BWFieldBase;
 import betterwithmods.module.GlobalConfig;
 import betterwithmods.module.hardcore.world.HCVillages;
-import betterwithmods.util.ReflectionLib;
 import com.google.common.collect.Lists;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.MathHelper;
@@ -14,7 +13,6 @@ import net.minecraft.world.gen.structure.MapGenVillage;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraft.world.gen.structure.StructureVillagePieces;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 import java.util.List;
 import java.util.Random;
@@ -68,17 +66,12 @@ public class BWMapGenVillage extends MapGenVillage {
         return list.stream().filter(piece -> !AbandonedVillagePiece.class.isAssignableFrom(piece.villagePieceClass) && !Well.class.isAssignableFrom(piece.villagePieceClass)).collect(Collectors.toList());
     }
 
-    public int getSize() {
-        //noinspection deprecation
-        return ObfuscationReflectionHelper.getPrivateValue(MapGenVillage.class, this, ReflectionLib.MAP_GEN_VILLAGE_SIZE);
-    }
-
     @Override
     protected StructureStart getStructureStart(int x, int z) {
         VillageStatus status = VillageStatus.getStatus(x, z);
         if (GlobalConfig.debug)
             System.out.printf("%s <%s,%s> /tp %s ~ %s\n", status.name().toLowerCase(), x, z, x * 16, z * 16);
-        return new AbandonedStart(this.world, this.rand, x, z, getSize(), status);
+        return new AbandonedStart(this.world, this.rand, x, z, this.size, status);
     }
 
     public enum VillageStatus {

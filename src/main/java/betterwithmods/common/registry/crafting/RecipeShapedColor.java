@@ -2,7 +2,6 @@ package betterwithmods.common.registry.crafting;
 
 import betterwithmods.api.util.IColorProvider;
 import betterwithmods.api.util.impl.BlockColorProvider;
-import betterwithmods.util.ColorUtils;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.google.gson.JsonArray;
@@ -86,7 +85,7 @@ public class RecipeShapedColor extends ShapedOreRecipe {
         } else if (item instanceof ItemBlock) {
             return BlockColorProvider.INSTANCE.getColor(stack);
         }
-        return DyeUtils.colorFromStack(stack).map(ColorUtils::getDyeColor).orElse(0);
+        return DyeUtils.colorFromStack(stack).map(c -> c.colorValue).orElse(0);
     }
 
 

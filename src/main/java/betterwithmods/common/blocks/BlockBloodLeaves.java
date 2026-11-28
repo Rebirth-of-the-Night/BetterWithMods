@@ -61,7 +61,7 @@ public class BlockBloodLeaves extends BlockLeaves {
     }
 
     @Override
-    protected ItemStack getSilkTouchDrop(IBlockState state) {
+    public ItemStack getSilkTouchDrop(IBlockState state) {
         return new ItemStack(BWMBlocks.BLOOD_LEAVES);
     }
 
