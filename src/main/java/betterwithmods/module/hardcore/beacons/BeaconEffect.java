@@ -58,7 +58,7 @@ public abstract class BeaconEffect {
     }
 
     public BeaconEffect setBaseBeamColor(Color baseBeamColor) {
-        this.baseBeamColor = new float[]{baseBeamColor.getRed() / 255, baseBeamColor.getGreen() / 255, baseBeamColor.getBlue() / 255};
+        this.baseBeamColor = baseBeamColor.getRGBColorComponents(null);
         return this;
     }
 
