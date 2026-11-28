@@ -5,6 +5,7 @@ import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,7 +32,7 @@ public class EntityUtils {
 
 
     private static Class entityFromID(String id) {
-        return EntityList.getClassFromName(id);
+        return EntityList.getClass(new ResourceLocation(id));
     }
 
     private static Class entityFromClassName(String className) {
