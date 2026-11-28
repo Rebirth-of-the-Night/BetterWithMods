@@ -11,7 +11,6 @@ import betterwithmods.common.registry.block.recipe.BlockDropIngredient;
 import betterwithmods.common.registry.block.recipe.BlockIngredient;
 import betterwithmods.common.registry.block.recipe.IngredientSpecial;
 import betterwithmods.module.Feature;
-import betterwithmods.util.ReflectionLib;
 import betterwithmods.util.player.PlayerHelper;
 import com.google.common.collect.Lists;
 import net.minecraft.block.Block;
@@ -79,10 +78,8 @@ public class HCBeacons extends Feature {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         BWMBlocks.registerBlock(BEACON);
-        ReflectionLib.reflectSubalias(BEACON, "BEACON", "field_150461_bJ");
         if (enderchestBeacon) {
             BWMBlocks.registerBlock(ENDER_CHEST);
-            ReflectionLib.reflectSubalias(ENDER_CHEST, "ENDER_CHEST", "field_150477_bB");
             CapabilityManager.INSTANCE.register(EnderchestCap.class, new EnderchestCap.Storage(), EnderchestCap::new);
         }
         CapabilityManager.INSTANCE.register(CapabilityBeacon.class, new CapabilityBeacon.Storage(), CapabilityBeacon::new);

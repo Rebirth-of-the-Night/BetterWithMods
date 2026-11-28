@@ -2,13 +2,9 @@ package betterwithmods.util;
 
 
 import betterwithmods.BWMod;
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.apache.commons.lang3.tuple.Pair;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 
 public class ReflectionLib {
 
@@ -69,33 +65,6 @@ public class ReflectionLib {
         }
     }
 
-    public static void reflectSubalias(Block block, String... fields) {
-
-        @SuppressWarnings("deprecation") Field field = ReflectionHelper.findField(Blocks.class, fields);
-        field.setAccessible(true);
-
-        Field modifiersField = null;
-        try {
-            modifiersField = Field.class.getDeclaredField("modifiers");
-        } catch (NoSuchFieldException e) {
-            BWMod.logger.error("Failed to find modifiers field");
-        }
-
-        if (modifiersField != null) {
-            modifiersField.setAccessible(true);
-            try {
-                modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
-            } catch (IllegalAccessException e) {
-                BWMod.logger.error("Failed to set field modifiers");
-            }
-        }
-
-        try {
-            field.set(null, block);
-        } catch (IllegalAccessException e) {
-            BWMod.logger.error("Failed to set field");
-        }
-    }
 
 
 }
