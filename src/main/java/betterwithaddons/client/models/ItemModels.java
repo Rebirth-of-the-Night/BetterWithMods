@@ -5,7 +5,9 @@ import betterwithaddons.item.ModItems;
 import betterwithaddons.util.IHasVariants;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
 
@@ -25,6 +27,9 @@ public class ItemModels
 
     private static void registerBlock(Block block)
     {
+        if(Item.getItemFromBlock(block) == Items.AIR)
+            return;
+
         if(block instanceof IHasVariants)
         {
             List<ModelResourceLocation> variants = ((IHasVariants) block).getVariantModels();
@@ -41,6 +46,9 @@ public class ItemModels
 
     private static void registerItem(Item item)
     {
+        if(item instanceof ItemBlock && ModBlocks.LIST.contains(((ItemBlock) item).getBlock()))
+            return;
+
         if(item instanceof IHasVariants)
         {
             List<ModelResourceLocation> variants = ((IHasVariants) item).getVariantModels();
