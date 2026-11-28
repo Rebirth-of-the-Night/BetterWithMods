@@ -39,7 +39,7 @@ public class HCGunpowder extends Feature {
     public void mobDrops(LivingDropsEvent evt) {
         boolean contained = false;
         for (Class clazz : disableGunpowder) {
-            if (evt.getEntity().getClass().isAssignableFrom(clazz)) {
+            if (clazz.isAssignableFrom(evt.getEntity().getClass())) {
                 contained = true;
                 break;
             }
