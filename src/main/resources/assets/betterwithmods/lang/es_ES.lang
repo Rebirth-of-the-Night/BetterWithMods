@@ -274,7 +274,7 @@ tile.bwm:cobble.2.name=Roca de Andesita
 
 tile.bwm:deadweight.name=Peso Muerto
 tile.bwm:deadweight.intact.name=Peso Muerto
-tile.bwm:deadweight.slightDamaged.name=Peso Muerto Levemente Dañado
+tile.bwm:deadweight.slightlyDamaged.name=Peso Muerto Levemente Dañado
 tile.bwm:deadweight.veryDamaged.name=Peso Muerto muy Dañado
 
 tile.bwm:bucket.name=Cubo de Pozo de Agua

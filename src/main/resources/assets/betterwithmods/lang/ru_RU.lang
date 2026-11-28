@@ -286,7 +286,7 @@ tile.bwm:cobble.2.name=Андезитовый булыжник
 
 tile.bwm:deadweight.name=Балласт
 tile.bwm:deadweight.intact.name=Балласт
-tile.bwm:deadweight.slightDamaged.name=Повреждённый балласт
+tile.bwm:deadweight.slightlyDamaged.name=Повреждённый балласт
 tile.bwm:deadweight.veryDamaged.name=Сильно повреждённый балласт
 
 tile.bwm:bucket.name=Колодезное ведро

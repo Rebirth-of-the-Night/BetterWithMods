@@ -286,7 +286,7 @@ tile.bwm:cobble.2.name=安山岩圆石
 
 tile.bwm:deadweight.name=铁砧
 tile.bwm:deadweight.intact.name=铁砧
-tile.bwm:deadweight.slightDamaged.name=轻微损坏的铁砧
+tile.bwm:deadweight.slightlyDamaged.name=轻微损坏的铁砧
 tile.bwm:deadweight.veryDamaged.name=重度损坏的铁砧
 
 tile.bwm:bucket.name=吊桶

@@ -286,7 +286,7 @@ tile.bwm:cobble.2.name=Andesite Cobblestone
 
 tile.bwm:deadweight.name=Deadweight
 tile.bwm:deadweight.intact.name=Deadweight
-tile.bwm:deadweight.slightDamaged.name=Slightly Damaged Deadweight
+tile.bwm:deadweight.slightlyDamaged.name=Slightly Damaged Deadweight
 tile.bwm:deadweight.veryDamaged.name=Very Damaged Deadweight
 
 tile.bwm:bucket.name=Well Bucket

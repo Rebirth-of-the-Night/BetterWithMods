@@ -286,7 +286,7 @@ tile.bwm:cobble.2.name=Andesit-Pflasterstein
 
 tile.bwm:deadweight.name=Klotz am Bein
 tile.bwm:deadweight.intact.name=Klotz am Bein
-tile.bwm:deadweight.slightDamaged.name=Leicht beschädigter Klotz am Bein
+tile.bwm:deadweight.slightlyDamaged.name=Leicht beschädigter Klotz am Bein
 tile.bwm:deadweight.veryDamaged.name=Stark beschädigter Klotz am Bein
 
 tile.bwm:bucket.name=Brunneneimer

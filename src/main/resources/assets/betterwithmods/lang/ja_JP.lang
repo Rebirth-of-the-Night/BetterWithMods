@@ -285,7 +285,7 @@ tile.bwm:cobble.2.name=アンデス玉石
 
 tile.bwm:deadweight.name=重石
 tile.bwm:deadweight.intact.name=重石
-tile.bwm:deadweight.slightDamaged.name=使いかけの重石
+tile.bwm:deadweight.slightlyDamaged.name=使いかけの重石
 tile.bwm:deadweight.veryDamaged.name=壊れかけの重石
 
 tile.bwm:bucket.name=かご
