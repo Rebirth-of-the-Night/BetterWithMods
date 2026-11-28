@@ -46,6 +46,7 @@ minecraft {
 
 repositories {
     maven { url = 'https://www.cursemaven.com' }
+    maven { url = 'https://jitpack.io' }
     maven { url = 'https://maven.blamejared.com' }
     mavenCentral()
 }
@@ -60,6 +61,8 @@ dependencies {
 
     // provides mixin + mixinextras in dev. remove to test the legacy asm patches
     runtimeOnly fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
+    // fixes the BUKKIT Side that some mergetool versions inject into the dev minecraft jar
+    runtimeOnly 'com.github.RedServer:ForgeSideFix:1.12.2-1.0'
 
     implementation fg.deobf("curse.maven:jei-${jei_version}")
     implementation fg.deobf("curse.maven:baubles-${baubles_version}")
