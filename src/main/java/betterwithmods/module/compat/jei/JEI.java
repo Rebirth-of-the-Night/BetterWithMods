@@ -107,9 +107,7 @@ public class JEI implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        if (JEI_RUNTIME == null) {
-            JEI_RUNTIME = jeiRuntime;
-        }
+        JEI_RUNTIME = jeiRuntime;
     }
 
     @Override
